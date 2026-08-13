@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lantern · hero paper — five old-book directions</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css?v=20260812a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%93%9C%3C/text%3E%3C/svg%3E" />
+
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOCK SHEET — not part of the site. Six treatments of the hero's floating
+   page, all on the real hero ground (the book video's poster frame) at the
+   real card width, so the only variable is the paper itself.
+
+   Every tile reuses the shipped .hero-page typography and beats; the variants
+   change ONLY the ground (and, where noted, the leading and the answer face).
+   Nothing here touches styles.css — pick one and I'll port it.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.mock-body {
+  background: #14181a;
+  color: #e8e3d6;
+  font-family: var(--font);
+  margin: 0;
+  padding: 0 0 90px;
+}
+
+.mk-head {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 54px 28px 34px;
+}
+.mk-head .eyebrow { color: #c9a45c; }
+.mk-head h1 {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.08;
+  margin: 12px 0 14px;
+  color: #f6f1e4;
+}
+.mk-head p {
+  max-width: 62ch;
+  margin: 0 0 10px;
+  color: #b8b3a6;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.mk-head b { color: #e8e3d6; font-weight: 600; }
+
+.mk-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 34px;
+}
+@media (max-width: 1080px) { .mk-grid { grid-template-columns: 1fr; } }
+
+.mk {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* the ground: the hero's own poster frame, darkened the way the hero scrim
+   darkens it, so each paper is judged in the light it will actually sit in */
+.mk-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 470px;
+  display: grid;
+  place-items: center;
+  padding: 46px 34px;
+  background:
+    linear-gradient(180deg, rgba(10, 14, 16, 0.62), rgba(10, 14, 16, 0.42) 45%, rgba(10, 14, 16, 0.72)),
+    url("../video/book-poster.jpg") center 38% / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.mk-cap b {
+  display: block;
+  font-family: var(--display);
+  font-size: 21px;
+  color: #f6f1e4;
+  margin-bottom: 6px;
+}
+.mk-cap b i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #c9a45c;
+  margin-right: 9px;
+  vertical-align: 2px;
+}
+.mk-cap p {
+  margin: 0;
+  color: #a8a396;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 54ch;
+}
+.mk-cap em { color: #d9d3c4; font-style: normal; }
+
+/* ── the card, stripped of its hero positioning ─────────────────────────── */
+.mock-body .hero-page {
+  position: relative;
+  /* isolate so the z-index:-1 paper layer always has a stacking context here.
+     The card's rotate creates one today, but the shipped ≤560px rule drops the
+     rotate — and the paper would vanish behind the stage with it. */
+  isolation: isolate;
+  width: 430px;
+  max-width: 100%;
+  margin: 0;
+  inset: auto;
+  z-index: 1;
+}
+/* the paper layer sits BEHIND the text, so it can be filtered (torn edges,
+   grain) without the filter ever touching a glyph */
+/* z-index:-1 inside the card's own stacking context (it has position+rotate) is
+   all the layering needed: negative-index children paint under every in-flow
+   glyph automatically. Do NOT force position on the other children — .pg-when
+   is absolutely placed top-right by the shipped rules, and relative-ing it
+   drops the timestamp into the text flow. */
+.pl {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  display: block;
+}
+
+/* shared aged-paper ingredients */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.13'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.6' numOctaves='3' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* foxing — the brown age-spots real paper grows. Kept few and faint; a
+   speckled page reads as dirty rather than old. */
+.fox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;              /* under the writing, over the paper */
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(6px 5px at 14% 22%, rgba(140, 96, 44, 0.17), transparent 70%),
+    radial-gradient(9px 7px at 82% 16%, rgba(140, 96, 44, 0.13), transparent 72%),
+    radial-gradient(5px 5px at 68% 74%, rgba(126, 84, 38, 0.15), transparent 70%),
+    radial-gradient(11px 8px at 26% 88%, rgba(140, 96, 44, 0.1), transparent 74%),
+    radial-gradient(4px 4px at 46% 52%, rgba(126, 84, 38, 0.12), transparent 70%),
+    radial-gradient(7px 6px at 92% 62%, rgba(140, 96, 44, 0.11), transparent 72%);
+}
+
+/* all old-paper variants share this much: no ruling, warmer ink, a margin
+   the tick can still land in, and book leading instead of 28px rule pitch */
+/* every override here carries `body.tutor` because the shipped rules do too —
+   a bare .aged loses to body.tutor .hero-page and the ink never warms. */
+body.tutor .aged {
+  --rule-red: transparent;
+  background-image: none;
+  border: none;
+  color: #3a3125;
+  line-height: 27px;
+}
+body.tutor .aged .pg-when { color: #8d7550; }
+body.tutor .aged .hand { color: #4a4234; }
+body.tutor .aged .pg-more { color: #8d7550; }
+body.tutor .aged .pg-kid .hand-tick { color: #a04a2f; }
+body.tutor .aged .pg-cite {
+  background: rgba(150, 111, 51, 0.16);
+  color: #78571f;
+  box-shadow: inset 0 0 0 1px rgba(150, 111, 51, 0.24);
+}
+
+/* ═══ A · FOXED FOLIO ══════════════════════════════════════════════════════
+   A leaf lifted straight out of the glowing book below. Hand-cut edges (the
+   corner radii are deliberately unequal), tea-warm in the middle, browner at
+   the edges where a century of hands have held it. */
+body.tutor .pa .pl {
+  background:
+    var(--grain),
+    radial-gradient(120% 90% at 34% 16%, rgba(255, 251, 236, 0.7), transparent 58%),
+    radial-gradient(120% 95% at 80% 98%, rgba(172, 130, 70, 0.45), transparent 62%),
+    linear-gradient(157deg, #f3e6c9 0%, #ecdcb8 48%, #ddc79c 100%);
+  border-radius: 5px 14px 6px 15px / 15px 5px 16px 6px;
+  box-shadow:
+    inset 0 0 42px rgba(112, 78, 32, 0.22),
+    inset 0 0 0 1px rgba(150, 116, 62, 0.32);
+  filter: url(#deckle);
+}
+body.tutor .pa { border-radius: 5px 14px 6px 15px / 15px 5px 16px 6px; }
+
+/* ═══ B · UNFURLED SCROLL ══════════════════════════════════════════════════
+   The page as a proclamation: rolled at top and bottom, the sheet bowing
+   between the two rolls so the light catches its middle. */
+body.tutor .pb {
+  padding-top: 48px;
+  padding-bottom: 36px;
+  border-radius: 0;
+}
+body.tutor .pb .pl {
+  background:
+    var(--fibre),
+    linear-gradient(180deg, rgba(112, 78, 34, 0.34), transparent 14%, transparent 86%, rgba(112, 78, 34, 0.34)),
+    linear-gradient(92deg, rgba(140, 104, 52, 0.26), transparent 13%, rgba(255, 250, 234, 0.42) 47%, transparent 87%, rgba(140, 104, 52, 0.26)),
+    linear-gradient(180deg, #eddfba, #e4d2a6);
+  border-radius: 0;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+}
+/* the two rolls — kept in paper browns, not gold; a saturated roll reads as
+   a prop scroll from a costume shop */
+body.tutor .pb .pl::before,
+body.tutor .pb .pl::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  right: -9px;
+  height: 22px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #b99a68 0%, #ecdcba 34%, #ddc9a0 68%, #9d8154 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(255, 255, 255, 0.32);
+}
+body.tutor .pb .pl::before { top: -11px; }
+body.tutor .pb .pl::after {
+  bottom: -11px;
+  background: linear-gradient(0deg, #b99a68 0%, #ecdcba 34%, #ddc9a0 68%, #9d8154 100%);
+}
+
+/* ═══ C · THE BOOK ITSELF ══════════════════════════════════════════════════
+   Not a notebook at all — a printed page from an old primer, running head and
+   folio number and all, with the child writing into its margins in pencil.
+   The answer sets in Fraunces, because the answer IS the printed book. */
+body.tutor .pc {
+  padding: 76px 32px 26px 72px;   /* clears the running head and its rule */
+  border-radius: 2px;
+}
+body.tutor .pc .pl {
+  background:
+    var(--grain),
+    radial-gradient(110% 80% at 40% 20%, rgba(255, 252, 240, 0.72), transparent 62%),
+    linear-gradient(165deg, #f4ead2, #ecdfbf 62%, #e2d0aa);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgba(150, 120, 70, 0.34),
+    inset 0 0 38px rgba(122, 88, 40, 0.16),
+    0 26px 60px rgba(0, 0, 0, 0.5);
+}
+/* the printed text-block frame — the hairline box a Victorian primer sets */
+body.tutor .pc .pl::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(122, 92, 48, 0.36);
+  outline: 3px solid rgba(122, 92, 48, 0.13);
+  outline-offset: 2px;
+}
+body.tutor .pc .pg-ans p:not(.pg-cite-line),
+body.tutor .pc .pg-ans .pg-q {
+  font-family: var(--display);
+  font-size: 15.5px;
+  line-height: 26px;
+  color: #33281a;
+}
+/* the running head: chapter left, folio right, rule under — the page's own
+   furniture doing the job the timestamp used to do */
+body.tutor .pc .pg-when {
+  top: 26px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--display);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #8a7350;
+  border-bottom: 1px solid rgba(122, 92, 48, 0.3);
+  padding-bottom: 8px;
+}
+body.tutor .pc .pg-when::after {
+  content: "34";
+  letter-spacing: 0.04em;
+}
+
+/* ═══ D · TORN FROM THE BOOK ═══════════════════════════════════════════════
+   Laid paper — the faint ladder of chain and laid lines a hand-made sheet
+   carries — and a left edge torn out of the binding. The ruling that's left
+   is the paper's own weave, not a printed rule. */
+body.tutor .pd {
+  padding-left: 76px;
+  border-radius: 0 8px 8px 0;
+}
+body.tutor .pd .pl {
+  background:
+    var(--grain),
+    radial-gradient(105% 85% at 62% 26%, rgba(255, 251, 238, 0.66), transparent 64%),
+    linear-gradient(150deg, #f0e5cd, #e5d5b2);
+  border-radius: 0 8px 8px 0;
+  box-shadow: inset 0 0 34px rgba(112, 78, 32, 0.18);
+  filter: url(#tear);
+}
+/* The laid + chain lines ride ABOVE the tear filter, in the card's own ::after,
+   so they stay dead straight. Run them through the displacement with the paper
+   and the weave waves — which reads as sackcloth, not a hand-made sheet. */
+body.tutor .pd::after {
+  background:
+    repeating-linear-gradient(90deg, rgba(116, 88, 44, 0.032) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(180deg, rgba(116, 88, 44, 0.055) 0 1px, transparent 1px 34px),
+    radial-gradient(9px 7px at 80% 18%, rgba(140, 96, 44, 0.13), transparent 72%),
+    radial-gradient(11px 8px at 28% 86%, rgba(140, 96, 44, 0.11), transparent 74%);
+}
+
+/* ═══ E · LIT FROM BELOW ═══════════════════════════════════════════════════
+   The one that uses the video: the leaf is thin enough that the book's own
+   light comes through it. Gilt hairline, warm bleed at the foot, and the
+   scene blurring faintly behind the page the way paper diffuses light. */
+body.tutor .pe {
+  border-radius: 6px;
+  backdrop-filter: blur(9px) saturate(1.3);
+  -webkit-backdrop-filter: blur(9px) saturate(1.3);
+  color: #33291c;
+}
+/* deliberately short of opaque — the scene has to survive behind it, or this
+   is just variant A with a gold edge */
+body.tutor .pe .pl {
+  background:
+    var(--grain),
+    radial-gradient(95% 66% at 50% 120%, rgba(232, 172, 62, 0.6), transparent 66%),
+    radial-gradient(110% 80% at 36% 14%, rgba(255, 250, 232, 0.62), transparent 64%),
+    linear-gradient(160deg, rgba(243, 231, 202, 0.8), rgba(226, 208, 166, 0.78));
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px rgba(206, 164, 84, 0.8),
+    inset 0 0 0 4px rgba(255, 246, 224, 0.22),
+    inset 0 -36px 48px rgba(226, 168, 66, 0.24),
+    0 26px 64px rgba(0, 0, 0, 0.52);
+}
+body.tutor .pe .pg-cite { background: rgba(226, 168, 66, 0.26); color: #7a5514; }
+
+/* the current shipped card, for comparison — untouched */
+.p0 { }
+
+.mk-note {
+  max-width: 1280px;
+  margin: 46px auto 0;
+  padding: 0 28px;
+}
+.mk-note div {
+  border-left: 2px solid #c9a45c;
+  padding: 4px 0 4px 18px;
+  color: #b8b3a6;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 74ch;
+}
+.mk-note b { color: #f0ebde; font-weight: 600; }
+</style>
+</head>
+
+<body class="tutor mock-body">
+
+<!-- edge filters. Applied only to the paper layer (.pl), never to text:
+     feDisplacementMap wobbles whatever it filters, and wobbled glyphs read
+     as a rendering bug rather than as old paper. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- the drop shadow is cast INSIDE the filter, after the displacement, so it
+       follows the torn silhouette. A CSS box-shadow on a displaced element gets
+       displaced too, and shatters into black flecks along the edge. -->
+  <filter id="deckle" x="-16%" y="-14%" width="132%" height="136%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="9" result="n" />
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" />
+    <feDropShadow dx="0" dy="15" stdDeviation="17" flood-color="#05080a" flood-opacity="0.55" />
+  </filter>
+  <filter id="tear" x="-18%" y="-14%" width="136%" height="138%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.016 0.05" numOctaves="3" seed="3" result="n" />
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
+    <feDropShadow dx="0" dy="15" stdDeviation="17" flood-color="#05080a" flood-opacity="0.55" />
+  </filter>
+</defs></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z" /><path d="M8 4v16" />
+  </symbol>
+</defs></svg>
+
+<header class="mk-head">
+  <span class="eyebrow">— HERO PAPER · FIVE DIRECTIONS</span>
+  <h1>The page is a leaf of the book, not a school notebook.</h1>
+  <p>
+    The hero video is a glowing <b>old book</b>. The page floating on it is currently a modern ruled
+    exercise book, which fights that. Below are five old-paper grounds on the real footage at the real
+    card size — same words, same beats, only the paper changes.
+  </p>
+  <p>
+    Read them for <b>legibility first</b>: this card carries the product's whole argument in six lines, so
+    whatever we pick has to hold 15px text at a glance on a dark, busy ground.
+  </p>
+</header>
+
+<div class="mk-grid">
+
+  <!-- ── A ─────────────────────────────────────────────────────────────── -->
+  <figure class="mk">
+    <div class="mk-stage">
+      <aside class="hero-page aged fox pa in">
+        <i class="pl"></i>
+        <span class="pg-when">Tue · 7:42 pm</span>
+        <p class="pg-ask hand"><span>why do our bones need muscles to move?</span></p>
+        <div class="pg-ans">
+          <p>Bones can't move on their own — muscles pull on them, like levers.</p>
+          <p class="pg-cite-line"><span class="pg-cite"><svg><use href="#i-book"/></svg> Their book · p. 34</span></p>
+          <p class="pg-q">Now you try: bend your arm. Which muscle just pulled?</p>
+        </div>
+        <p class="pg-kid hand"><span>the bicep!!</span>
+          <svg class="hand-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
+        </p>
+        <a class="pg-more" href="#">See how a child uses it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13m-6-6 6 6 6-6"/></svg></a>
+      </aside>
+    </div>
+    <figcaption class="mk-cap">
+      <b><i>A</i>Foxed folio</b>
+      <p>A leaf lifted out of the book below. Hand-cut edges (unequal corners, a deckled wobble), tea-warm centre, browner where hands have held it. <em>Safest of the five — the least fuss, the most legible.</em></p>
+    </figcaption>
+  </figure>
+
+  <!-- ── B ─────────────────────────────────────────────────────────────── -->
+  <figure class="mk">
+    <div class="mk-stage">
+      <aside class="hero-page aged fox pb in">
+        <i class="pl"></i>
+        <span class="pg-when">Tue · 7:42 pm</span>
+        <p class="pg-ask hand"><span>why do our bones need muscles to move?</span></p>
+        <div class="pg-ans">
+          <p>Bones can't move on their own — muscles pull on them, like levers.</p>
+          <p class="pg-cite-line"><span class="pg-cite"><svg><use href="#i-book"/></svg> Their book · p. 34</span></p>
+          <p class="pg-q">Now you try: bend your arm. Which muscle just pulled?</p>
+        </div>
+        <p class="pg-kid hand"><span>the bicep!!</span>
+          <svg class="hand-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
+        </p>
+        <a class="pg-more" href="#">See how a child uses it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13m-6-6 6 6 6-6"/></svg></a>
+      </aside>
+    </div>
+    <figcaption class="mk-cap">
+      <b><i>B</i>Unfurled scroll</b>
+      <p>Rolled at top and bottom, the sheet bowing between the rolls so light catches its middle. <em>The most literal reading of "scroll" — and the most costume-like. It says wizard, not schoolwork.</em></p>
+    </figcaption>
+  </figure>
+
+  <!-- ── C ─────────────────────────────────────────────────────────────── -->
+  <figure class="mk">
+    <div class="mk-stage">
+      <aside class="hero-page aged fox pc in">
+        <i class="pl"></i>
+        <span class="pg-when">Skeletons &amp; muscles</span>
+        <p class="pg-ask hand"><span>why do our bones need muscles to move?</span></p>
+        <div class="pg-ans">
+          <p>Bones can't move on their own — muscles pull on them, like levers.</p>
+          <p class="pg-cite-line"><span class="pg-cite"><svg><use href="#i-book"/></svg> Their book · p. 34</span></p>
+          <p class="pg-q">Now you try: bend your arm. Which muscle just pulled?</p>
+        </div>
+        <p class="pg-kid hand"><span>the bicep!!</span>
+          <svg class="hand-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
+        </p>
+        <a class="pg-more" href="#">See how a child uses it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13m-6-6 6 6 6-6"/></svg></a>
+      </aside>
+    </div>
+    <figcaption class="mk-cap">
+      <b><i>C</i>The book itself</b>
+      <p>A printed page from an old primer — running head, folio number, hairline text-block frame — with the child writing into its margins. The answer sets in Fraunces because the answer <em>is</em> the printed book. <em>The strongest idea: it literally shows "teaches from their own book".</em></p>
+    </figcaption>
+  </figure>
+
+  <!-- ── D ─────────────────────────────────────────────────────────────── -->
+  <figure class="mk">
+    <div class="mk-stage">
+      <aside class="hero-page aged fox pd in">
+        <i class="pl"></i>
+        <span class="pg-when">Tue · 7:42 pm</span>
+        <p class="pg-ask hand"><span>why do our bones need muscles to move?</span></p>
+        <div class="pg-ans">
+          <p>Bones can't move on their own — muscles pull on them, like levers.</p>
+          <p class="pg-cite-line"><span class="pg-cite"><svg><use href="#i-book"/></svg> Their book · p. 34</span></p>
+          <p class="pg-q">Now you try: bend your arm. Which muscle just pulled?</p>
+        </div>
+        <p class="pg-kid hand"><span>the bicep!!</span>
+          <svg class="hand-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
+        </p>
+        <a class="pg-more" href="#">See how a child uses it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13m-6-6 6 6 6-6"/></svg></a>
+      </aside>
+    </div>
+    <figcaption class="mk-cap">
+      <b><i>D</i>Torn from the book</b>
+      <p>Hand-made laid paper — the faint ladder of chain and laid lines a real sheet carries — with the left edge torn out of the binding. <em>Keeps a whisper of "ruling" without a printed rule: the texture is the paper's weave.</em></p>
+    </figcaption>
+  </figure>
+
+  <!-- ── E ─────────────────────────────────────────────────────────────── -->
+  <figure class="mk">
+    <div class="mk-stage">
+      <aside class="hero-page aged fox pe in">
+        <i class="pl"></i>
+        <span class="pg-when">Tue · 7:42 pm</span>
+        <p class="pg-ask hand"><span>why do our bones need muscles to move?</span></p>
+        <div class="pg-ans">
+          <p>Bones can't move on their own — muscles pull on them, like levers.</p>
+          <p class="pg-cite-line"><span class="pg-cite"><svg><use href="#i-book"/></svg> Their book · p. 34</span></p>
+          <p class="pg-q">Now you try: bend your arm. Which muscle just pulled?</p>
+        </div>
+        <p class="pg-kid hand"><span>the bicep!!</span>
+          <svg class="hand-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
+        </p>
+        <a class="pg-more" href="#">See how a child uses it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13m-6-6 6 6 6-6"/></svg></a>
+      </aside>
+    </div>
+    <figcaption class="mk-cap">
+      <b><i>E</i>Lit from below</b>
+      <p>Thin vellum the book's own light comes through: gilt hairline, warm bleed at the foot, the scene diffusing behind it. <em>The only one that uses the video rather than covering it — and the riskiest for contrast.</em></p>
+    </figcaption>
+  </figure>
+
+  <!-- ── current ───────────────────────────────────────────────────────── -->
+  <figure class="mk">
+    <div class="mk-stage">
+      <aside class="hero-page ruled p0 in">
+        <span class="pg-when">Tue · 7:42 pm</span>
+        <p class="pg-ask hand"><span>why do our bones need muscles to move?</span></p>
+        <div class="pg-ans">
+          <p>Bones can't move on their own — muscles pull on them, like levers.</p>
+          <p class="pg-cite-line"><span class="pg-cite"><svg><use href="#i-book"/></svg> Their book · p. 34</span></p>
+          <p class="pg-q">Now you try: bend your arm. Which muscle just pulled?</p>
+        </div>
+        <p class="pg-kid hand"><span>the bicep!!</span>
+          <svg class="hand-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
+        </p>
+        <a class="pg-more" href="#">See how a child uses it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13m-6-6 6 6 6-6"/></svg></a>
+      </aside>
+    </div>
+    <figcaption class="mk-cap">
+      <b><i>NOW</i>Ruled exercise book</b>
+      <p>What's live today, for comparison. <em>Clean and very legible — it just belongs to a different object than the book in the film behind it.</em></p>
+    </figcaption>
+  </figure>
+
+</div>
+
+<div class="mk-note">
+  <div>
+    <b>The knock-on, whichever we pick:</b> the exercise book isn't only in the hero — the walkthrough's
+    margin rule and the session gallery are built from it. The clean split is that the <b>old paper is the
+    book Lantern teaches from</b> (hero, and the citation moments) while the <b>ruled page stays the child's
+    own work</b> (walkthrough, session). Two materials, and the page then says: their book on one side, their
+    exercise book on the other.
+  </div>
+</div>
+
+</body>
+</html>

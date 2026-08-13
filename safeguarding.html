@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data &amp; safeguarding — Lantern</title>
+<meta name="description" content="Where student data lives in Lantern, who can see it, how long it's kept, and the design decisions behind the guardrails." />
+<meta name="theme-color" content="#f3efe5" />
+<link rel="canonical" href="https://lantern-teach-landing.vercel.app/safeguarding" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://lantern-teach-landing.vercel.app/safeguarding" />
+<meta property="og:title" content="Data &amp; safeguarding — Lantern" />
+<meta property="og:description" content="Where student data lives, who can see it, and how long it's kept." />
+<meta name="robots" content="index,follow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=20260814h" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-lantern" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2.5v3"/><path d="M10 5.5h12"/><rect x="8.5" y="8.5" width="15" height="15" rx="5"/><path d="M10 26.5h12"/><path d="M16 26.5v3"/><path d="M16 12.5c-2 1.6-3 3-3 4.5a3 3 0 0 0 6 0c0-1.5-1-2.9-3-4.5Z" fill="currentColor" stroke="none" opacity=".85"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/">
+      <svg style="color:var(--accent)"><use href="#i-lantern"/></svg>
+      <span class="brand-txt"><b>Lantern</b><span>Teach</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="/">For schools</a>
+      <a href="/tutor">For Students</a>
+    </nav>
+    <nav class="nav-links keep">
+      <a class="btn btn-primary btn-sm" href="/#demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <article class="prose">
+      <p class="eyebrow">Trust</p>
+      <h1>Data &amp; safeguarding</h1>
+      <p class="updated">Last updated 7 August 2026</p>
+
+      <p>This note is written for the person in a school who has to sign Lantern off — a head of
+        department, a DSL, a data protection lead — and for parents who want to know what happens
+        to their child's work. It describes how the product is <strong>built</strong>. It is a
+        plain-English summary, not a contract; the formal data processing agreement is issued with
+        a pilot.</p>
+
+      <div class="callout">
+        <p><strong>The one-line version.</strong> A school's student work stays attached to that
+          school's account and is not pooled across schools or used to train models. A child's home
+          tutoring stays with the family unless a parent explicitly connects it — and disconnecting
+          deletes the school's copy rather than just stopping the updates.</p>
+      </div>
+
+      <h2>What Lantern holds</h2>
+      <h3>In Lantern · Teach (the school product)</h3>
+      <ul>
+        <li><strong>Teacher accounts</strong> — name, school email, the classes and stages they teach.</li>
+        <li><strong>Class rosters</strong> — the learner names and school-issued student IDs a teacher enters.</li>
+        <li><strong>Generated material</strong> — the lesson plans, worksheets and answer keys a teacher creates.</li>
+        <li><strong>Scanned scripts and marks</strong> — the pages a teacher uploads for marking, the transcribed answers, and the marks (proposed and published).</li>
+      </ul>
+
+      <h3>In the Lantern tutor (the family product)</h3>
+      <ul>
+        <li><strong>The child's profile</strong> — first name, board and grade.</li>
+        <li><strong>Learning activity</strong> — questions asked, pages read, quizzes taken, and the mastery estimate derived from them.</li>
+      </ul>
+
+      <h2>Who can see what</h2>
+      <ul>
+        <li>A teacher sees <strong>their own classes only</strong>. Nothing is shared between schools.</li>
+        <li>Student work is <strong>not used to train models</strong>, ours or anyone else's.</li>
+        <li>Parents see their own child's progress. They do not see other children.</li>
+        <li>Lantern staff do not browse school content routinely. Access for support or debugging is
+          on request and time-limited.</li>
+      </ul>
+
+      <h2>The line between home and school</h2>
+      <p>Lantern Link is the only route by which tutoring data reaches a school, and it is deliberately
+        narrow.</p>
+      <ul>
+        <li><strong>The parent starts it.</strong> A teacher shares a class join code; the parent enters
+          that code plus their child's school student ID. A teacher cannot pull a child's home data,
+          and a class code on its own identifies nothing about a child.</li>
+        <li><strong>Only a summary crosses.</strong> Objective bands, how confident the estimate is, how
+          recent the evidence is, and misunderstandings that have recurred at least twice.</li>
+        <li><strong>These never cross:</strong> chat transcripts, practice counts, streaks, per-question
+          detail, or anything from before the connection was made.</li>
+        <li><strong>Revocation deletes.</strong> When a parent disconnects, the school-side cached copy
+          is removed — not merely frozen.</li>
+        <li><strong>It is shown separately.</strong> Home practice appears as its own card on a learner
+          report and is never merged into marked attainment, because a tutor's reading of home work is
+          different evidence from work a teacher marked.</li>
+      </ul>
+
+      <h2>How the tutor is kept safe for a child</h2>
+      <ul>
+        <li><strong>Closed content.</strong> Answers are retrieved from the child's own grade-level
+          coursebook material. There is no open-web browsing and no content feed.</li>
+        <li><strong>Homework guard.</strong> Worksheets and answer keys are held so the tutor can
+          <em>recognise</em> homework and switch to hints rather than supply answers.</li>
+        <li><strong>Age bounding.</strong> Questions well beyond the child's year get a kind deferral
+          rather than an out-of-level answer.</li>
+        <li><strong>Constrained visuals.</strong> Generated diagrams come from a fixed set of templates
+          with validated data, falling back to plain text rather than risking a bad image.</li>
+        <li><strong>No child-to-child contact.</strong> There is no messaging, no social layer, no
+          user-generated content between children.</li>
+      </ul>
+
+      <h2>Retention and deletion</h2>
+      <ul>
+        <li>Generated plans and papers persist in a teacher's library until they delete them.</li>
+        <li>Scanned scripts and marks persist for the school's record until the school asks for removal.</li>
+        <li>A school may request export or deletion of its data at any time.</li>
+        <li>A parent may request deletion of their child's tutoring history at any time.</li>
+      </ul>
+      <p class="tbd"><strong>TODO before publishing:</strong> state your concrete retention periods
+        (e.g. "scripts deleted 24 months after the academic year ends"), the hosting region, your
+        named sub-processors (model and infrastructure providers), your legal entity and registered
+        address, and your DPO / data contact. Those are commitments only you can make — I have
+        deliberately not invented them.</p>
+
+      <h2>Sub-processors</h2>
+      <p>Lantern uses third-party model and infrastructure providers to generate content and host the
+        service. Content sent to model providers is covered by their zero-retention or
+        no-training-on-customer-data terms where offered.</p>
+      <p class="tbd"><strong>TODO:</strong> list each provider by name and role, and link their DPAs.
+        Schools will ask for this by name in procurement.</p>
+
+      <h2>Reporting a concern</h2>
+      <p>If you believe a child's data has been exposed, or you see output from Lantern that worries
+        you, tell us and we will investigate. Email
+        <a href="mailto:hello@lantern.school">hello@lantern.school</a>.</p>
+
+      <div class="callout">
+        <p><strong>Not affiliated with Cambridge.</strong> Cambridge Primary is a curriculum of
+          Cambridge Assessment International Education. Lantern generates material aligned to that
+          published framework; it is not endorsed by, affiliated with, or a product of Cambridge.</p>
+      </div>
+
+      <p style="margin-top:40px"><a href="/">← Back to Lantern · Teach</a> &nbsp;·&nbsp;
+        <a href="/tutor">The Lantern tutor →</a></p>
+    </article>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="/">
+      <svg style="color:var(--accent)"><use href="#i-lantern"/></svg>
+      <span class="brand-txt"><b>Lantern</b><span>Teach</span></span>
+    </a>
+    <nav class="foot-links">
+      <a href="/">For schools</a>
+      <a href="/tutor">For Students</a>
+      <a href="/safeguarding">Data &amp; safeguarding</a>
+      <a href="mailto:hello@lantern.school">Contact</a>
+    </nav>
+    <p class="foot-note">© 2026 Lantern</p>
+  </div>
+</footer>
+
+<script src="site.js?v=20260810a" defer></script>
+</body>
+</html>

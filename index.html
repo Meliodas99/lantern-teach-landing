@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lantern · Teach — the AI co-teacher for Cambridge Primary</title>
+<meta name="description" content="Plans, papers and marked reports in minutes, not late nights. Lantern · Teach drafts, builds and marks against the Cambridge Primary framework — and nothing reaches a child until the teacher approves it." />
+<meta name="theme-color" content="#f3efe5" />
+<link rel="canonical" href="https://lantern-teach-landing.vercel.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lantern-teach-landing.vercel.app/" />
+<meta property="og:site_name" content="Lantern" />
+<meta property="og:title" content="Lantern · Teach — the AI co-teacher for Cambridge Primary" />
+<meta property="og:description" content="Plans, papers and marked reports in minutes, not late nights. Grounded in the Cambridge Primary framework." />
+<meta property="og:image" content="https://lantern-teach-landing.vercel.app/shots/og-teach.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=20260814i" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lantern · Teach","applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"An AI co-teacher for Cambridge Primary schools: lesson plans, worksheets with answer keys, and marking of scanned scripts, grounded in the Cambridge Primary framework.","audience":{"@type":"EducationalAudience","educationalRole":"teacher"},"offers":{"@type":"Offer","availability":"https://schema.org/PreOrder","price":"0","priceCurrency":"GBP","description":"Free pilot for partner schools; pricing on request."}}
+</script>
+</head>
+<body class="has-dusk">
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2.6"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 2.9 7.9 7 9 4.1-1.1 7-4.6 7-9V6Z"/><path d="m9 12 2 2 4-4.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 8-6.5 8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3.5V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3Z"/><path d="M9 9.5h7M9 13h4.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 4v3M20 5.5h-3"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.3a3.2 3.2 0 0 1 0 5.4M18 20a5.6 5.6 0 0 0-2.2-4.4"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 20v-5.5M12 20V9.5M17 20V5.5"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2.5v3"/><path d="M10 5.5h12"/><rect x="8.5" y="8.5" width="15" height="15" rx="5"/><path d="M10 26.5h12"/><path d="M16 26.5v3"/><path d="M16 12.5c-2 1.6-3 3-3 4.5a3 3 0 0 0 6 0c0-1.5-1-2.9-3-4.5Z" fill="currentColor" stroke="none" opacity=".85"/></symbol>
+</svg>
+
+<!-- ──────────────────────────────── nav ─────────────────────────────────── -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg style="color:var(--accent)"><use href="#i-lantern"/></svg>
+      <span class="brand-txt"><b>Lantern</b><span>Teach</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#samples">Samples</a>
+      <a href="#link">Lantern Link</a>
+      <a href="#trust">Principles</a>
+      <a class="cross" href="/tutor">For Students →</a>
+    </nav>
+    <nav class="nav-links keep">
+      <a class="auth" href="https://lantern-teach-ui.vercel.app/">Log in / Sign up</a>
+      <a class="btn btn-accent btn-sm" href="#demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ═══════════════════════════ 1 · hero ═══════════════════════════════════ -->
+<section class="hero-v5 has-photo" data-hero>
+  <div class="hero-media">
+    <!-- Drop video/hero-animation.mp4 + hero-animation-poster.jpg to change this.
+         If the files are missing, motion.js swaps in the canvas below.
+         Served as the original uncompressed master — no transcode. -->
+    <video data-hero-video autoplay muted loop playsinline poster="video/hero-animation-poster.jpg" aria-hidden="true">
+      <source data-src="video/hero-animation.mp4" type="video/mp4" />
+    </video>
+    <canvas data-hero-canvas aria-hidden="true"
+            data-pages="docs/ws-1.png,docs/plan-1.png,docs/ws-2.png,docs/key-1.png,docs/ws-3.png"></canvas>
+  </div>
+  <div class="hero-scrim"></div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-rail">
+        <span class="hr-l"><i></i> Lantern AI for Cambridge Primary</span>
+      </div>
+      <h1 data-lines>Plan less.<br /><em>Teach more.</em></h1>
+      <p class="hs-lede">
+        Plan, prepare, and mark with confidence in a fraction of a second.
+        Lantern AI does the heavy lifting, you stay in control.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#demo">Book a school demo <svg class="arw" width="15" height="15"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-green" href="https://lantern-teach-ui.vercel.app/">Log in / Sign up</a>
+      </div>
+      <div class="hero-tags">
+        <span><svg><use href="#i-check-c"/></svg> Framework codes on every question</span>
+        <span><svg><use href="#i-check-c"/></svg> Answer keys stay teacher-only</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-figure uid-sky" data-fade>
+    <figure class="hf-photo">
+      <div class="uidemo" data-uidemo role="img" aria-label="The planner writing a Stage 4 lesson on switches: objective, starter, main activity, assessment and plenary.">
+        <div class="ud-chrome"><i></i><i></i><i></i><span>lantern-teach.app / planner</span></div>
+        <div class="ud-head"><span>Science · Stage 4 · Switches</span><button class="ud-gen" type="button" tabindex="-1">Generate</button></div>
+        <div class="ud-rows">
+          <div class="ud-row"><svg><use href="#i-check-c"/></svg><span class="ud-txt">Learning objective — how a switch opens &amp; closes a circuit</span></div>
+          <div class="ud-row"><svg><use href="#i-check-c"/></svg><span class="ud-txt">Starter · 10 min — flick a real light switch: what happens?</span></div>
+          <div class="ud-row"><svg><use href="#i-check-c"/></svg><span class="ud-txt">Main · 25 min — build a switch from a block &amp; paper clip</span></div>
+          <div class="ud-row"><svg><use href="#i-check-c"/></svg><span class="ud-txt">Assessment — 12 questions with the answer key</span></div>
+        </div>
+      </div>
+      <span class="ud-badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="#3f7d54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>40 papers</b><span>graded</span></span></span>
+      <span class="ud-badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="#d07a2e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>12 hrs saved</b><span>per week</span></span></span>
+    </figure>
+  </div>
+
+  <span class="hero-scroll" aria-hidden="true"><i></i> Scroll</span>
+</section>
+
+<!-- ═══════ 1b · sundowner band — statement, then curriculum coverage ══════ -->
+<section class="dusk" data-dusk>
+  <!-- Dust motes, populated by dust.js: individually drifting elements, each
+       on its own compositor layer. See the note in styles.css for why this is
+       not a tiled background. -->
+  <div class="dust-field" data-dust aria-hidden="true"></div>
+  <div class="dusk-scrim"></div>
+
+  <!-- The band opens on the mission itself. It used to open on a "Less
+       planning. More teaching." statement, which made the same promise this
+       heading makes 400px further down — one claim, two costumes. The heading
+       below is the one that survived: it names both audiences, and it is the
+       only one of the two that isn't a generic productivity line. -->
+  <div class="wrap mission-in" data-fade>
+    <p class="eyebrow">Our mission</p>
+    <h3 data-lines>Give teachers their evenings back, and every child a
+      <em class="kw">consistent</em> education.</h3>
+    <p class="mission-lede">Great teaching shouldn't mean late nights writing plans and marking
+      papers. Lantern AI works with your curriculum to make the work behind great teaching faster and easier.</p>
+
+    <div class="mission-pledges">
+      <div class="mission-pledge">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3.5 10.6 8 15.2 16.5 5.4"/></svg>
+        <div><b>Framework-coded</b><span>Every objective carries its code.</span></div>
+      </div>
+      <div class="mission-pledge">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3.5 10.6 8 15.2 16.5 5.4"/></svg>
+        <div><b>Built with teachers</b><span>Shaped in real classrooms.</span></div>
+      </div>
+      <div class="mission-pledge">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3.5 10.6 8 15.2 16.5 5.4"/></svg>
+        <div><b>One thread</b><span>Plan to report, never re-typed.</span></div>
+      </div>
+      <div class="mission-pledge">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3.5 10.6 8 15.2 16.5 5.4"/></svg>
+        <div><b>Teacher approves</b><span>Nothing reaches a child first.</span></div>
+      </div>
+    </div>
+
+    <!-- The four figures, out of the single glass panel they shared and onto
+         four tiles of their own — the same object the coverage cards are.
+         The per-stat Target/Live chips are gone; the label above the row
+         carries the framing for all four. -->
+    <p class="mission-tiles-lbl">What we're building toward</p>
+    <div class="mission-tiles">
+      <div class="mission-tile">
+        <b><span data-count="12">0</span><i>+</i></b>
+        <span>Hours back per teacher, each week</span>
+      </div>
+      <div class="mission-tile">
+        <b><span data-count="10">0</span><i>×</i></b>
+        <span>Faster than marking by hand</span>
+      </div>
+      <div class="mission-tile">
+        <b data-count="6">0</b>
+        <span>Stages covered today</span>
+      </div>
+      <div class="mission-tile">
+        <b><span data-count="100">0</span><i>%</i></b>
+        <span>Teacher-approved before a child sees it</span>
+      </div>
+    </div>
+
+    <!-- Coverage, demoted from its own beat to one line. Three of the four
+         cards it replaces said "Next" — three quarters of the block was
+         roadmap carrying the same weight as the board we actually ship. -->
+    <div class="cover-strip">
+      <span class="cover-live">Live</span>
+      <b>Cambridge Primary</b>
+      <span class="cover-sub">Stages 1–6 · English, Maths &amp; Science</span>
+      <span class="cover-next">Next — Lower Secondary · IB PYP · IB MYP.
+        <a href="#demo">Tell us what you need</a></span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════ 2 · the marker trail ═══════════════════════ -->
+<section class="trail" id="how" data-trail>
+  <!-- The red tape holding the sheet down at its top edge — straddles the
+       seam, half on the band, half on the paper. Pure decoration. -->
+  <span class="trail-tape" aria-hidden="true"></span>
+
+  <!-- The sheet opens on a single centred welcome, Marble-fashion: no
+       eyebrow, no lede — the "one thread" promise the old heading made is
+       carried by the trail itself, which now starts up on the band. -->
+  <div class="wrap trail-head">
+    <div class="sec-head trail-welcome" data-fade>
+      <h2 data-lines>Welcome to<br>Lantern<span class="tw-dot">.</span></h2>
+    </div>
+  </div>
+
+  <div class="trail-in">
+    <div class="trail-rail" aria-hidden="true">
+      <svg class="tr-svg" preserveAspectRatio="none" focusable="false">
+        <path class="tr-pale" d="" />
+        <path class="tr-lit" d="" />
+      </svg>
+      <span class="tr-bead"></span>
+    </div>
+
+    <div class="trail-steps">
+      <article class="tstep">
+        <span class="tstep-when">
+        </span>
+        <span class="ws-num">01 — Plan</span>
+        <h3>The plan writes itself.</h3>
+        <p>Pick the subject, stage and unit. The plan arrives sectioned, framework-coded
+          and printable — then steer it in one sentence, or refine a single section
+          without disturbing the rest.</p>
+        <span class="ws-out"><svg><use href="#i-check-c"/></svg> Objectives coded · print-ready</span>
+        <div class="tdepth" data-depth>
+          <div class="tseg" role="group" aria-label="Choose a view of the planning step">
+            <button type="button" class="tseg-b" aria-pressed="true" data-depth-to="wiz">Walkthrough</button>
+            <button type="button" class="tseg-b" aria-pressed="false" data-depth-to="app">In the app</button>
+          </div>
+          <div class="tdepth-pane on" data-depth-pane="wiz">
+          <figure class="tshot tshot-wiz" data-wiz="plan"
+                  aria-label="The Create Lesson Plan flow: choose subject and stage, choose the unit, generate, and the finished framework-coded plan.">
+            <div class="wz-rail" aria-hidden="true">
+              <span class="wz-pip" data-pip="0"><i>1</i> Subject &amp; details</span>
+              <span class="wz-pip" data-pip="1"><i>2</i> Plan options</span>
+              <span class="wz-pip" data-pip="2"><i>3</i> Generate</span>
+            </div>
+
+            <div class="wz-stage">
+              <!-- 1 · subject & details -->
+              <div class="wz-pane" data-pane="0">
+                <p class="wz-lbl">Plan type</p>
+                <div class="wz-seg">
+                  <span>Long-term</span><span class="sel">Short-term</span><span>Annual</span>
+                </div>
+                <p class="wz-lbl">Stage</p>
+                <div class="wz-grid">
+                  <span>Stage 1</span><span>Stage 2</span><span>Stage 3</span>
+                  <span data-pick="stage">Stage 4<b>Year 3</b></span><span>Stage 5</span><span>Stage 6</span>
+                </div>
+                <p class="wz-lbl">Subject</p>
+                <span class="wz-chip on"><i></i> Science</span>
+              </div>
+
+              <!-- 2 · plan options -->
+              <div class="wz-pane" data-pane="1">
+                <p class="wz-lbl">Unit</p>
+                <div class="wz-select" data-pick="unit">
+                  <span class="wz-val">Unit 6 · Electricity</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  <ul class="wz-menu">
+                    <li>Unit 1 · Living things</li><li>Unit 2 · Energy</li><li>Unit 3 · Materials</li>
+                    <li>Unit 4 · Earth and its habitats</li><li>Unit 5 · Light</li><li class="hl">Unit 6 · Electricity</li>
+                  </ul>
+                </div>
+                <div class="wz-toggle">
+                  <span>Whole unit (every lesson)</span>
+                  <i data-pick="toggle"></i>
+                </div>
+                <p class="wz-lbl">Lesson number</p>
+                <div class="wz-num">5</div>
+                <p class="wz-lbl">Guide the agent <em>optional</em></p>
+                <div class="wz-field"><span data-type="Keep the practical to household materials"></span><b class="wz-car"></b></div>
+                <div class="wz-foot">
+                  <span class="wz-valid"><svg><use href="#i-check-c"/></svg> Step 2 of 3 · this step is valid</span>
+                  <span class="wz-btn" data-press>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/></svg>
+                    Generate plan
+                    <i class="wz-ptr" aria-hidden="true"></i>
+                  </span>
+                </div>
+              </div>
+
+              <!-- 3 · generating -->
+              <div class="wz-pane" data-pane="2">
+                <div class="wz-gen">
+                  <span class="wz-spin" aria-hidden="true"></span>
+                  <p class="wz-lbl">Drafting the plan…</p>
+                  <h4>Around 30 seconds</h4>
+                  <p class="wz-note">Working from <b>Unit 6 — Electricity</b> in your school's own
+                    Cambridge scheme of work and learner book.</p>
+                  <div class="wz-bar"><i></i></div>
+                </div>
+              </div>
+
+              <!-- 4 · the finished plan -->
+              <div class="wz-pane wz-plan" data-pane="3">
+                <div class="wz-doc">
+                  <p class="wz-doc-h">Lesson planning</p>
+                  <p class="wz-doc-s">Unit 6: Electricity · Lesson 5 — Cambridge Primary Science Stage 4</p>
+                  <p class="wz-lbl">Learning objectives from the framework</p>
+                  <ul class="wz-obj">
+                    <li><em>4Pe.01</em> Know that an electrical device will not work if there is a break in the circuit</li>
+                    <li><em>4Pe.02</em> Describe how a simple switch is used to open and close a circuit</li>
+                    <li><em>4TWSc.03</em> Choose equipment from a provided selection and use it appropriately</li>
+                  </ul>
+                  <div class="wz-cols">
+                    <div><p class="wz-lbl">Learning intentions</p>
+                      <p>Understand how a simple switch opens and closes a circuit</p></div>
+                    <div><p class="wz-lbl">Success criteria</p>
+                      <p>I can build a working switch and describe how it opens the circuit</p></div>
+                  </div>
+                  <p class="wz-lbl">Mental strategies</p>
+                  <table class="wz-tbl">
+                    <tr class="wz-rfrow" data-rfrow><td>Prior knowledge recall</td>
+                        <td><span class="wz-rfval" data-swap="Listing metals as conductors and non-metals as insulators to decide switch parts" data-swap-to="Sorting a spoon and a rubber band into conductors and insulators">Listing metals as conductors and non-metals as insulators to decide switch parts</span><span class="wz-rf" data-rf>Refine<i class="wz-ptr" aria-hidden="true"></i></span></td></tr>
+                    <tr><td>Cause and effect</td>
+                        <td>If the paper clip touches both drawing pins the circuit is complete, so the lamp lights</td></tr>
+                  </table>
+                </div>
+                <span class="wz-done"><svg><use href="#i-check-c"/></svg> Framework-coded · print-ready</span>
+              </div>
+            </div>
+          </figure>
+          </div>
+          <div class="tdepth-pane fp" data-depth-pane="app">
+            <div class="fp-stage tstage" data-fp-solo>
+            <!-- ─── plans · the real plan detail page ─── -->
+            <div class="fp-scene on" data-scene="plans">
+              <div class="fp-plan">
+                <header class="fp-doc-head">
+                  <h4 class="fp-doc-h">Science Stage 4 Unit 6 — Short Term Plan</h4>
+                  <div class="fp-chiprow">
+                    <span class="fp-tag subject"><i></i>Science</span>
+                    <span class="fp-tag">Stage 4</span>
+                    <span class="fp-tag quiet">Unit 6</span>
+                    <span class="wz-btn sm fp-planbtn" data-plan-press>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/></svg>
+                      Make a worksheet from this plan
+                      <i class="wz-ptr" aria-hidden="true"></i></span>
+                  </div>
+                </header>
+                <div class="fp-viewbar" data-plan-view>
+                  <div class="fp-seg"><span class="on">Sections</span><span>Full plan</span></div>
+                  <p class="fp-note">Select sections to change them together — or refine any one card on its own.</p>
+                </div>
+                <p class="fp-grouplab" data-plan-lab>Before the lesson</p>
+                <div class="fp-sect" data-sect="1">
+                  <h5><span class="fp-selpick">+ Select</span>Framework objectives</h5>
+                  <ul>
+                    <li><b>4Pe.01</b> — an electrical device will not work if there is a break in the circuit</li>
+                    <li><b>4Pe.02</b> — how a simple switch is used to open and close a circuit</li>
+                    <li><b>4TWSc.03</b> — choose equipment from a provided selection</li>
+                  </ul>
+                  <div class="fp-sect-foot">
+                    <span class="fp-ghost"><svg><use href="#i-spark"/></svg>Refine this</span>
+                    <span class="fp-chipbtn">Match framework wording</span>
+                    <span class="fp-chipbtn">Narrow to one focus</span>
+                  </div>
+                </div>
+                <div class="fp-sect" data-sect="2">
+                  <h5><span class="fp-selpick">+ Select</span>Success criteria</h5>
+                  <ul>
+                    <li>I can explain that a switch works by making or breaking a circuit</li>
+                    <li>I can build a working switch and describe how it opens and closes</li>
+                  </ul>
+                  <div class="fp-sect-foot">
+                    <span class="fp-ghost"><svg><use href="#i-spark"/></svg>Refine this</span>
+                    <span class="fp-chipbtn">Make them checkable</span>
+                    <span class="fp-chipbtn">Add one for the practical</span>
+                  </div>
+                </div>
+                <div class="fp-toastc" data-plan-toast>Writing questions from this plan…</div>
+              </div>
+            </div>
+            </div>
+          </div>
+        <p class="tdepth-out">The plan it writes is a real export — <a href="#samples">read the actual paper below</a> or <a href="samples/lantern-lesson-plan.pdf" download>download the PDF</a>.</p>
+        </div>
+      </article>
+
+      <article class="tstep">
+        <span class="tstep-when"></span>
+        <span class="ws-num">02 — Prepare</span>
+        <h3>Build papers with one click.</h3>
+        <p>Build tailored papers for any topic in seconds. Print instantly, or release digitally and let students submit online. </p>
+        <span class="ws-out"><svg><use href="#i-check-c"/></svg>Objectives coded · AI-refine</span>
+        <div class="tdepth" data-depth>
+          <div class="tseg" role="group" aria-label="Choose a view of the paper step">
+            <button type="button" class="tseg-b" aria-pressed="true" data-depth-to="wiz">Walkthrough</button>
+            <button type="button" class="tseg-b" aria-pressed="false" data-depth-to="app">In the app</button>
+          </div>
+          <div class="tdepth-pane on" data-depth-pane="wiz">
+          <figure class="tshot tshot-wiz" data-wiz="sheet"
+                  aria-label="The Create Worksheet flow: name it, choose the unit, set the question mix and demand, generate, and the finished paper with its answer key.">
+            <div class="wz-rail" aria-hidden="true">
+              <span class="wz-pip" data-pip="0"><i>1</i> Subject &amp; details</span>
+              <span class="wz-pip" data-pip="1"><i>2</i> Question options</span>
+              <span class="wz-pip" data-pip="2"><i>3</i> Generate</span>
+            </div>
+
+            <div class="wz-stage">
+              <!-- 1 · what it is, and which unit it comes from -->
+              <div class="wz-pane" data-pane="0">
+                <p class="wz-lbl">Output type</p>
+                <div class="wz-quad">
+                  <span class="sel">Worksheet</span><span>Quiz</span>
+                  <span>Homework</span><span>Retrieval starter</span>
+                </div>
+                <p class="wz-lbl">Name</p>
+                <div class="wz-field wz-field-1"><span data-type="Science · Living things and their habitats"></span><b class="wz-car"></b></div>
+                <p class="wz-lbl">Unit</p>
+                <div class="wz-select wz-up" data-pick="unit">
+                  <span class="wz-val">Unit 1 · Living things and their habitats</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  <ul class="wz-menu">
+                    <li class="hl">Unit 1 · Living things and their habitats</li><li>Unit 2 · Energy</li>
+                    <li>Unit 3 · Materials</li><li>Unit 4 · Light</li><li>Unit 5 · Electricity</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 2 · the mix and the demand -->
+              <div class="wz-pane" data-pane="1">
+                <p class="wz-lbl">Question mix <em>12 questions</em></p>
+                <div class="wz-mix">
+                  <div><span>Fluency</span><b data-count="6">0</b></div>
+                  <div><span>Reasoning</span><b data-count="4">0</b></div>
+                  <div><span>Problem solving</span><b data-count="2">0</b></div>
+                </div>
+                <p class="wz-lbl">Demand</p>
+                <div class="wz-seg">
+                  <span>Support</span><span class="sel">Core</span><span>Stretch</span>
+                </div>
+                <p class="wz-lbl">Add a constraint</p>
+                <div class="wz-chips">
+                  <span>EAL learners</span><span>No printing</span>
+                  <span data-pick="key">Include answer key</span><span>Group work</span>
+                </div>
+                <div class="wz-foot">
+                  <span class="wz-valid"><svg><use href="#i-check-c"/></svg> Step 2 of 3 · this step is valid</span>
+                  <span class="wz-btn" data-press>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/></svg>
+                    Generate 12 questions
+                    <i class="wz-ptr" aria-hidden="true"></i>
+                  </span>
+                </div>
+              </div>
+
+              <!-- 3 · writing the questions -->
+              <div class="wz-pane" data-pane="2">
+                <div class="wz-gen">
+                  <span class="wz-spin" aria-hidden="true"></span>
+                  <p class="wz-lbl">Writing the questions…</p>
+                  <h4>Around 30 seconds</h4>
+                  <p class="wz-note">Drawing from <b>Unit 1 — Living things and their habitats</b> in your Science
+                    Stage 4 learner book and past papers, matched to the mark scheme.</p>
+                  <div class="wz-bar"><i></i></div>
+                </div>
+              </div>
+
+              <!-- 4 · the finished paper -->
+              <div class="wz-pane wz-plan" data-pane="3">
+                <div class="wz-paper">
+                  <div class="wz-scroll" data-scroll>
+                  <div class="wz-qs">
+
+                    <div class="wz-ph">
+                      <p>SESSION: 2026-27</p>
+                      <p>GRADE &ndash; 4 &nbsp;&nbsp; SUBJECT: PRIMARY SCIENCE</p>
+                      <p><b>Unit 1: Living Things and Their Habitats &mdash; Illustrated Worksheet</b></p>
+                      <p class="mm">M.M. &ndash; 18</p>
+                    </div>
+
+                    <table class="wz-meta">
+                      <tr><td>Name: <i></i></td><td>Marks obtained: <i></i></td></tr>
+                      <tr><td>Grade: <i></i></td><td>Teacher&rsquo;s remarks: <i></i></td></tr>
+                      <tr><td>Roll no.: <i></i></td><td>Teacher&rsquo;s sign: <i></i></td></tr>
+                      <tr><td>Date: <i></i></td><td>Parent&rsquo;s sign: <i></i></td></tr>
+                    </table>
+
+                    <p class="wz-topic">TOPIC: Unit 1: Living Things and Their Habitats</p>
+
+                    <div class="wz-item">
+                      <p class="wz-q"><b>1.</b> Look at the human skeleton. Write the correct bone name
+                        next to each letter.<em>(1)</em></p>
+                      <div class="wz-wordbox"><span>skull</span><span>jaw</span><span>rib cage</span><span>spine</span><span>leg bones</span></div>
+                      <p class="wz-sub">a) A is the <i></i> &nbsp; b) B is the <i></i> &nbsp; c) C is the <i></i></p>
+                    </div>
+
+                    <div class="wz-item">
+                      <p class="wz-q"><b>2.</b> Write True or False for each statement about skeletons.<em>(1)</em></p>
+                      <p class="wz-sub">a) The skeleton protects soft organs inside the body. <i></i></p>
+                      <p class="wz-sub">b) Bones are soft and bendy. <i></i></p>
+                      <p class="wz-sub">c) The rib cage protects the heart and lungs. <i></i></p>
+                    </div>
+
+                    <div class="wz-item">
+                      <p class="wz-q"><b>3.</b> Look at the eight animals in the picture. Answer the questions.<em>(2)</em></p>
+                      <img class="wz-fig" src="shots/wz-animals.png" loading="lazy"
+                           alt="Eight animals: parrot, beetle, tiger, frog, jellyfish, goldfish, worm and crab." />
+                      <p class="wz-sub">a) Name two vertebrates from the picture.</p>
+                      <p class="wz-sub">b) Name two invertebrates that have an exoskeleton.</p>
+                      <p class="wz-sub">c) Which vertebrate group does the frog belong to?</p>
+                    </div>
+
+                    <div class="wz-item">
+                      <p class="wz-q"><b>4.</b> Underline the correct word in each sentence about how
+                        muscles make bones move.<em>(1)</em></p>
+                      <p class="wz-sub">a) When a muscle gets shorter we say it (contracts / relaxes).</p>
+                      <p class="wz-sub">b) Muscles always work in (pairs / groups of three).</p>
+                    </div>
+
+                  </div>
+                  </div>
+                </div>
+                <span class="wz-done"><svg><use href="#i-check-c"/></svg> Marks per question · figures drawn to match · answer key generated with it</span>
+            </div>
+          </figure>
+          </div>
+          <div class="tdepth-pane fp" data-depth-pane="app">
+            <div class="fp-stage tstage" data-fp-solo>
+            <!-- ─── worksheets · the paper takes shape ───────────────────────
+                 The authoring view the teacher actually works in: per-question
+                 cards with their own actions, a rail that carries the difficulty
+                 mix and the contents list, and the same Questions / Full paper
+                 switch DocDetail ships. The scene plays the four things a teacher
+                 does to a fresh paper — add a question after one, re-order, read
+                 the contents, then check the printed page. -->
+            <div class="fp-scene on" data-scene="worksheets">
+              <div class="fp-ws">
+                <div class="fp-ws-cards">
+                  <div class="fp-viewbar">
+                    <div class="fp-seg" data-ws-seg>
+                      <span class="on">Questions</span>
+                      <span>Full paper<i class="wz-ptr" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="fp-orderbar" data-ws-order>
+                      <b>Order changed</b>
+                      <span class="fp-chipbtn">Discard</span>
+                      <span class="wz-btn sm" data-ws-saveorder>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5 9-10"/></svg>
+                        Save order<i class="wz-ptr" aria-hidden="true"></i></span>
+                    </div>
+                  </div>
+
+                  <!-- Questions view — the cards. Numbers are set by site.js so an
+                       insert or a re-order renumbers the paper, like the app. -->
+                  <div class="fp-qlist" data-ws-list>
+                    <article class="fp-qc" data-q="a">
+                      <header><i class="fp-qn">1</i><span class="fp-qk">Short answer</span><span class="fp-tag quiet">Unit 6</span><b class="fp-qm">3 marks</b></header>
+                      <p>Read each statement about switches and circuits, then answer the questions.</p>
+                      <div class="fp-qacts" data-ws-acts>
+                        <span><svg><use href="#i-spark"/></svg>Refine this</span><span>Make easier</span><span>Swap question</span>
+                        <span class="add" data-ws-add>+ Add after<i class="wz-ptr" aria-hidden="true"></i></span>
+                      </div>
+                    </article>
+                    <article class="fp-qc" data-q="new">
+                      <header><i class="fp-qn">2</i><span class="fp-qk">Short answer</span><b class="fp-qm">2 marks</b><span class="fp-newtag">New</span></header>
+                      <p>Name a material that will not let the current through.</p>
+                    </article>
+                    <article class="fp-qc" data-q="b">
+                      <header><i class="fp-qn">3</i><span class="fp-qk">Multiple choice</span><b class="fp-qm">1 mark</b></header>
+                      <p>Which of these materials lets electric current flow through it?</p>
+                    </article>
+                    <article class="fp-qc has-fig" data-q="c">
+                      <header><i class="fp-qn">4</i><span class="fp-qk">Diagram</span><b class="fp-qm">2 marks</b></header>
+                      <p>Label the switch and the cell in the circuit below.</p>
+                      <div class="fp-figwrap">
+                        <svg class="fp-fig" viewBox="0 0 220 92" role="img" aria-label="A simple circuit: a cell, an open switch and a bulb">
+                          <path class="w" d="M42 68H56M76 68h22M122 68h56M178 68V30M178 30h-72M92 30H42M42 30v38"/>
+                          <path class="w" d="M106 20v20M92 24v12"/>
+                          <circle class="w" cx="110" cy="68" r="12"/>
+                          <path class="w" d="m102 60 16 16M118 60l-16 16"/>
+                          <circle class="d" cx="56" cy="68" r="2.8"/><circle class="d" cx="76" cy="68" r="2.8"/>
+                          <path class="w lever" d="M56 68 74 54"/>
+                          <text class="flab" x="66" y="88">switch</text>
+                          <text class="flab" x="99" y="13">cell</text>
+                        </svg>
+                      </div>
+                    </article>
+                  </div>
+
+                  <!-- Full paper view — the rendered page, scrolled. -->
+                  <div class="fp-paper" data-ws-paper>
+                    <div class="fp-paper-scroll">
+                      <div class="fp-paper-roll" data-ws-roll>
+                        <p class="fp-paper-h">Science · Stage 4 · Unit 6 — Electricity</p>
+                        <p class="fp-paper-meta">Name ______________________  Class 4B  ·  14 marks  ·  30 mins</p>
+                        <p class="fp-paper-q"><b>1.</b> Read each statement about switches and circuits, then answer the questions. <em>(3)</em></p>
+                        <p class="fp-paper-rule"></p>
+                        <p class="fp-paper-q"><b>2.</b> Name a material that will not let the current through. <em>(2)</em></p>
+                        <p class="fp-paper-rule"></p>
+                        <p class="fp-paper-q"><b>3.</b> Which of these materials lets electric current flow through it? <em>(1)</em></p>
+                        <p class="fp-paper-opt">A copper wire &nbsp; B plastic ruler &nbsp; C wooden lolly stick &nbsp; D rubber band</p>
+                        <p class="fp-paper-q"><b>4.</b> Label the switch and the cell in the circuit below. <em>(2)</em></p>
+                        <div class="fp-figwrap onpage">
+                          <svg class="fp-fig" viewBox="0 0 220 92" role="img" aria-label="A simple circuit: a cell, an open switch and a bulb">
+                            <path class="w" d="M42 68H56M76 68h22M122 68h56M178 68V30M178 30h-72M92 30H42M42 30v38"/>
+                            <path class="w" d="M106 20v20M92 24v12"/>
+                            <circle class="w" cx="110" cy="68" r="12"/>
+                            <path class="w" d="m102 60 16 16M118 60l-16 16"/>
+                            <circle class="d" cx="56" cy="68" r="2.8"/><circle class="d" cx="76" cy="68" r="2.8"/>
+                            <path class="w lever" d="M56 68 74 54"/>
+                            <text class="flab" x="66" y="88">switch</text>
+                            <text class="flab" x="99" y="13">cell</text>
+                          </svg>
+                        </div>
+                        <p class="fp-paper-q"><b>5.</b> Rana's torch stops working. Write two things she should check first. <em>(2)</em></p>
+                        <p class="fp-paper-rule"></p>
+                        <p class="fp-paper-q"><b>6.</b> Explain why the bulb goes out when the switch is opened. <em>(2)</em></p>
+                        <p class="fp-paper-rule"></p>
+                        <p class="fp-paper-q"><b>7.</b> Draw a circuit that would make two bulbs light at the same time. <em>(2)</em></p>
+                        <p class="fp-paper-rule"></p>
+                      </div>
+                    </div>
+                    <p class="fp-hint center">Exactly what prints — answer key on the next page.</p>
+                  </div>
+                </div>
+
+                <aside class="fp-rail" data-ws-rail>
+                  <div class="fp-railmix">
+                    <p class="fp-lbl">Difficulty mix</p>
+                    <div class="fp-mix" role="img" aria-label="2 recall, 3 apply, 1 stretch">
+                      <i class="recall" data-mix-seg="1"></i><i class="apply" data-mix-seg="2"></i><i class="stretch" data-mix-seg="3"></i>
+                    </div>
+                    <ul class="fp-mixleg">
+                      <li><i class="dot recall"></i>Recall<b data-mix-n="2">0</b></li>
+                      <li><i class="dot apply"></i>Apply<b data-mix-n="3" data-mix-plus="4">0</b></li>
+                      <li><i class="dot stretch"></i>Stretch<b data-mix-n="1">0</b></li>
+                    </ul>
+                    <p class="fp-total"><b data-ws-count="12" data-ws-plus="14">0</b> marks · <span data-ws-qn>6</span> questions</p>
+                  </div>
+                  <div class="fp-railtabs" data-ws-tabs>
+                    <span class="fp-railtab on" data-ws-tab="refine"><svg><use href="#i-spark"/></svg>Refine</span>
+                    <span class="fp-railtab" data-ws-tab="contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Contents<b data-ws-tocn>6</b><i class="wz-ptr" aria-hidden="true"></i></span>
+                  </div>
+
+                  <div class="fp-railpane on" data-ws-pane="refine">
+                    <div class="fp-refbox">
+                      <p class="fp-refph">Ask AI to regenerate or edit… (e.g. 'Make this more hands-on')</p>
+                      <span class="fp-send"><svg><use href="#i-arrow"/></svg></span>
+                    </div>
+                    <div class="fp-quick"><span>Make it easier</span><span>Make it harder</span><span>Shorten it</span></div>
+                    <p class="fp-hint">Tip: click any question to refine just that one — or leave it and edit the whole worksheet.</p>
+                  </div>
+
+                  <div class="fp-railpane" data-ws-pane="contents">
+                    <div class="fp-toc" data-ws-toc>
+                      <span class="fp-toc-row"><b>Q1</b><span>Switches and circuits</span><i>3</i></span>
+                      <span class="fp-toc-row new"><b>Q2</b><span>Insulators — name one</span><i>2</i></span>
+                      <span class="fp-toc-row"><b>Q3</b><span>Conductors — choose one</span><i>1</i></span>
+                      <span class="fp-toc-row"><b>Q4</b><span>Label the circuit</span><i>2</i></span>
+                      <span class="fp-toc-row"><b>Q5</b><span>The torch that stopped</span><i>2</i></span>
+                      <span class="fp-toc-row"><b>Q6</b><span>Why the bulb goes out</span><i>2</i></span>
+                      <span class="fp-toc-row"><b>Q7</b><span>Two bulbs, one circuit</span><i>2</i></span>
+                    </div>
+                    <p class="fp-hint">Every question, its marks and where it sits — click one to jump to it.</p>
+                  </div>
+                </aside>
+              </div>
+              <div class="fp-toastc" data-ws-toast>Added a question after Q1</div>
+            </div>
+            </div>
+          </div>
+        <p class="tdepth-out">This paper exists — <a href="#samples">read the actual worksheet below</a> or <a href="samples/lantern-worksheet.pdf" download>download the PDF</a>.</p>
+        </div>
+      </article>
+
+      <article class="tstep">
+        <span class="ws-num">03 — Mark</span>
+        <h3>Grade with AI.</h3>
+        <p>Scan & upload examp papers. Every answer is marked against Cambridge criteria, returning a fully graded class set in seconds.</p>
+        <span class="ws-out"><svg><use href="#i-lock"/></svg> Marks stay proposals until you publish</span>
+        <div class="tdepth" data-depth>
+          <div class="tseg" role="group" aria-label="Choose a view of the marking step">
+            <button type="button" class="tseg-b" aria-pressed="true" data-depth-to="wiz">Walkthrough</button>
+            <button type="button" class="tseg-b" aria-pressed="false" data-depth-to="app">In the app</button>
+          </div>
+          <div class="tdepth-pane on" data-depth-pane="wiz">
+          <figure class="tshot tshot-wiz" data-wiz="mark"
+                  aria-label="Marking a class set: one scan splits into named pages, the Eye reads each script and marks it, the queue shows only what it is unsure of, and your override redraws the mark on the paper.">
+            <div class="wz-rail" aria-hidden="true">
+              <span class="wz-pip" data-pip="0"><i>1</i> The pile</span>
+              <span class="wz-pip" data-pip="1"><i>2</i> It reads</span>
+              <span class="wz-pip" data-pip="2"><i>3</i> What it&rsquo;s unsure of</span>
+            </div>
+
+            <div class="wz-stage">
+              <!-- 1 · one PDF becomes 28 named scripts -->
+              <div class="wz-pane" data-pane="0">
+                <div class="wz-pdf" data-drop>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sheet"/></svg>
+                  Desert-habitats-check_Kingfisher.pdf <em>28 pages</em>
+                </div>
+                <div class="wz-fan" data-fan>
+                  <div class="wz-pg"><i></i><i></i><i></i><i></i><i></i><span class="wz-pgt">Alice Smith</span></div>
+                  <div class="wz-pg"><i></i><i></i><i></i><i></i><i></i><span class="wz-pgt">Jamal Okafor</span></div>
+                  <div class="wz-pg"><i></i><i></i><i></i><i></i><i></i><span class="wz-pgt">Mia Reyes</span></div>
+                  <div class="wz-pg wz-ask" data-fix><i></i><i></i><i></i><i></i><i></i>
+                    <span class="wz-pgt"><b class="wz-was">? page 7</b><b class="wz-now">Rhea Kapoor</b></span></div>
+                  <span class="wz-fanmore">+ 24 more</span>
+                </div>
+                <span class="wz-matched" data-land>
+                  <svg><use href="#i-check-c"/></svg> 28 of 28 pages matched to a name
+                </span>
+              </div>
+
+              <!-- 2 · it reads the handwriting and marks as it goes -->
+              <div class="wz-pane" data-pane="1">
+                <div class="wz-sheet">
+                  <b class="wz-sh">DESERT HABITATS CHECK</b>
+                  <span class="wz-sl">Name: Alice Smith &nbsp;&middot;&nbsp; 24 Oct</span>
+                  <div class="wz-qa">
+                    <span class="wz-sq">Q1. Name two plants that live in the desert.</span>
+                    <span class="wz-hw">Cactus and yucca.</span>
+                    <b class="wz-mark" data-stamp="0">&#10003; 1/1</b>
+                  </div>
+                  <div class="wz-qa">
+                    <span class="wz-sq">Q2. Describe the desert climate.</span>
+                    <span class="wz-hw">It is very hot in the day and cold at night.</span>
+                    <b class="wz-mark" data-stamp="1">&#10003; 1/1</b>
+                  </div>
+                  <div class="wz-qa">
+                    <span class="wz-sq">Q3. Name two ways animals survive the heat.</span>
+                    <span class="wz-hw">They hide in burrows in the day and they come out at night.</span>
+                    <b class="wz-mark" data-stamp="2">? 1/2</b>
+                    <span class="wz-conf" data-conf>61% sure</span>
+                  </div>
+                  <div class="wz-qa">
+                    <span class="wz-sq">Q4. Why does a cactus have a thick stem?</span>
+                    <span class="wz-hw">To store water inside it.</span>
+                    <b class="wz-mark" data-stamp="3">&#10003; 1/1</b>
+                  </div>
+                  <div class="wz-qa">
+                    <span class="wz-sq">Q5. Name one desert animal that comes out at night.</span>
+                    <span class="wz-hw">The fennec fox.</span>
+                    <b class="wz-mark" data-stamp="4">&#10003; 1/1</b>
+                  </div>
+                  <b class="wz-mark wz-total" data-stamp="t">5/6</b>
+                  <div class="wz-beam" data-beam></div>
+                </div>
+              </div>
+
+              <!-- 3 · only what it is unsure of -->
+              <div class="wz-pane" data-pane="2">
+                <div class="wz-big"><em data-count="171">0</em> answers it&rsquo;s sure of</div>
+                <div class="wz-said">The other 25 wait for your eye.</div>
+                <div class="wz-stack"><i class="a"></i><i class="p"></i><i class="d"></i></div>
+                <div class="wz-legend">
+                  <span class="a">171 sure</span><span class="p">19 nearly sure</span><span class="d">6 unsure</span>
+                </div>
+                <p class="wz-lbl wz-lbl-r">Waiting for you &middot; least sure first <em>+17 more</em></p>
+                <div class="wz-queue">
+                  <span class="wz-qc"><b>Q3<i>61% sure</i></b><em>A. Smith &middot; it says 1 of 2</em><u style="--s:61%"></u></span>
+                  <span class="wz-qc"><b>Q3<i>64% sure</i></b><em>J. Okafor &middot; it says 1 of 2</em><u style="--s:64%"></u></span>
+                  <span class="wz-qc"><b>Q3<i>68% sure</i></b><em>M. Reyes &middot; it says 0 of 2</em><u style="--s:68%"></u></span>
+                  <span class="wz-qc"><b>Q6<i>71% sure</i></b><em>L. Chen &middot; it says 2 of 3</em><u style="--s:71%"></u></span>
+                  <span class="wz-qc p2"><b>Q5<i>74% sure</i></b><em>N. Patel &middot; it says 1 of 1</em><u style="--s:74%"></u></span>
+                  <span class="wz-qc p2"><b>Q1<i>77% sure</i></b><em>S. Ahmed &middot; it says 1 of 1</em><u style="--s:77%"></u></span>
+                  <span class="wz-qc p2"><b>Q4<i>79% sure</i></b><em>H. Tanaka &middot; it says 0 of 1</em><u style="--s:79%"></u></span>
+                  <span class="wz-qc p2"><b>Q2<i>81% sure</i></b><em>G. M&uuml;ller &middot; it says 1 of 2</em><u style="--s:81%"></u></span>
+                </div>
+                <div class="wz-acts">
+                  <span class="wz-act">Accept the 171 it&rsquo;s sure of</span>
+                  <span class="wz-act go">Start with the 25 &rarr;</span>
+                </div>
+              </div>
+
+              <!-- 4 · her whole script, and the one question that stopped it -->
+              <div class="wz-pane wz-plan" data-pane="3">
+                <div class="wz-revhead">
+                  <b>Alice Smith &mdash; Desert habitats check</b>
+                  <em>script 4 of 28 &middot; 6 questions</em>
+                </div>
+                <div class="wz-ov">
+                  <div class="wz-mini">
+                    <span class="wz-sq">Q3. Name two ways animals survive the heat.</span>
+                    <span class="wz-hw">They hide in burrows in the day and they come out at night.</span>
+                    <span class="wz-penline" data-pen>? 1/2<i class="wz-strike"></i></span>
+                    <span class="wz-pennew" data-pennew>&#10003; 2/2</span>
+                  </div>
+
+                  <div class="wz-qlist">
+                    <div class="wz-qrow ok" data-qrow><b>Q1</b><span>Two desert plants</span><u>1/1</u><i>sure</i></div>
+                    <div class="wz-qrow ok" data-qrow><b>Q2</b><span>The desert climate</span><u>1/1</u><i>sure</i></div>
+
+                    <div class="wz-qexp" data-qrow data-flag>
+                      <div class="wz-qexp-h">
+                        <b>Q3</b><span>Two ways animals survive the heat</span>
+                        <i><span class="wz-was">unsure &middot; 61%</span><span class="wz-now">your mark</span></i>
+                      </div>
+                      <div class="wz-qexp-b">
+                        <b data-swap="1/2" data-swap-to="2/2">1/2</b>
+                        <div>
+                          <span class="wz-sch">Scheme: any two adaptations, one mark each</span>
+                          <span class="wz-why"><b>Why it stopped:</b> it counted &ldquo;hide in burrows&rdquo;
+                            as one and wasn&rsquo;t sure &ldquo;come out at night&rdquo; was a second.</span>
+                        </div>
+                      </div>
+                      <div class="wz-opts">
+                        <span>Accept 1</span>
+                        <span class="wz-give" data-give>Give 2<i class="wz-ptr" aria-hidden="true"></i></span>
+                        <span>Type another</span>
+                      </div>
+                    </div>
+
+                    <div class="wz-qrow ok" data-qrow><b>Q4</b><span>Why a cactus has a thick stem</span><u>1/1</u><i>sure</i></div>
+                    <div class="wz-qrow ok" data-qrow><b>Q5</b><span>An animal that comes out at night</span><u>1/1</u><i>sure</i></div>
+                    <div class="wz-qrow warn" data-qrow><b>Q6</b><span>Where a desert plant keeps its water</span><u>1/2</u><i>nearly sure</i></div>
+
+                    <div class="wz-qfoot" data-qfoot>
+                      <span class="wz-was">5 of 6 marked &middot; 1 waiting for you</span>
+                      <span class="wz-now">6 of 6 marked &middot; Q3 is your mark now</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="wz-done wz-hold"><svg><use href="#i-lock"/></svg>
+                  You touched one question of six &middot; nothing publishes until you say so</span>
+              </div>
+            </div>
+          </figure>
+          </div>
+          <div class="tdepth-pane fp" data-depth-pane="app">
+            <div class="fp-stage tstage" data-fp-solo>
+            <!-- ─── marking · read → triage → one script → return ─────────────
+                 The app's Grading route resolves by state, not by URL, and this
+                 plays all four of them: the class PDF read and matched to the
+                 roster, the batch triaged by certainty, one flagged answer marked
+                 against its scheme, and the set returned. The one claim the whole
+                 feature rests on is in pane 4: published marks are the teacher's,
+                 not the AI's draft. -->
+            <div class="fp-scene on" data-scene="marking">
+              <div class="fp-mk">
+
+                <!-- 1 · reading + matching to the class list -->
+                <div class="fp-mk-pane on" data-mk-pane="1">
+                  <p class="fp-lbl">Grading · Electricity end-of-unit</p>
+                  <p class="fp-mk-h">Reading <b class="kw green">24 pages</b> <span class="fp-note" data-mk-done>0 done</span></p>
+                  <div class="fp-prog"><i data-mk-bar></i></div>
+                  <p class="fp-mk-sub">Matched to your class list</p>
+                  <div class="fp-mk-rows">
+                    <div class="fp-mk-row" data-mk-row="1"><svg><use href="#i-check"/></svg>Alice M<span>page 1</span></div>
+                    <div class="fp-mk-row" data-mk-row="2"><svg><use href="#i-check"/></svg>Ben C<span>page 2</span></div>
+                    <div class="fp-mk-row" data-mk-row="3"><svg><use href="#i-check"/></svg>Rhea N<span>page 3</span></div>
+                    <div class="fp-mk-row unmatched" data-mk-row="4"><b>?</b>Name unreadable on page 7<em>maybe Priya</em><span>page 7</span></div>
+                  </div>
+                  <div class="fp-mk-foot">
+                    <span class="fp-note">22 of 24 matched — unmatched pages never hold the batch up</span>
+                    <span class="wz-btn sm" data-mk-start>Start marking 22 scripts<i class="wz-ptr" aria-hidden="true"></i></span>
+                  </div>
+                </div>
+
+                <!-- 2 · triage: certainty first, then only what she is unsure of -->
+                <div class="fp-mk-pane" data-mk-pane="2">
+                  <p class="fp-lbl">Electricity end-of-unit · 24 scripts · 168 answers</p>
+                  <p class="fp-mk-h"><b class="kw green">142</b> answers agree <span class="fp-note">You only need to look at 26.</span></p>
+                  <div class="fp-agree" role="img" aria-label="142 agree, 18 partial, 8 disagree">
+                    <i class="agree" data-ag-seg="1"></i><i class="partial" data-ag-seg="2"></i><i class="disagree" data-ag-seg="3"></i>
+                  </div>
+                  <div class="fp-mk-leg">
+                    <span><i class="agree"></i>142 agree</span><span><i class="partial"></i>18 partial</span><span><i class="disagree"></i>8 disagree</span>
+                  </div>
+
+                  <div class="fp-mk-acts" data-mk-acts>
+                    <span class="fp-chipbtn lg" data-mk-accept><svg><use href="#i-check"/></svg>Accept 142 agreeing marks</span>
+                    <span class="wz-btn sm" data-mk-review>Review 26 flagged<i class="wz-ptr" aria-hidden="true"></i></span>
+                    <span class="fp-chipbtn lg quiet">Publish 24 scripts</span>
+                  </div>
+
+                  <!-- what publishing did, once it has been done -->
+                  <div class="fp-mk-after" data-mk-after>
+                    <p class="fp-mk-returned"><svg><use href="#i-check"/></svg>24 scripts returned — these marks are yours now, not the AI's draft.</p>
+                  </div>
+
+                  <div class="fp-mk-order">
+                    <span class="fp-lbl">Marking order</span>
+                    <div class="fp-seg"><span class="on">By question</span><span>By student</span></div>
+                    <span class="fp-note">One question across every script is faster and more consistent.</span>
+                  </div>
+
+                  <div class="fp-mk-group" data-mk-group>
+                    <header><b>Question 4 · Why the bulb went out</b><span class="fp-note">9 flagged</span></header>
+                    <div class="fp-mk-insight" data-mk-insight>
+                      <p>9 of 24 lost the same mark here — they named the switch but never the break in the circuit.</p>
+                      <p class="fp-mk-seed"><span class="fp-mk-code">4Pe.01</span>Stage 4 Science · 9 learners</p>
+                      <span class="fp-mk-links"><em>Build a retrieval starter →</em><em>Add a re-teach to a lesson →</em></span>
+                    </div>
+                    <div class="fp-mk-cards">
+                      <span class="fp-mk-card partial" data-mk-card="1">
+                        <b>Sam H</b><i>61%</i>
+                        <em>Q4 · Partial · 2/3</em>
+                        <span class="fp-mk-meter"><i class="partial" style="width:61%"></i></span>
+                        <i class="wz-ptr" aria-hidden="true"></i>
+                      </span>
+                      <span class="fp-mk-card partial" data-mk-card="2">
+                        <b>Priya R</b><i>68%</i>
+                        <em>Q4 · Partial · 2/3</em>
+                        <span class="fp-mk-meter"><i class="partial" style="width:68%"></i></span>
+                      </span>
+                      <span class="fp-mk-card disagree" data-mk-card="3">
+                        <b>Leo B</b><i>44%</i>
+                        <em>Q4 · Disagree · 0/3</em>
+                        <span class="fp-mk-meter"><i class="disagree" style="width:44%"></i></span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3 · one script, one answer, against its own mark scheme -->
+                <div class="fp-mk-pane" data-mk-pane="3">
+                  <header class="fp-mk-rvhead">
+                    <div>
+                      <p class="fp-lbl">Science · Stage 4 · 12 Nov</p>
+                      <h4 class="fp-doc-h">Sam H — <span class="fp-mk-paper">Electricity end-of-unit</span></h4>
+                    </div>
+                    <span class="fp-chipbtn">← Back to all 24</span>
+                  </header>
+                  <div class="fp-mk-rv">
+                    <div class="fp-mk-scan">
+                      <p class="fp-mk-scanh">Transcribed answers<span>no scan uploaded for this script</span></p>
+                      <span class="fp-mk-tq agree"><b>Q3</b><em>Which material lets the current through?</em><span>"copper wire"</span></span>
+                      <span class="fp-mk-tq partial sel" data-mk-tq><b>Q4</b><em>Why did the bulb go out?</em><span>"the circuit breaks so no current"</span></span>
+                      <span class="fp-mk-tq agree"><b>Q5</b><em>Two things Rana should check</em><span>"the bulb and if the wire fell off"</span></span>
+                    </div>
+                    <aside class="fp-mk-panel">
+                      <span class="fp-mk-row2 agree"><b>Question 3</b><i>1/1</i><em>Agree</em></span>
+                      <div class="fp-mk-open">
+                        <header><b>Question 4</b><span class="fp-badge warn">Partial</span></header>
+                        <div class="fp-mk-markrow">
+                          <b class="fp-mk-mark"><span data-mk-score>2</span><i>/3</i></b>
+                          <div class="fp-mk-scheme">
+                            <p class="fp-lbl">Mark scheme</p>
+                            <p>1 — the switch is opened · 1 — the circuit is broken · 1 — no current can flow</p>
+                          </div>
+                        </div>
+                        <div class="fp-mk-answer">
+                          <p class="fp-lbl">Read from the scan</p>
+                          <p>"the circuit breaks so no current"</p>
+                        </div>
+                        <div class="fp-markbtns">
+                          <span>Give 0</span>
+                          <span class="give" data-mk-give>Give 3<i class="wz-ptr" aria-hidden="true"></i></span>
+                          <span>Override</span>
+                        </div>
+                        <p class="fp-mk-fb" data-mk-fb><svg><use href="#i-check"/></svg>Marked by you — both marks are there, just in one sentence.</p>
+                      </div>
+                      <p class="fp-note" data-mk-tally>6 marked · 4 agree · 1 partial · 1 disagree · 12/16</p>
+                      <span class="wz-btn sm" data-mk-pub>Publish marks<i class="wz-ptr" aria-hidden="true"></i></span>
+                    </aside>
+                  </div>
+                </div>
+
+                <div class="fp-toastc" data-mk-toast>24 scripts published</div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tstep">
+        <span class="ws-num">04 — Report</span>
+        <h3>Insights into your class.</h3>
+        <p>Grades roll up into per-learner, strand-level reports, so you can see which objectives a child has actually met and which need another lesson.</p>
+        <span class="ws-out"><svg><use href="#i-check-c"/></svg> Parent report drafts from the same evidence</span>
+        <div class="tdepth" data-depth>
+          <div class="tseg" role="group" aria-label="Choose a view of the report step">
+            <button type="button" class="tseg-b" aria-pressed="true" data-depth-to="wiz">Walkthrough</button>
+            <button type="button" class="tseg-b" aria-pressed="false" data-depth-to="app">In the app</button>
+          </div>
+          <div class="tdepth-pane on" data-depth-pane="wiz">
+          <figure class="tshot tshot-wiz" data-wiz="report"
+                  aria-label="The class dashboard — where the class stands, whether it is moving, and which question it lost most marks on — then the class sorted learner by learner, then one learner's report with the parent comment drafted from their marked work.">
+            <div class="wz-rail" aria-hidden="true">
+              <span class="wz-pip" data-pip="0"><i>1</i> The class, at a glance</span>
+              <span class="wz-pip" data-pip="1"><i>2</i> Learner by learner</span>
+            </div>
+
+            <div class="wz-stage">
+              <!-- 1 · the term dashboard -->
+              <div class="wz-pane" data-pane="0">
+                <div class="wz-dashhead">
+                  <div>
+                    <p class="wz-doc-h">Stage 4 &middot; Kingfisher &mdash; Science</p>
+                    <p class="wz-doc-s">Autumn term &middot;
+                      <b data-count="28">0</b> learners &middot;
+                      <b data-count="4">0</b> assessments &middot;
+                      <b data-count="196">0</b> marked answers</p>
+                  </div>
+                  <span class="wz-live">Autumn</span>
+                </div>
+
+                <div class="wz-dash">
+                  <div class="wz-dpanel wz-p-donut" data-panel>
+                    <span class="wz-plab">Where the class stands</span>
+                    <div class="wz-donutwrap">
+                      <svg class="wz-donut" viewBox="0 0 120 120" data-donut aria-hidden="true">
+                        <circle class="wz-track" cx="60" cy="60" r="46"/>
+                        <circle class="wz-arc a1" cx="60" cy="60" r="46" pathLength="100"/>
+                        <circle class="wz-arc a2" cx="60" cy="60" r="46" pathLength="100"/>
+                        <circle class="wz-arc a3" cx="60" cy="60" r="46" pathLength="100"/>
+                      </svg>
+                      <div class="wz-dmid"><b data-count="18">0</b><em>of 28<br>secure</em></div>
+                    </div>
+                    <div class="wz-dleg">
+                      <span><i class="s"></i>18 secure</span>
+                      <span><i class="d"></i>7 developing</span>
+                      <span><i class="e"></i>3 emerging</span>
+                    </div>
+                  </div>
+
+                  <div class="wz-dpanel wz-p-line" data-panel>
+                    <span class="wz-plab">Progress over time <em>share of marks won</em></span>
+                    <div class="wz-chartbody">
+                      <svg viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
+                        <line class="wz-grid" x1="26" y1="88" x2="336" y2="88"/>
+                        <line class="wz-grid" x1="26" y1="48" x2="336" y2="48"/>
+                        <line class="wz-grid" x1="26" y1="8"  x2="336" y2="8"/>
+                        <polygon class="wz-area" points="32,52 132,44 232,38 330,30 330,88 32,88"/>
+                        <polyline class="wz-spark" pathLength="100" points="32,52 132,44 232,38 330,30" fill="none"/>
+                        <circle class="wz-dotend" cx="330" cy="30" r="4"/>
+                      </svg>
+                      <span class="wz-g0">0%</span><span class="wz-g50">50%</span><span class="wz-g100">100%</span>
+                      <b class="wz-endlab" data-endlab>71%</b>
+                      <div class="wz-xaxis">
+                        <span>Mixed<i>22 Jul</i></span><span>Living things<i>29 Jul</i></span>
+                        <span>Unit 6<i>1 Aug</i></span><span>Desert habitats<i>4 Aug</i></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="wz-dpanel wz-p-bars" data-panel>
+                    <span class="wz-plab">By question, across the class
+                      <em>the paper the Eye just marked</em></span>
+                    <div class="wz-bars" data-bars>
+                      <span style="--h:82%"><i></i><u>Q1</u></span>
+                      <span style="--h:75%"><i></i><u>Q2</u></span>
+                      <span class="low" style="--h:39%"><i></i><u>Q3</u></span>
+                      <span style="--h:71%"><i></i><u>Q4</u></span>
+                      <span style="--h:68%"><i></i><u>Q5</u></span>
+                      <span style="--h:57%"><i></i><u>Q6</u></span>
+                    </div>
+                    <span class="wz-barnote" data-barnote>Q3 is where the class lost most &mdash;
+                      the same question the Eye kept flagging.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2 · one learner, and the comment drafted from their marks -->
+              <div class="wz-pane wz-plan" data-pane="1">
+                <div class="wz-doc wz-rep">
+                  <p class="wz-doc-h">Alice Smith</p>
+                  <p class="wz-doc-s">Stage 4 &middot; Kingfisher &middot; Autumn term &middot; 4 assessments marked</p>
+
+                  <p class="wz-lbl">Objectives <em>weakest first</em></p>
+                  <div class="wz-objs">
+                    <div class="wz-ob">
+                      <b>4Pe.01</b>
+                      <span>Know that an electrical device will not work if there is a break in the circuit</span>
+                      <em class="wz-tag em">Emerging</em>
+                    </div>
+                    <div class="wz-ob">
+                      <b>4Pe.02</b>
+                      <span>Describe how a simple switch is used to open and close a circuit</span>
+                      <em class="wz-tag dev">Developing</em>
+                    </div>
+                    <div class="wz-ob">
+                      <b>4TWSc.03</b>
+                      <span>Choose equipment from a provided selection and use it appropriately</span>
+                      <em class="wz-tag sec">Secure</em>
+                    </div>
+                  </div>
+
+                  <p class="wz-lbl">Comment for parents <em>drafted from the marks</em></p>
+                  <!-- The finished draft ships in the markup, underlines and receipts already
+                       drawn, so no-JS AND reduced-motion visitors get the artefact. The typing
+                       path clears this and rebuilds it clause by clause. -->
+                  <div class="wz-prose" data-prose><p>Alice <u class="drawn">is working confidently
+                    when asked to choose equipment from a provided selection and use it
+                    appropriately</u><i class="wz-evchip in">4TWSc.03 &middot; 7 of 8</i>, and
+                    <u class="drawn">is still finding it hard to know that an electrical device will
+                    not work if there is a break in the circuit</u><i class="wz-evchip in">4Pe.01
+                    &middot; 2 of 6</i>. <span class="wz-ph in">[your note on how Alice works with
+                    others]</span></p></div>
+                </div>
+                <span class="wz-done"><svg><use href="#i-check-c"/></svg>
+                  Underlined phrases are the marks &middot; the bracket is yours to write</span>
+              </div>
+            </div>
+          </figure>
+          </div>
+          <div class="tdepth-pane fp" data-depth-pane="app">
+            <div class="fp-stage tstage" data-fp-solo>
+            <!-- ─── reports · class → learner → parent ────────────────────────
+                 Three screens of the real Reports route, in the order a teacher
+                 walks them. Everything shown derives from marked work: the rings
+                 are the class split across the three bands, the objective list is
+                 sorted by emerging count so reteaching leads, and the parent draft
+                 only writes sentences it can trace back to a marked objective —
+                 which is why the hover shows the evidence and the bracketed notes
+                 are left blank for the teacher. -->
+            <div class="fp-scene on" data-scene="reports">
+              <div class="fp-rp">
+
+                <!-- 1 · class overview -->
+                <div class="fp-rp-pane on" data-rp-pane="1">
+                  <header class="fp-rp-head">
+                    <div>
+                      <p class="fp-lbl">Class overview</p>
+                      <h4 class="fp-doc-h">Stage 4 — 4B</h4>
+                    </div>
+                    <div class="fp-chiprow">
+                      <span class="fp-tag">Autumn term</span>
+                      <span class="fp-tag quiet">28 learners · 96 marked</span>
+                    </div>
+                  </header>
+                  <div class="fp-rp-scroll">
+                    <div class="fp-rp-roll" data-rp-roll>
+                      <div class="fp-rp-filters">
+                        <span class="fp-lbl">Term</span>
+                        <div class="fp-seg"><span class="on">Autumn<i>96</i></span><span>Spring<i>0</i></span><span>Summer<i>0</i></span></div>
+                        <span class="fp-lbl">Subject</span>
+                        <div class="fp-seg"><span class="on">All</span><span>English</span><span>Maths</span><span>Science</span></div>
+                      </div>
+
+                      <div class="fp-card2">
+                        <div class="fp-card2-head"><p class="fp-lbl">How the class is placed</p><span class="fp-note">Autumn term</span></div>
+                        <div class="fp-rings" data-rp-rings>
+                          <div class="fp-ring-card">
+                            <svg class="fp-ring" viewBox="0 0 108 108" role="img" aria-label="English: 9 secure, 12 developing, 7 emerging of 28">
+                              <circle class="track" cx="54" cy="54" r="46"/>
+                              <circle class="seg emerging" cx="54" cy="54" r="46" style="--da:72 217;--do:0"/>
+                              <circle class="seg developing" cx="54" cy="54" r="46" style="--da:124 165;--do:-72"/>
+                              <circle class="seg secure" cx="54" cy="54" r="46" style="--da:93 196;--do:-196"/>
+                              <text class="num" x="54" y="54">64<tspan class="pct">%</tspan></text>
+                            </svg>
+                            <p class="fp-ring-sub eng">English</p>
+                            <p class="fp-ring-cap">9 secure · 12 dev · 7 emerging</p>
+                          </div>
+                          <div class="fp-ring-card">
+                            <svg class="fp-ring" viewBox="0 0 108 108" role="img" aria-label="Maths: 13 secure, 10 developing, 5 emerging of 28">
+                              <circle class="track" cx="54" cy="54" r="46"/>
+                              <circle class="seg emerging" cx="54" cy="54" r="46" style="--da:52 237;--do:0"/>
+                              <circle class="seg developing" cx="54" cy="54" r="46" style="--da:103 186;--do:-52"/>
+                              <circle class="seg secure" cx="54" cy="54" r="46" style="--da:134 155;--do:-155"/>
+                              <text class="num" x="54" y="54">71<tspan class="pct">%</tspan></text>
+                            </svg>
+                            <p class="fp-ring-sub mat">Maths</p>
+                            <p class="fp-ring-cap">13 secure · 10 dev · 5 emerging</p>
+                          </div>
+                          <div class="fp-ring-card">
+                            <svg class="fp-ring" viewBox="0 0 108 108" role="img" aria-label="Science: 7 secure, 9 developing, 12 emerging of 28">
+                              <circle class="track" cx="54" cy="54" r="46"/>
+                              <circle class="seg emerging" cx="54" cy="54" r="46" style="--da:124 165;--do:0"/>
+                              <circle class="seg developing" cx="54" cy="54" r="46" style="--da:93 196;--do:-124"/>
+                              <circle class="seg secure" cx="54" cy="54" r="46" style="--da:72 217;--do:-217"/>
+                              <text class="num" x="54" y="54">58<tspan class="pct">%</tspan></text>
+                            </svg>
+                            <p class="fp-ring-sub sci">Science</p>
+                            <p class="fp-ring-cap">7 secure · 9 dev · 12 emerging</p>
+                          </div>
+                        </div>
+                        <div class="fp-statelegend">
+                          <span><i class="secure"></i>Secure</span><span><i class="developing"></i>Developing</span><span><i class="emerging"></i>Emerging</span>
+                          <span class="fp-note">centre figure = % of marks</span>
+                        </div>
+                      </div>
+
+                      <div class="fp-card2">
+                        <div class="fp-card2-head"><p class="fp-lbl">Every learner</p>
+                          <span class="fp-minis"><b class="on">Weakest</b><b>A–Z</b></span></div>
+                        <ul class="fp-roster">
+                          <li data-rp-lr="1"><span class="fp-av">LB</span>
+                            <span class="fp-lr-main"><b>Leo B</b><em>3 marked · 5 objectives emerging</em></span>
+                            <span class="fp-lr-bars"><i class="mb"><b class="emerging" style="width:62%"></b><b class="developing" style="width:25%"></b><b class="secure" style="width:13%"></b></i></span>
+                            <i class="fp-state emerging">Emerging</i></li>
+                          <li data-rp-lr="2" data-rp-pick><span class="fp-av">RN</span>
+                            <span class="fp-lr-main"><b>Rhea N</b><em>4 marked · 2 objectives emerging</em></span>
+                            <span class="fp-lr-bars"><i class="mb"><b class="emerging" style="width:25%"></b><b class="developing" style="width:37%"></b><b class="secure" style="width:38%"></b></i></span>
+                            <i class="fp-state developing">Developing</i>
+                            <i class="wz-ptr" aria-hidden="true"></i></li>
+                          <li data-rp-lr="3"><span class="fp-av">SH</span>
+                            <span class="fp-lr-main"><b>Sam H</b><em>4 marked · 1 objective emerging</em></span>
+                            <span class="fp-lr-bars"><i class="mb"><b class="emerging" style="width:14%"></b><b class="developing" style="width:29%"></b><b class="secure" style="width:57%"></b></i></span>
+                            <i class="fp-state secure">Secure</i></li>
+                          <li data-rp-lr="4"><span class="fp-av">AM</span>
+                            <span class="fp-lr-main"><b>Alice M</b><em>Nothing marked this autumn term</em></span>
+                            <span class="fp-lr-bars"><i class="mb"></i></span>
+                            <i class="fp-state none">No marks</i></li>
+                        </ul>
+                      </div>
+
+                      <div class="fp-card2">
+                        <div class="fp-card2-head"><p class="fp-lbl">Objectives this term</p><span class="fp-note">most emerging first · Science</span></div>
+                        <ul class="fp-objs" data-rp-list>
+                          <li data-rp-row="a"><b class="code">4TWSc.03</b><span class="t">Choose equipment</span>
+                            <span class="sb"><i class="emerging" style="width:11%"></i><i class="developing" style="width:18%"></i><i class="secure" style="width:71%"></i></span>
+                            <span class="n">2 emerging</span><i class="fp-state secure">Secure</i></li>
+                          <li data-rp-row="b"><b class="code">4Pe.02</b><span class="t">Switches open &amp; close</span>
+                            <span class="sb"><i class="emerging" style="width:29%"></i><i class="developing" style="width:36%"></i><i class="secure" style="width:35%"></i></span>
+                            <span class="n">7 emerging</span><i class="fp-state developing">Developing</i></li>
+                          <li data-rp-row="c"><b class="code">4Pe.01</b><span class="t">Break in a circuit</span>
+                            <span class="sb"><i class="emerging" style="width:54%"></i><i class="developing" style="width:28%"></i><i class="secure" style="width:18%"></i></span>
+                            <span class="n">12 emerging</span><i class="fp-state emerging">Emerging</i></li>
+                        </ul>
+                      </div>
+
+                      <div class="fp-rp-insight" data-rp-insight>
+                        Weakest first: <b>4Pe.01</b> needs reteaching — next week's plan starts here.
+                        <span class="fp-ghost">Plan a reteach →</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2 · one learner -->
+                <div class="fp-rp-pane" data-rp-pane="2">
+                  <header class="fp-rp-head">
+                    <div>
+                      <p class="fp-lbl">Class · Every learner</p>
+                      <h4 class="fp-doc-h">Rhea N</h4>
+                    </div>
+                    <div class="fp-chiprow">
+                      <span class="fp-tag quiet">2 of 28 · weakest first</span>
+                      <span class="wz-btn sm" data-rp-parent>Write parent report<i class="wz-ptr" aria-hidden="true"></i></span>
+                    </div>
+                  </header>
+                  <div class="fp-rp-scroll">
+                    <div class="fp-rp-roll" data-rp-roll2>
+                      <div class="fp-rings sm" data-rp-rings2>
+                        <div class="fp-ring-card">
+                          <svg class="fp-ring" viewBox="0 0 108 108" role="img" aria-label="English 74%">
+                            <circle class="track" cx="54" cy="54" r="46"/>
+                            <circle class="seg one eng" cx="54" cy="54" r="46" style="--da:214 75;--do:0"/>
+                            <text class="num" x="54" y="54">74<tspan class="pct">%</tspan></text>
+                          </svg>
+                          <p class="fp-ring-sub eng">English</p><p class="fp-ring-cap">Secure · 2 assessments</p>
+                        </div>
+                        <div class="fp-ring-card">
+                          <svg class="fp-ring" viewBox="0 0 108 108" role="img" aria-label="Maths 66%">
+                            <circle class="track" cx="54" cy="54" r="46"/>
+                            <circle class="seg one mat" cx="54" cy="54" r="46" style="--da:191 98;--do:0"/>
+                            <text class="num" x="54" y="54">66<tspan class="pct">%</tspan></text>
+                          </svg>
+                          <p class="fp-ring-sub mat">Maths</p><p class="fp-ring-cap">Developing · 1 assessment</p>
+                        </div>
+                        <div class="fp-ring-card">
+                          <svg class="fp-ring" viewBox="0 0 108 108" role="img" aria-label="Science 52%">
+                            <circle class="track" cx="54" cy="54" r="46"/>
+                            <circle class="seg one sci" cx="54" cy="54" r="46" style="--da:150 139;--do:0"/>
+                            <text class="num" x="54" y="54">52<tspan class="pct">%</tspan></text>
+                          </svg>
+                          <p class="fp-ring-sub sci">Science</p><p class="fp-ring-cap">Developing · 1 assessment</p>
+                        </div>
+                      </div>
+
+                      <div class="fp-card2">
+                        <div class="fp-card2-head"><p class="fp-lbl">Progress over time</p><span class="fp-note">% of marks, cumulative</span></div>
+                        <svg class="fp-chart" viewBox="0 0 560 172" role="img" aria-label="Attainment over the autumn term, per subject">
+                          <line class="g" x1="34" x2="546" y1="24" y2="24"/><text class="gl" x="26" y="28">100</text>
+                          <line class="g" x1="34" x2="546" y1="86" y2="86"/><text class="gl" x="26" y="90">50</text>
+                          <line class="g" x1="34" x2="546" y1="148" y2="148"/><text class="gl" x="26" y="152">0</text>
+                          <path class="ln eng" data-rp-line d="M34 84 L162 74 L290 60 L418 56 L546 52"/>
+                          <path class="ln mat" data-rp-line d="M34 104 L162 96 L290 100 L418 88 L546 86"/>
+                          <path class="ln sci" data-rp-line d="M34 130 L162 118 L290 108 L418 96 L546 88"/>
+                        </svg>
+                        <div class="fp-statelegend">
+                          <span><i class="eng"></i>English</span><span><i class="mat"></i>Maths</span><span><i class="sci"></i>Science</span>
+                          <span class="fp-note">assessments in marking order</span>
+                        </div>
+                      </div>
+
+                      <div class="fp-card2">
+                        <div class="fp-card2-head"><p class="fp-lbl">Objectives</p><span class="fp-note">weakest first</span></div>
+                        <ul class="fp-objs learner">
+                          <li><b class="code">4Pe.01</b><span class="t">Break in a circuit<em>2 of 6 marks · 2 assessments</em></span><i class="fp-state emerging">Emerging</i></li>
+                          <li><b class="code">4Pe.02</b><span class="t">Switches open &amp; close<em>5 of 8 marks · 2 assessments</em></span><i class="fp-state developing">Developing</i></li>
+                          <li><b class="code">4TWSc.03</b><span class="t">Choose equipment<em>4 of 4 marks · 1 assessment</em></span><i class="fp-state secure">Secure</i></li>
+                        </ul>
+                      </div>
+
+                      <div class="fp-card2 home">
+                        <div class="fp-card2-head"><p class="fp-lbl">Home practice</p><span class="fp-note">from the family's Lantern tutor · beside your marking, never mixed in</span></div>
+                        <p class="fp-home-l"><b>4Pe.01</b> practised at home Tue 19:42 — <span>the switch and the gap in the wire</span></p>
+                        <p class="fp-home-l"><b>4Pe.02</b> practised at home Sun 10:10 — <span>building a working switch</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3 · the parent report, drafted from that same evidence -->
+                <div class="fp-rp-pane" data-rp-pane="3">
+                  <header class="fp-rp-head">
+                    <div>
+                      <p class="fp-lbl">Parent reports</p>
+                      <h4 class="fp-doc-h">Stage 4 — 4B · Autumn term</h4>
+                    </div>
+                    <div class="fp-chiprow">
+                      <span class="fp-pwprog"><em data-rp-appn>11 of 28 approved</em><i><b data-rp-appbar></b></i></span>
+                      <span class="fp-chipbtn lg">Export approved</span>
+                    </div>
+                  </header>
+                  <div class="fp-pw">
+                    <aside class="fp-pw-queue">
+                      <div class="fp-minis full"><b class="on">All</b><b>Needs review</b><b>Approved</b></div>
+                      <span class="fp-pw-row"><span class="fp-av">LB</span>Leo B<i class="dotq drafted"></i></span>
+                      <span class="fp-pw-row on" data-rp-qrow><span class="fp-av">RN</span>Rhea N<i class="dotq drafted" data-rp-dot><svg><use href="#i-check"/></svg></i></span>
+                      <span class="fp-pw-row"><span class="fp-av">SH</span>Sam H<i class="dotq approved"><svg><use href="#i-check"/></svg></i></span>
+                      <span class="fp-pw-row"><span class="fp-av">AM</span>Alice M<i class="dotq none"></i></span>
+                      <span class="fp-pw-row"><span class="fp-av">BC</span>Ben C<i class="dotq approved"><svg><use href="#i-check"/></svg></i></span>
+                    </aside>
+                    <section class="fp-pw-doc">
+                      <div class="fp-pw-dochead">
+                        <div><b>Rhea N</b><em>Stage 4 · 4 assessments marked this term</em></div>
+                        <span class="fp-pw-minirings">
+                          <i class="eng" style="--p:74"></i><i class="mat" style="--p:66"></i><i class="sci" style="--p:52"></i>
+                        </span>
+                      </div>
+                      <p class="fp-hint">Hover an underlined phrase to see the marked work behind it. Bracketed notes are yours to write.</p>
+                      <article class="fp-pw-text">
+                        <p>Rhea has had a steady term in Science. She <u class="secure" data-rp-evi>chooses her own equipment for an investigation<span class="fp-evipop"><b>4TWSc.03 · secure</b><em>4 of 4 marks · 1 assessment</em><i>Electricity end-of-unit</i></span></u> and <u class="dev">can explain how a switch opens and closes a circuit</u>. She is <u class="emg">still working out why a break stops the whole circuit</u>, which is where next term starts.</p>
+                        <p>In Maths she <u class="dev">works confidently with three-digit addition</u>, and <u class="secure">reads and writes numbers to 1000</u> without prompting. <span class="fp-ph">[add one thing you have noticed about Rhea this term]</span></p>
+                        <p>Next term we will go back to circuits and give her more time building them by hand. <span class="fp-ph">[add what would help most at home]</span></p>
+                      </article>
+                      <p class="fp-prov">Drafted from 6 marked objectives · 3 notes for you to add</p>
+                      <div class="fp-pw-tone"><span class="fp-lbl">Tone</span><b class="on">Warm</b><b>Plain</b><b>Formal</b><b>Encouraging</b></div>
+                      <div class="fp-pw-tone"><span class="fp-lbl">Refine</span><b>Shorter</b><b>More detail</b><b>Focus on progress</b><b>Add next steps</b></div>
+                      <div class="fp-pw-bar">
+                        <span class="fp-chipbtn lg">Mark as draft</span>
+                        <span class="fp-chipbtn lg">Next learner</span>
+                        <span class="wz-btn sm" data-rp-approve>Approve &amp; next<i class="wz-ptr" aria-hidden="true"></i></span>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+
+                <div class="fp-toastc" data-rp-toast>Approved — 12 of 28</div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ 4 · document gallery ═══════════════════════ -->
+<section class="hscroll" id="samples" data-hscroll>
+  <div class="wrap hs-head">
+    <div class="sec-head center" data-fade>
+      <p class="eyebrow">See the actual output</p>
+      <h2 data-lines>Don't take our word for it — <em class="kw squig">read the paper</em>.</h2>
+      <p>Unedited exports from the app. No sign-up, no email gate.</p>
+    </div>
+  </div>
+
+  <div class="hs-viewport">
+    <div class="hs-track">
+      <div class="hs-card doc">
+        <div class="hs-paper" data-tilt3d="7" data-lb="docs/full/plan-1.jpg" data-lb-pages="docs/full/plan-1.jpg,docs/full/plan-2.jpg" data-lb-group="docs" data-lb-label="Lesson plan" data-lb-pdf="samples/lantern-lesson-plan.pdf" aria-label="Preview the lesson plan, all 2 pages"><img src="docs/plan-1.png" alt="Page one of a generated Cambridge Primary lesson plan" loading="lazy" />
+          <span class="hs-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2M11 8.5v5M8.5 11h5"/></svg> Click to preview</span></div>
+        <div class="hs-cap">
+          <b>The lesson plan</b>
+          <span>Framework objectives, learning intentions, success criteria and the lesson sequence — sectioned the way your school already writes them.</span>
+          <div class="hs-actions"><button type="button" data-lb="docs/full/plan-1.jpg" data-lb-group="docs" data-lb-secondary data-lb-label="Lesson plan" data-lb-pdf="samples/lantern-lesson-plan.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2M11 8.5v5M8.5 11h5"/></svg> Preview</button><span class="sep">/</span><a href="samples/lantern-lesson-plan.pdf" download>Download PDF <svg><use href="#i-down"/></svg></a></div>
+        </div>
+      </div>
+
+      <div class="hs-card doc">
+        <div class="hs-paper" data-tilt3d="7" data-lb="docs/full/ws-1.jpg" data-lb-pages="docs/full/ws-1.jpg,docs/full/ws-2.jpg,docs/full/ws-3.jpg,docs/full/ws-4.jpg,docs/full/ws-5.jpg,docs/full/ws-6.jpg,docs/full/ws-7.jpg,docs/full/ws-8.jpg" data-lb-group="docs" data-lb-label="Worksheet" data-lb-pdf="samples/lantern-worksheet.pdf" aria-label="Preview the worksheet, all 8 pages"><img src="docs/ws-1.png" alt="Page one of a generated worksheet with colour figures" loading="lazy" />
+          <span class="hs-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2M11 8.5v5M8.5 11h5"/></svg> Click to preview</span></div>
+        <div class="hs-cap">
+          <b>The worksheet</b>
+          <span>Questions from the activity books and past papers for your stage, with bright labelled diagrams that photocopy cleanly.</span>
+          <div class="hs-actions"><button type="button" data-lb="docs/full/ws-1.jpg" data-lb-group="docs" data-lb-secondary data-lb-label="Worksheet" data-lb-pdf="samples/lantern-worksheet.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2M11 8.5v5M8.5 11h5"/></svg> Preview</button><span class="sep">/</span><a href="samples/lantern-worksheet.pdf" download>Download PDF <svg><use href="#i-down"/></svg></a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ 5 · inside lantern ═════════════════════════
+     What the walkthrough above cannot show. The four jobs used to be repeated
+     here as four more pills, which meant a visitor met plan / paper / mark /
+     report twice, in two different mock systems, one screen apart. Those four
+     scenes now live inside their own trail step behind the Walkthrough / In
+     the app toggle, so this section keeps only the two things that belong to
+     no single day: refining what Lantern wrote, and asking it anything.
+
+     A pill row, a one-line caption, proof chips, and a coded animation of the
+     real app flow (no screenshots — closer to the app's actual UI than the
+     trail wizards). Choreography lives in site.js under fpEngine(). -->
+<section class="sec band-white" id="features">
+  <div class="wrap">
+    <div class="sec-head center" data-fade>
+      <p class="eyebrow">Inside Lantern</p>
+      <h2 data-lines>Wait, <em class="kw squig">that's not all</em>.</h2>
+    </div>
+
+    <div class="fp" data-features>
+      <div class="fp-pills" role="group" aria-label="Choose a feature" data-fade>
+        <button type="button" class="fp-pill" data-f="refine" aria-pressed="true"><svg><use href="#i-spark"/></svg>AI refine</button>
+        <button type="button" class="fp-pill" data-f="ask" aria-pressed="false"><svg><use href="#i-lantern"/></svg>Ask Lantern</button>
+      </div>
+
+      <!-- caption + proof chips, one block per feature; JS shows the active one -->
+      <div class="fp-infos" aria-live="polite">
+        <div class="fp-info on" data-info="refine">
+          <p class="fp-caption">Point at a question, say what you want in plain words — review Current and Revised side by side, and nothing saves until you say so.</p>
+          <div class="fp-receipts">
+            <span class="fp-rcp">Current | Revised, side by side</span>
+            <span class="fp-rcp"><svg><use href="#i-check"/></svg>Nothing saves without you</span>
+            <span class="fp-rcp">Every draft, recoverable</span>
+          </div>
+        </div>
+        <div class="fp-info" data-info="ask">
+          <p class="fp-caption">Ask in plain words. She answers from your own classes and marking, and takes you to the right screen.</p>
+          <div class="fp-receipts">
+            <span class="fp-rcp chat"><svg><use href="#i-chat"/></svg>What's waiting for me today?</span>
+            <span class="fp-rcp">Grounded in your classes</span>
+            <span class="fp-rcp kbd">⌘J from anywhere</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- the stage: one coded scene per feature -->
+      <div class="fp-stage" data-fp-stage data-fade>
+
+
+
+        <!-- ─── ai refine · the real select → rail → review flow ─────────
+             Two passes, because the app has two: words, then the picture. A
+             picture instruction is routed to the image generator and comes
+             back as a redrawn figure — reviewed Current | Revised like any
+             other revision, and saved only when the teacher says so. -->
+        <div class="fp-scene on" data-scene="refine">
+          <div class="fp-rf">
+            <div class="fp-rf-grid">
+              <div class="fp-rf-doc">
+                <article class="fp-qc rf" data-rf-q>
+                  <header><i class="fp-qn">3</i><span class="fp-qk">Short answer</span><b class="fp-qm">3 marks</b></header>
+                  <p data-rf-text>Write two sentences about what happens when the switch opens.</p>
+                </article>
+                <article class="fp-qc rf has-fig" data-rf-q2>
+                  <header><i class="fp-qn">4</i><span class="fp-qk">Diagram</span><b class="fp-qm">2 marks</b></header>
+                  <p>Label the switch and the cell in the circuit below.</p>
+                  <div class="fp-figwrap sm" data-rf-fig>
+                    <svg class="fp-fig" viewBox="0 0 220 92" role="img" aria-label="A simple circuit: a cell, a switch and a bulb">
+                      <path class="w" d="M42 68H56M76 68h22M122 68h56M178 68V30M178 30h-72M92 30H42M42 30v38"/>
+                      <path class="w" d="M106 20v20M92 24v12"/>
+                      <circle class="w bulb" cx="110" cy="68" r="12"/>
+                      <path class="w" d="m102 60 16 16M118 60l-16 16"/>
+                      <circle class="d" cx="56" cy="68" r="2.8"/><circle class="d" cx="76" cy="68" r="2.8"/>
+                      <path class="w lever open" d="M56 68 74 54"/>
+                      <path class="w lever shut" d="M56 68h20"/>
+                      <path class="rays" d="M110 48v-8M129 57l7-4M91 57l-7-4"/>
+                      <text class="flab" x="66" y="88">switch</text>
+                      <text class="flab" x="99" y="13">cell</text>
+                    </svg>
+                  </div>
+                </article>
+                <p class="fp-note center">Click any question to aim the refine at just that one.</p>
+              </div>
+              <aside class="fp-rail" data-rf-rail>
+                <div class="fp-railtabs">
+                  <span class="fp-railtab on"><svg><use href="#i-spark"/></svg>Refine</span>
+                  <span class="fp-railtab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Contents<b>7</b></span>
+                </div>
+                <div class="fp-selchip" data-rf-chip>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5"/></svg>
+                  Refining question <span data-rf-chipn>3</span><b>×</b>
+                </div>
+                <div class="fp-refbox" data-rf-box>
+                  <p class="fp-refph" data-rf-ph>Ask AI to regenerate or edit… (e.g. 'Make this more hands-on')</p>
+                  <p class="fp-reftyped"><span data-type="Make this more hands-on"></span><b class="wz-caret" data-rf-caret></b></p>
+                  <span class="fp-send" data-rf-go><svg><use href="#i-arrow"/></svg><i class="wz-ptr" aria-hidden="true"></i></span>
+                </div>
+                <div class="fp-quick" data-rf-quick><span>Make it easier</span><span>Make it harder</span><span>Shorten it</span></div>
+                <div class="fp-working" data-rf-busy>
+                  <i class="fp-orb"></i>
+                  <div><b data-rf-busylab>Refining question 3</b><span data-rf-el>1s elapsed</span></div>
+                </div>
+              </aside>
+            </div>
+
+            <!-- pass one · the words -->
+            <div class="fp-rv" data-rf-review>
+              <header class="fp-rv-head">
+                <svg><use href="#i-spark"/></svg>
+                <span><b>Revised Question 3</b><em>"Make this more hands-on"</em></span>
+              </header>
+              <div class="fp-rv-cols">
+                <div class="fp-rv-col">
+                  <div class="fp-rv-colhead"><i></i>Current</div>
+                  <p>Write two sentences about what happens when the switch opens.</p>
+                </div>
+                <div class="fp-rv-col rev">
+                  <div class="fp-rv-colhead"><i></i>Revised</div>
+                  <p>Build the circuit, open the switch — write down what you saw, and why it happened.</p>
+                  <div class="fp-rv-note"><svg><use href="#i-spark"/></svg>Swapped the written task for a build-and-test</div>
+                </div>
+              </div>
+              <footer class="fp-rv-foot">
+                <span class="fp-ghost">Discard</span>
+                <span class="wz-btn sm" data-rf-save>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5 9-10"/></svg>
+                  Save changes
+                  <i class="wz-ptr" aria-hidden="true"></i></span>
+              </footer>
+            </div>
+
+            <!-- pass two · the picture. Same overlay, figures instead of type,
+                 plus the app's own warning that a redrawn picture is worth a
+                 second look before it is saved. -->
+            <div class="fp-rv pic" data-rf-review2>
+              <header class="fp-rv-head">
+                <svg><use href="#i-spark"/></svg>
+                <span><b>Revised Question 4 — picture</b><em>"Redraw it with the switch closed and the bulb lit"</em></span>
+              </header>
+              <div class="fp-rv-cols">
+                <div class="fp-rv-col">
+                  <div class="fp-rv-colhead"><i></i>Current</div>
+                  <div class="fp-figwrap tiny">
+                    <svg class="fp-fig" viewBox="0 0 220 92" aria-hidden="true">
+                      <path class="w" d="M42 68H56M76 68h22M122 68h56M178 68V30M178 30h-72M92 30H42M42 30v38"/>
+                      <path class="w" d="M106 20v20M92 24v12"/>
+                      <circle class="w" cx="110" cy="68" r="12"/>
+                      <path class="w" d="m102 60 16 16M118 60l-16 16"/>
+                      <circle class="d" cx="56" cy="68" r="2.8"/><circle class="d" cx="76" cy="68" r="2.8"/>
+                      <path class="w lever" d="M56 68 74 54"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="fp-rv-col rev">
+                  <div class="fp-rv-colhead"><i></i>Revised</div>
+                  <div class="fp-figwrap tiny lit">
+                    <svg class="fp-fig" viewBox="0 0 220 92" aria-hidden="true">
+                      <path class="w" d="M42 68H56M76 68h22M122 68h56M178 68V30M178 30h-72M92 30H42M42 30v38"/>
+                      <path class="w" d="M106 20v20M92 24v12"/>
+                      <circle class="w bulb" cx="110" cy="68" r="12"/>
+                      <path class="w" d="m102 60 16 16M118 60l-16 16"/>
+                      <circle class="d" cx="56" cy="68" r="2.8"/><circle class="d" cx="76" cy="68" r="2.8"/>
+                      <path class="w lever shut" d="M56 68h20"/>
+                      <path class="rays" d="M110 48v-8M129 57l7-4M91 57l-7-4"/>
+                    </svg>
+                  </div>
+                  <div class="fp-rv-note"><svg><use href="#i-spark"/></svg>The picture was redrawn — check it still matches the question before saving.</div>
+                </div>
+              </div>
+              <footer class="fp-rv-foot">
+                <span class="fp-ghost">Discard</span>
+                <span class="wz-btn sm" data-rf-save2>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5 9-10"/></svg>
+                  Save changes
+                  <i class="wz-ptr" aria-hidden="true"></i></span>
+              </footer>
+            </div>
+            <div class="fp-toastc" data-rf-toast>Saved — Draft 2 · restore any time</div>
+          </div>
+        </div>
+
+
+
+        <!-- ─── ask lantern · she answers from your classes ─── -->
+        <div class="fp-scene" data-scene="ask">
+          <div class="fp-ak">
+            <button type="button" class="fp-fab" data-ak-fab tabindex="-1" aria-hidden="true">
+              <i class="fp-halo"></i>
+              <svg><use href="#i-lantern"/></svg>
+              Ask Lantern
+            </button>
+            <div class="fp-ak-panel" data-ak-panel>
+              <header>
+                <svg><use href="#i-lantern"/></svg><b>Ask Lantern</b>
+                <span class="fp-ak-hbtns" aria-hidden="true">
+                  <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 10 6 6 6-6"/></svg></i>
+                  <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></i>
+                </span>
+              </header>
+              <p class="fp-ak-seeing"><span>Seeing</span><b data-ak-seeing>Home</b></p>
+              <!-- A real conversation, not one exchange: four turns, each
+                   grounded in her own classes, each ending in a screen. She
+                   stays honest about the one thing she cannot do yet — this
+                   stage reads and navigates, it does not write. -->
+              <div class="fp-ak-thread" data-ak-thread>
+                <div class="fp-ak-roll" data-ak-roll>
+                  <div class="fp-ak-msg user" data-ak-u="1">What's waiting for me today?</div>
+                  <p class="fp-busy" data-ak-d="1"><i></i>Reading your marking queue…</p>
+                  <div class="fp-ak-msg bot" data-ak-b="1">
+                    <span data-ak-t="1" data-type="4B's Electricity papers are marked — 26 answers are still flagged for you, and Friday's plan is drafted."></span><b class="wz-caret" data-ak-c="1"></b>
+                    <span class="fp-ghost" data-ak-n="1">Open Grading →</span>
+                  </div>
+
+                  <div class="fp-ak-msg user" data-ak-u="2">Which objective is weakest in 4B?</div>
+                  <p class="fp-busy" data-ak-d="2"><i></i>Reading 4B's marked work…</p>
+                  <div class="fp-ak-msg bot" data-ak-b="2">
+                    <span data-ak-t="2" data-type="4Pe.01 — a break in a circuit. 12 of 28 are emerging on it, all from Tuesday's paper."></span><b class="wz-caret" data-ak-c="2"></b>
+                    <span class="fp-ghost" data-ak-n="2">Open the objective →</span>
+                  </div>
+
+                  <div class="fp-ak-msg user" data-ak-u="3">Draft Rhea's report for me</div>
+                  <p class="fp-busy" data-ak-d="3"><i></i>Checking what's marked for Rhea N…</p>
+                  <div class="fp-ak-msg bot" data-ak-b="3">
+                    <span data-ak-t="3" data-type="She has 6 marked objectives — enough to draft from. I can't write it for you yet, so here's the report writer with Rhea open."></span><b class="wz-caret" data-ak-c="3"></b>
+                    <span class="fp-ghost" data-ak-n="3">Open Parent reports →</span>
+                  </div>
+
+                  <div class="fp-ak-msg user" data-ak-u="4">And Friday's lesson?</div>
+                  <p class="fp-busy" data-ak-d="4"><i></i>Reading Friday's plan…</p>
+                  <div class="fp-ak-msg bot" data-ak-b="4">
+                    <span data-ak-t="4" data-type="Drafted against 4Pe.01 and 4Pe.02, with the reteach starter already in it. It needs your sign-off."></span><b class="wz-caret" data-ak-c="4"></b>
+                    <span class="fp-ghost" data-ak-n="4">Open the plan →</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fp-ak-foot">
+                <div class="fp-ak-starters" data-ak-starters>
+                  <span data-ak-s1>What's waiting for me today?<i class="wz-ptr" aria-hidden="true"></i></span>
+                  <span>Which classes do I teach?</span>
+                </div>
+                <div class="fp-refbox slim">
+                  <p class="fp-refph">Ask about your classes…</p>
+                  <span class="fp-send warm"><svg><use href="#i-arrow"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ 6 · lantern link ═══════════════════════════
+     The page's second night. It is not decoration: this is the only section
+     that happens in the EVENING, at HOME, and the mark is a lantern. So the
+     band goes dark and the two sides of the crossing are lit differently —
+     home is a dark glass panel at 19:42, school is the lit cream report at
+     08:05 the next morning. The transfer is time passing, not an arrow.
+
+     Colour carries the same split and must not be crossed: marigold is the
+     tutor/home side, green is the school's own band ladder (Secure et al).
+     That is why the headline's italic is sage rather than the warm gold the
+     dusk band uses — here gold already means "home".                       -->
+<section class="sec link-sec night" id="link">
+  <canvas class="link-sky" id="link-sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sec-head center" data-fade>
+      <p class="eyebrow">Our differentiator <span class="tag">In pilot</span></p>
+      <h2 data-lines>Evening's homework, <em>on your morning report</em>.</h2>
+      <p>Families use a companion Lantern tutor at home, with the child's own
+        textbook. When a parent opts in, what the child has mastered lands on your
+        learner report — beside your marking, never mixed into it.</p>
+    </div>
+
+    <div class="bridge" data-fade>
+      <!-- home: the conversation itself, which is also the one thing on this
+           page that provably never crosses — it is shown here and struck from
+           the schedule below. -->
+      <div class="bridge-side bs-home">
+        <p class="who"><svg><use href="#i-home"/></svg> Tue 19:42 &middot; at home</p>
+        <div class="chat-panel">
+          <h4>Rhea &amp; the tutor</h4>
+          <p class="bs-sub">Stage 4 Science &middot; Unit 6, Electricity</p>
+          <div class="chat">
+            <span class="c-kid">why did the bulb stop when I opened the switch?</span>
+            <span class="c-bot">Look at the wire path — is there still a way round for
+              the electricity? Trace it with your finger from the cell.</span>
+            <span class="c-kid">oh — there's a gap now</span>
+          </div>
+          <p class="chat-done"><svg><use href="#i-check-c"/></svg> 4Pe.01 evidence recorded</p>
+        </div>
+      </div>
+
+      <div class="bridge-mid" aria-hidden="true">
+        <span class="arrow"><svg><use href="#i-arrow"/></svg></span>
+        <b>Parent opt-in</b>
+        <span>Revocable at any time. On revoke, the school's copy is deleted.</span>
+      </div>
+
+      <!-- school: the crossover payload field for field — band, confidence,
+           lastPractisedAt, and misconceptions at 2+ occurrences. Band words are
+           the product's own ladder, never peer-relative: there is no cohort
+           behind a home tutor's evidence. 4Pe.01 reads "last night" because it
+           is the objective the conversation on the left just produced. -->
+      <div class="bridge-side bs-class">
+        <p class="who"><svg><use href="#i-book"/></svg> Wed 08:05 &middot; your report</p>
+        <div class="xfer">
+          <div class="xfer-top">
+            <span class="xf-from">From home <i></i></span>
+            <span class="xf-when">Opted in 4 Mar</span>
+          </div>
+          <div class="xfer-who">
+            <b>Rhea K.</b>
+            <span>Stage 4 &middot; Science</span>
+          </div>
+          <ul class="xfer-rows">
+            <li>
+              <span class="xr-code">4Pe.01</span>
+              <span class="xr-name">Break in a circuit</span>
+              <span class="xr-bar"><u style="--s:82%"></u></span>
+              <span class="xr-band s">Secure</span>
+              <em class="xr-age">last night</em>
+            </li>
+            <li>
+              <span class="xr-code">4Pe.02</span>
+              <span class="xr-name">Switches open &amp; close</span>
+              <span class="xr-bar"><u style="--s:44%"></u></span>
+              <span class="xr-band e">Emerging</span>
+              <em class="xr-age">2 days ago</em>
+            </li>
+            <li>
+              <span class="xr-code">4TWSc.03</span>
+              <span class="xr-name">Choosing equipment</span>
+              <span class="xr-bar"><u style="--s:63%"></u></span>
+              <span class="xr-band d">Developing</span>
+              <em class="xr-age">3 weeks ago</em>
+            </li>
+          </ul>
+          <p class="xfer-mis">
+            <b>Recurring</b> calls a switch &ldquo;the thing that makes
+            electricity&rdquo; <i>seen 3&times;</i>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="crosses" data-fade>
+      <div class="cross-card yes">
+        <h4><svg><use href="#i-check-c"/></svg> Crosses over</h4>
+        <ul>
+          <li>Objective bands, and the confidence behind each</li>
+          <li>How recent the evidence is</li>
+          <li>Misunderstandings seen twice or more</li>
+        </ul>
+      </div>
+      <div class="cross-card no">
+        <h4><svg><use href="#i-lock"/></svg> Stays at home</h4>
+        <ul>
+          <li>The conversation above — never sent</li>
+          <li>Practice counts, streaks, per-question detail</li>
+          <li>Anything about a child you don't teach</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="link-out" data-fade>
+      <svg class="lamp"><use href="#i-lantern"/></svg>
+      <a href="/tutor">See the tutor your learners use at home
+        <svg><use href="#i-arrow"/></svg></a>
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ 7 · trust + faq ════════════════════════════ -->
+<section class="sec" id="trust">
+  <div class="wrap">
+    <div class="sec-head center" data-fade>
+      <h2 data-lines>Our principles<em class="kw">.</em></h2>
+    </div>
+    <div class="grid g4">
+      <div class="card" data-fade><div class="ico"><svg><use href="#i-book"/></svg></div>
+        <h4>Grounded in Cambridge objectives</h4>
+        <p>Every plan and question is written against the objectives for your subject,
+          stage and unit, and carries its framework code — not fished out of the open web.</p>
+      </div>
+      <div class="card g" data-fade><div class="ico"><svg><use href="#i-spark"/></svg></div>
+        <h4>AI isn't the boss</h4>
+        <p>We use AI to take the typing off your plate, not to replace a teacher's
+          judgement about their own class.</p>
+      </div>
+      <div class="card b" data-fade><div class="ico"><svg><use href="#i-check-c"/></svg></div>
+        <h4>You approve everything</h4>
+        <p>Nothing is assigned, published or sent to a parent until a teacher says so.
+          Marks are proposals until you publish them.</p>
+      </div>
+      <div class="card n" data-fade><div class="ico"><svg><use href="#i-sheet"/></svg></div>
+        <h4>Nothing is a black box</h4>
+        <p>A proposed mark shows the objective, the evidence and the reason behind it,
+          so you can check it in seconds instead of taking it on trust.</p>
+      </div>
+    </div>
+
+    <div class="faq" data-faq style="margin-top:64px" data-fade>
+      <details>
+        <summary>Does it actually follow our scheme of work? <span class="q-ico"></span></summary>
+        <div class="ans"><p>Yes — that's the whole design. Plans are generated against the board's
+          own scheme of work for the subject, stage and unit you pick, and every plan and question
+          carries its Cambridge framework code. If your school teaches from adapted or in-house
+          materials, we can ingest those too.</p></div>
+      </details>
+      <details>
+        <summary>Can I edit what it produces? <span class="q-ico"></span></summary>
+        <div class="ans"><p>Everything. Plans refine section by section without disturbing the rest;
+          worksheets can be re-levelled, re-ordered or swapped question by question. Every AI edit
+          is a new draft, and earlier drafts stay restorable.</p></div>
+      </details>
+      <details>
+        <summary>How accurate is the marking, really? <span class="q-ico"></span></summary>
+        <div class="ans"><p>Treat it as a fast first pass, not a replacement for your judgement.
+          Lantern transcribes each learner's handwriting question by question, marks against the
+          scheme, and surfaces what it is unsure about rather than hiding it. Every mark is a
+          proposal until you publish it, and your override always wins.</p></div>
+      </details>
+      <details>
+        <summary>Where does student data live, and who can see it? <span class="q-ico"></span></summary>
+        <div class="ans"><p>Scripts and marks stay attached to your school's account. Teachers see
+          their own classes; nothing is pooled across schools, and student work is not used to
+          train models. Full detail in our <a href="/safeguarding">data &amp; safeguarding note</a>.</p></div>
+      </details>
+      <details>
+        <summary>What does it cost? <span class="q-ico"></span></summary>
+        <div class="ans"><p>We're running free pilots with a small number of partner schools while
+          we build alongside real departments. Pricing after that is per-teacher, annual, quoted
+          for your school.</p></div>
+      </details>
+      <details>
+        <summary>Do parents need to buy the tutor for this to be useful? <span class="q-ico"></span></summary>
+        <div class="ans"><p>No. Lantern · Teach is complete on its own. Lantern Link simply adds a
+          home-practice card to a learner's report <em>if</em> that family independently uses the
+          <a href="/tutor">Lantern tutor</a> and chooses to connect it.</p></div>
+      </details>
+    </div>
+
+    <p style="text-align:center;margin-top:34px;font-size:15px;color:var(--muted)" data-fade>
+      Detail on where data lives, who can see it and how long it's kept:
+      <a href="/safeguarding" style="color:var(--accent-deep);font-weight:600">read the data &amp; safeguarding note →</a>
+    </p>
+  </div>
+</section>
+<!-- ──────────────────────────── contact / demo ──────────────────────────── -->
+<!-- Everything this section used to argue in words — what the call covers,
+     that pilots are free, that we reply in two days — is already argued in
+     the eleven sections above it. Repeating it here only stood between a
+     teacher and the three boxes they scrolled down to fill in. So: the mark,
+     one line, three fields, a button, and a lantern that waves. -->
+<section class="sec cta grain" id="demo" style="padding-bottom:88px">
+  <i class="blob b1"></i>
+  <div class="wrap" style="position:relative">
+    <div class="join" data-fade>
+      <svg class="join-mark" aria-hidden="true"><use href="#i-lantern"/></svg>
+      <h2 data-lines>Book a demo</h2>
+
+      <!-- To go live: set data-endpoint to your Formspree/Getform/Basin URL and
+           data-mailto to the address that should receive fallback mail.
+           With no endpoint set, the form opens a pre-filled mail draft instead. -->
+      <form class="join-form" data-form
+            data-endpoint="YOUR_FORM_ENDPOINT"
+            data-mailto="hello@lantern.school"
+            method="post">
+        <input id="f-name" name="name" type="text" required aria-label="Your name"
+               placeholder="First and last name" autocomplete="name" />
+        <input id="f-school" name="school" type="text" aria-label="Your school"
+               placeholder="Your school" autocomplete="organization" />
+        <input id="f-email" name="email" type="email" required aria-label="Email"
+               placeholder="name@school.edu" autocomplete="email" />
+        <textarea id="f-msg" name="message" rows="3" aria-label="Anything else"
+                  placeholder="Anything else? Class sizes, your marking load, what you'd want to test first…"></textarea>
+        <div class="hp"><label for="f-co">Company</label><input id="f-co" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
+        <button class="btn btn-accent" type="submit">Request a demo</button>
+        <div class="form-msg" role="status" aria-live="polite"></div>
+      </form>
+
+      <!-- The lantern, on its feet, waving. Limbs are drawn before the body so
+           every joint tucks under it; only the raised arm sits in its own group,
+           because only the raised arm moves. -->
+      <svg class="join-fig" viewBox="0 0 200 236" fill="none" aria-hidden="true">
+        <ellipse cx="100" cy="220" rx="48" ry="6" fill="currentColor" opacity=".07"/>
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke-width="6.5">
+            <path d="M84 143q-5 32-7 58-1 11-15 12"/>
+            <path d="M116 143q5 32 7 58 1 11 15 12"/>
+            <path d="M60 90q-18 12-22 34"/>
+          </g>
+          <path d="M82 44a18 18 0 0 1 36 0" stroke-width="7"/>
+          <path d="M70 47h60" stroke-width="8"/>
+          <path d="M72 143h56" stroke-width="8"/>
+        </g>
+        <rect x="60" y="56" width="80" height="84" rx="26" fill="currentColor"/>
+        <path d="M100 100c-8 7-13 14-13 19a13 13 0 0 0 26 0c0-5-5-12-13-19z" fill="var(--accent)"/>
+        <ellipse cx="83" cy="84" rx="5.5" ry="7" fill="var(--paper)"/>
+        <ellipse cx="117" cy="84" rx="5.5" ry="7" fill="var(--paper)"/>
+        <g class="join-arm">
+          <path d="M139 97q21-7 31-31" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="170" cy="66" r="5.75" fill="currentColor"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────── footer ───────────────────────────────── -->
+<footer class="foot-big">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-about">
+        <a class="brand" href="#top" style="margin-right:0">
+          <svg style="color:var(--accent)"><use href="#i-lantern"/></svg>
+          <span class="brand-txt"><b>Lantern</b><span>Teach</span></span>
+        </a>
+        <p>An AI co-teacher for Cambridge Primary schools — and a tutor for the families
+          those children go home to.</p>
+        <div class="fa-contact">
+          <a href="mailto:hello@lantern.school">hello@lantern.school</a>
+          <a href="#demo">Book a school demo →</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Inside Lantern</a></li>
+          <li><a href="#samples">Sample outputs</a></li>
+          <li><a href="#link">Lantern Link</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>For Students</h5>
+        <ul>
+          <li><a href="/tutor">The Lantern tutor</a></li>
+          <li><a href="/tutor#safety">How it stays safe</a></li>
+          <li><a href="/tutor#grownups">Progress for parents</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Trust</h5>
+        <ul>
+          <li><a href="/safeguarding">Data &amp; safeguarding</a></li>
+          <li><a href="#trust">Principles</a></li>
+          <li><a href="mailto:hello@lantern.school">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Lantern. Cambridge Primary is a curriculum of Cambridge Assessment International
+        Education. Lantern is not affiliated with or endorsed by Cambridge.</p>
+      <p class="foot-note">Teaching smarter · Cambridge standard</p>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="site.js?v=20260812b" defer></script>
+<script src="motion.js?v=20260810a" defer></script>
+<script src="dust.js?v=20260813a" defer></script>
+</body>
+</html>
