@@ -1620,6 +1620,22 @@ function fpEngine() {
       PH_Q4: "Refine question 4… (e.g. 'redraw the picture')",
       ASK_1: "Make this more hands-on",
       ASK_2: "Redraw it with the switch closed and the bulb lit",
+      /* the two routes the rail runs, step for step. Words go to the text
+         model against the question's own objective; a picture instruction is
+         routed to the generator instead, which is the one branch of this
+         feature a visitor cannot guess from the outside. */
+      STEPS_1: ["Reading question 3", "Checking 4Pe.01 and its marks", "Drafting a revision"],
+      STEPS_2: ["Reading the figure on question 4", "Routing to the picture generator", "Redrawing the circuit"],
+      /** the pointer drifts onto a card, taps it, and the rail narrows to it */
+      pick: function (s, sel, n, ph, at) {
+        var self = this, card = s.querySelector(sel);
+        add(at, function () { card.classList.add("aim"); });
+        add(at + 620, function () { card.classList.add("tap"); });
+        add(at + 800, function () {
+          card.classList.remove("tap", "aim");
+          self.aim(s, sel, n, ph);
+        });
+      },
       /** aim the rail at one question: ring, scope chip, narrower placeholder */
       aim: function (s, sel, n, ph) {
         s.querySelector(sel).classList.add("sel");
@@ -1636,12 +1652,36 @@ function fpEngine() {
         typed.textContent = "";
         s.querySelector("[data-rf-caret]").classList.remove("off");
       },
-      /** the rail gives way to the working card, counting real seconds */
-      work: function (s, label) {
+      /**
+       * The rail gives way to the working card, counting real seconds — and
+       * under it, the three steps the route actually runs, each lit while it
+       * is happening and ticked when it lands. A spinner says "wait"; this
+       * says what she is waiting FOR, which is the difference between a
+       * loading state and an explanation.
+       */
+      work: function (s, label, steps) {
+        var lis = [].slice.call(s.querySelectorAll("[data-rf-steps] li"));
+        lis.forEach(function (li, i) {
+          li.classList.remove("on", "done");
+          li.querySelector("span").textContent = steps[i];
+        });
         s.querySelector("[data-rf-busylab]").textContent = label;
         s.querySelector("[data-rf-caret]").classList.add("off");
         s.querySelector("[data-rf-rail]").classList.add("busy");
         s.querySelector("[data-rf-busy]").classList.add("show");
+        lis[0].classList.add("on");
+        lis.forEach(function (li, i) {
+          if (!i) return;
+          add(i * 800, function () {
+            lis[i - 1].classList.remove("on");
+            lis[i - 1].classList.add("done");
+            li.classList.add("on");
+          });
+        });
+        add(lis.length * 800, function () {
+          lis[lis.length - 1].classList.remove("on");
+          lis[lis.length - 1].classList.add("done");
+        });
         var el = s.querySelector("[data-rf-el]"), n = 0;
         (function tick() {
           el.textContent = ++n + "s elapsed";
@@ -1652,19 +1692,75 @@ function fpEngine() {
         s.querySelector("[data-rf-rail]").classList.remove("busy");
         s.querySelector("[data-rf-busy]").classList.remove("show");
       },
+      /** raise the review sheet: scrim first, then the diff writes itself */
+      review: function (s, sel, keeps) {
+        s.querySelector("[data-rf-scrim]").classList.add("show");
+        s.querySelector(sel).classList.add("show");
+        var sheet = s.querySelector(sel);
+        [].slice.call(sheet.querySelectorAll("[data-rf-d]")).forEach(function (d, i) {
+          add(420 + i * 180, function () { d.classList.add("on"); });
+        });
+        [].slice.call(sheet.querySelectorAll("[data-rf-i]")).forEach(function (d, i) {
+          add(760 + i * 260, function () { d.classList.add("on"); });
+        });
+        if (keeps) add(1500, function () { s.querySelector(keeps).classList.add("on"); });
+      },
+      /** drop the sheet and the scrim under it */
+      close: function (s, sel) {
+        s.querySelector(sel).classList.remove("show");
+        s.querySelector("[data-rf-scrim]").classList.remove("show");
+      },
+      /** a save is a new draft: the header moves and history gains a row */
+      saved: function (s, n, label) {
+        var badge = s.querySelector("[data-rf-draft]");
+        s.querySelector("[data-rf-draftn]").textContent = "Draft " + n;
+        s.querySelector("[data-rf-drafttime]").textContent = "saved just now";
+        badge.classList.remove("bump");
+        void badge.offsetWidth;                  /* replay the bump per save */
+        badge.classList.add("bump");
+        var row = s.querySelector('[data-rf-h="' + n + '"]');
+        if (row) {
+          row.classList.remove("gone");
+          row.classList.add("in");
+          [].slice.call(s.querySelectorAll("[data-rf-hist] li")).forEach(function (li) {
+            li.classList.toggle("live", li === row);
+          });
+        }
+        s.querySelector("[data-rf-toast]").textContent = label;
+      },
       reset: function (s) {
-        s.querySelector("[data-rf-q]").classList.remove("sel");
-        s.querySelector("[data-rf-q2]").classList.remove("sel");
+        s.querySelector("[data-rf-q]").classList.remove("sel", "aim", "tap");
+        s.querySelector("[data-rf-q2]").classList.remove("sel", "aim", "tap");
         s.querySelector("[data-rf-text]").textContent = this.ORIGINAL;
-        s.querySelector("[data-rf-fig]").classList.remove("lit");
+        s.querySelector("[data-rf-text]").classList.remove("swept");
+        s.querySelector("[data-rf-fig]").classList.remove("lit", "just");
+        s.querySelector("[data-rf-fig2]").classList.remove("drawn", "lit");
         s.querySelector("[data-rf-ph]").textContent = this.PH_DOC;
         s.querySelector("[data-rf-chip]").classList.remove("show");
         s.querySelector("[data-rf-chipn]").textContent = "3";
         s.querySelector("[data-rf-busylab]").textContent = "Refining question 3";
         this.ask(s, this.ASK_1);
         this.rest(s);
-        s.querySelector("[data-rf-review]").classList.remove("show");
-        s.querySelector("[data-rf-review2]").classList.remove("show");
+        this.close(s, "[data-rf-review]");
+        this.close(s, "[data-rf-review2]");
+        [].slice.call(s.querySelectorAll("[data-rf-d], [data-rf-i]")).forEach(function (d) {
+          d.classList.remove("on");
+        });
+        s.querySelector("[data-rf-keeps]").classList.remove("on");
+        s.querySelector("[data-rf-keeps2]").classList.remove("on");
+        /* back to draft one, with the two later drafts unwritten again */
+        s.querySelector("[data-rf-draftn]").textContent = "Draft 1";
+        s.querySelector("[data-rf-drafttime]").textContent = "saved 09:12";
+        s.querySelector("[data-rf-draft]").classList.remove("bump");
+        [].slice.call(s.querySelectorAll("[data-rf-hist] li")).forEach(function (li) {
+          var n = li.getAttribute("data-rf-h");
+          li.classList.toggle("gone", n !== "1");
+          li.classList.toggle("live", n === "1");
+          li.classList.remove("in");
+        });
+        [].slice.call(s.querySelectorAll("[data-rf-steps] li")).forEach(function (li) {
+          li.classList.remove("on", "done");
+        });
         var t = s.querySelector("[data-rf-toast]");
         t.textContent = "Saved — Draft 2 · restore any time";
         t.classList.remove("show");
@@ -1676,50 +1772,59 @@ function fpEngine() {
         var self = this;
 
         /* ---- pass one · the words ---------------------------------------- */
-        add(450, function () { self.aim(s, "[data-rf-q]", 3, self.PH_Q); });
-        add(1400, function () {
+        self.pick(s, "[data-rf-q]", 3, self.PH_Q, 400);
+        add(1500, function () {
           s.querySelector("[data-rf-box]").classList.add("typing");
           typeInto(s.querySelector("[data-rf-box] [data-type]"), 24);
         });
-        press(s.querySelector("[data-rf-go]"), 2500, function () {
-          self.work(s, "Refining question 3");
+        press(s.querySelector("[data-rf-go]"), 2600, function () {
+          self.work(s, "Refining question 3", self.STEPS_1);
         });
-        add(5500, function () {
+        add(6400, function () {
           self.rest(s);
-          s.querySelector("[data-rf-review]").classList.add("show");
+          self.review(s, "[data-rf-review]", "[data-rf-keeps]");
         });
-        press(s.querySelector("[data-rf-save]"), 7200, function () {
-          s.querySelector("[data-rf-review]").classList.remove("show");
+        press(s.querySelector("[data-rf-save]"), 8600, function () {
+          self.close(s, "[data-rf-review]");
           s.querySelector("[data-rf-q]").classList.remove("sel");
-          s.querySelector("[data-rf-text]").textContent = self.REVISED;
+          var p = s.querySelector("[data-rf-text]");
+          p.textContent = self.REVISED;
+          p.classList.remove("swept");
+          void p.offsetWidth;
+          p.classList.add("swept");
+          self.saved(s, 2, "Saved — Draft 2 · restore any time");
         });
-        toast(s.querySelector("[data-rf-toast]"), 8600, 1700);
+        toast(s.querySelector("[data-rf-toast]"), 9900, 1700);
 
         /* ---- pass two · the picture -------------------------------------- */
-        add(10500, function () {
+        add(11800, function () {
           s.querySelector("[data-rf-chip]").classList.remove("show");
           self.ask(s, self.ASK_2);
         });
-        add(10900, function () { self.aim(s, "[data-rf-q2]", 4, self.PH_Q4); });
-        add(11800, function () {
+        self.pick(s, "[data-rf-q2]", 4, self.PH_Q4, 12000);
+        add(13100, function () {
           s.querySelector("[data-rf-box]").classList.add("typing");
           typeInto(s.querySelector("[data-rf-box] [data-type]"), 21);
         });
-        press(s.querySelector("[data-rf-go]"), 13700, function () {
-          self.work(s, "Redrawing question 4");
+        press(s.querySelector("[data-rf-go]"), 14900, function () {
+          self.work(s, "Redrawing question 4", self.STEPS_2);
         });
-        add(17100, function () {
+        add(18700, function () {
           self.rest(s);
-          s.querySelector("[data-rf-review2]").classList.add("show");
+          self.review(s, "[data-rf-review2]", "[data-rf-keeps2]");
+          /* the new figure draws itself, and only then does the bulb light */
+          add(260, function () { s.querySelector("[data-rf-fig2]").classList.add("drawn"); });
+          add(1500, function () { s.querySelector("[data-rf-fig2]").classList.add("lit"); });
         });
-        press(s.querySelector("[data-rf-save2]"), 19000, function () {
-          s.querySelector("[data-rf-review2]").classList.remove("show");
+        press(s.querySelector("[data-rf-save2]"), 21300, function () {
+          self.close(s, "[data-rf-review2]");
           s.querySelector("[data-rf-q2]").classList.remove("sel");
-          s.querySelector("[data-rf-fig]").classList.add("lit");
-          s.querySelector("[data-rf-toast]").textContent = "Saved — Draft 3 · picture redrawn";
+          var fig = s.querySelector("[data-rf-fig]");
+          fig.classList.add("lit", "just");
+          self.saved(s, 3, "Saved — Draft 3 · picture redrawn");
         });
-        toast(s.querySelector("[data-rf-toast]"), 20400, 1800);
-        add(23000, done);
+        toast(s.querySelector("[data-rf-toast]"), 22800, 1800);
+        add(25200, done);
       },
       park: function (s) {
         s.querySelector("[data-rf-text]").textContent = this.REVISED;
@@ -1730,7 +1835,21 @@ function fpEngine() {
         typed.textContent = this.ASK_2;
         box.classList.add("typing");
         s.querySelector("[data-rf-caret]").classList.add("off");
+        s.querySelector("[data-rf-scrim]").classList.add("show");
         s.querySelector("[data-rf-review2]").classList.add("show");
+        s.querySelector("[data-rf-fig2]").classList.add("drawn", "lit");
+        s.querySelector("[data-rf-keeps2]").classList.add("on");
+        [].slice.call(s.querySelectorAll("[data-rf-d], [data-rf-i]")).forEach(function (d) {
+          d.classList.add("on");
+        });
+        /* parked on the second save: two drafts written, the third pending */
+        s.querySelector("[data-rf-draftn]").textContent = "Draft 2";
+        s.querySelector("[data-rf-drafttime]").textContent = "saved just now";
+        var row = s.querySelector('[data-rf-h="2"]');
+        row.classList.remove("gone");
+        [].slice.call(s.querySelectorAll("[data-rf-hist] li")).forEach(function (li) {
+          li.classList.toggle("live", li === row);
+        });
       }
     },
 
@@ -1965,8 +2084,15 @@ function fpEngine() {
      */
     ask: {
       TURNS: 4,
-      /** the context line the panel carries, one per answered turn */
-      SEEING: ["Home", "Grading · 4B", "Reports · 4B", "Parent reports"],
+      /* Where each answer's "take me there" actually goes. The app behind the
+         drawer is driven from here: press the chip, the screen changes, and
+         only THEN does the panel's Seeing line move — a report of where the
+         teacher now is, not a label she was given in advance. */
+      NAV: ["grading", "objective", "reports", "plan"],
+      SEEING: ["Grading · 4B", "Reports · 4B · 4Pe.01", "Parent reports", "Plans · Friday"],
+      CRUMB: ["Grading", "Reports · 4B", "Parent reports", "Plans"],
+      /* the questions she types herself once the starter chip is spent */
+      TYPED: ["", "Which objective is weakest in 4B?", "Draft Rhea's report for me", "And Friday's lesson?"],
       q: function (s, kind, n) { return s.querySelector("[data-ak-" + kind + '="' + n + '"]'); },
       scroll: function (s) { rollEnd(s.querySelector("[data-ak-roll]")); },
       /** put one message in the thread and keep the newest one in view */
@@ -1976,73 +2102,160 @@ function fpEngine() {
         this.scroll(s);
         add(30, function () { el.classList.add("in"); self.scroll(s); });
       },
+      /** the app underneath: one screen at a time, and it flashes on arrival */
+      screen: function (s, name, crumb) {
+        [].slice.call(s.querySelectorAll("[data-ak-screen]")).forEach(function (p) {
+          p.classList.toggle("on", p.getAttribute("data-ak-screen") === name);
+        });
+        if (crumb) s.querySelector("[data-ak-crumb]").textContent = crumb;
+        var body = s.querySelector(".fp-akapp-body");
+        body.classList.remove("jump");
+        void body.offsetWidth;
+        body.classList.add("jump");
+      },
+      /** the Seeing line changes over, rather than swapping under the eye */
+      seeing: function (s, text) {
+        var line = s.querySelector(".fp-ak-seeing");
+        line.classList.add("turn");
+        add(240, function () {
+          s.querySelector("[data-ak-seeing]").textContent = text;
+          line.classList.remove("turn");
+        });
+      },
+      /**
+       * Her own question, typed into the composer and then sent. The send is
+       * scheduled rather than chained off the typing so the bubble lands on
+       * the beat the turn expects — press() takes 1150ms to tap, so `sendAt`
+       * is set 1150 before the turn's own start.
+       */
+      compose: function (s, text, at, sendAt, then) {
+        var box = s.querySelector("[data-ak-box]");
+        var typed = s.querySelector("[data-ak-type]");
+        add(at, function () {
+          typed.setAttribute("data-type", text);
+          typed.textContent = "";
+          s.querySelector("[data-ak-caret]").classList.remove("off");
+          box.classList.add("typing");
+          typeInto(typed, 26);
+        });
+        press(s.querySelector("[data-ak-go]"), sendAt, function () {
+          box.classList.remove("typing");
+          typed.textContent = "";
+          if (then) then();
+        });
+      },
       reset: function (s) {
         var fab = s.querySelector("[data-ak-fab]");
         fab.classList.remove("gone", "press", "aim");
         s.querySelector("[data-ak-panel]").classList.remove("show");
         s.querySelector("[data-ak-starters]").classList.remove("gone");
         s.querySelector("[data-ak-s1]").classList.remove("aim", "press");
-        s.querySelector("[data-ak-seeing]").textContent = this.SEEING[0];
+        s.querySelector("[data-ak-seeing]").textContent = "Home";
+        s.querySelector(".fp-ak-seeing").classList.remove("turn");
         s.querySelector("[data-ak-roll]").style.transform = "";
+        s.querySelector("[data-ak-app]").classList.remove("dim");
+        s.querySelector("[data-ak-kbd]").classList.remove("press");
+        s.querySelector(".fp-akapp-body").classList.remove("jump");
+        s.querySelector("[data-ak-crumb]").textContent = "Home";
+        [].slice.call(s.querySelectorAll("[data-ak-screen]")).forEach(function (p) {
+          p.classList.toggle("on", p.getAttribute("data-ak-screen") === "home");
+        });
+        var box = s.querySelector("[data-ak-box]");
+        box.classList.remove("typing");
+        s.querySelector("[data-ak-type]").textContent = "";
+        [].slice.call(s.querySelectorAll("[data-ak-go], .fp-ak-msg .fp-ghost")).forEach(function (b) {
+          b.classList.remove("aim", "press");
+        });
         for (var i = 1; i <= this.TURNS; i++) {
           this.q(s, "u", i).classList.remove("live", "in");
           this.q(s, "d", i).classList.remove("show");
           this.q(s, "b", i).classList.remove("live", "in");
           this.q(s, "t", i).textContent = "";
           this.q(s, "c", i).classList.remove("off");
+          this.q(s, "e", i).classList.remove("show");
           this.q(s, "n", i).classList.remove("show");
         }
       },
       run: function (s, done) {
         var self = this;
-        add(700, function () { s.querySelector("[data-ak-fab]").classList.add("press"); });
-        add(1000, function () {
+
+        /* ⌘J from anywhere — the receipt chip above the stage, shown */
+        add(500, function () { s.querySelector("[data-ak-kbd]").classList.add("press"); });
+        add(900, function () {
+          s.querySelector("[data-ak-kbd]").classList.remove("press");
+          s.querySelector("[data-ak-fab]").classList.add("press");
+        });
+        add(1200, function () {
           s.querySelector("[data-ak-fab]").classList.add("gone");
           s.querySelector("[data-ak-panel]").classList.add("show");
+          s.querySelector("[data-ak-app]").classList.add("dim");
         });
-        press(s.querySelector("[data-ak-s1]"), 1800, function () {
+        press(s.querySelector("[data-ak-s1]"), 1900, function () {
           s.querySelector("[data-ak-starters]").classList.add("gone");
         });
 
-        var at = 3200;
+        /* 3300 is not arbitrary: the starter chip's tap lands at 3050, and the
+           question it sends must not appear while the chips are still there */
+        var at = 3300;
         for (var i = 1; i <= this.TURNS; i++) {
           (function (n, t0) {
-            add(t0, function () { self.say(s, "u", n); });
-            add(t0 + 650, function () {
+            /* turn one comes off the starter chip; after that she types */
+            if (n > 1) self.compose(s, self.TYPED[n - 1], t0 - 2400, t0 - 1150, function () { self.say(s, "u", n); });
+            else add(t0, function () { self.say(s, "u", n); });
+
+            add(t0 + 450, function () {
               self.q(s, "d", n).classList.add("show");
               self.scroll(s);
             });
-            add(t0 + 1900, function () {
+            add(t0 + 1600, function () {
               self.q(s, "d", n).classList.remove("show");
               self.say(s, "b", n);
-              typeInto(self.q(s, "t", n), 13, function () {
+              typeInto(self.q(s, "t", n), 11, function () {
                 self.q(s, "c", n).classList.add("off");
-                self.q(s, "n", n).classList.add("show");
+                /* the sources first, then the way out of the answer */
+                self.q(s, "e", n).classList.add("show");
                 self.scroll(s);
+                add(320, function () {
+                  self.q(s, "n", n).classList.add("show");
+                  self.scroll(s);
+                });
               });
-              /* she keeps the newest line in view while the answer is still arriving */
+              /* she keeps the newest line in view while the answer arrives */
               add(400, function () { self.scroll(s); });
               add(1000, function () { self.scroll(s); });
-              s.querySelector("[data-ak-seeing]").textContent = self.SEEING[n - 1];
+            });
+            /* and the chip is pressed: the app behind actually goes there */
+            press(self.q(s, "n", n), t0 + 3300, function () {
+              self.screen(s, self.NAV[n - 1], self.CRUMB[n - 1]);
+              self.seeing(s, self.SEEING[n - 1]);
+              self.scroll(s);
             });
           })(i, at);
-          at += 4200;
+          at += 5600;
         }
-        add(at + 1200, done);
+        add(at - 400, done);
       },
       park: function (s) {
         s.querySelector("[data-ak-fab]").classList.add("gone");
         s.querySelector("[data-ak-panel]").classList.add("show");
         s.querySelector("[data-ak-starters]").classList.add("gone");
+        s.querySelector("[data-ak-app]").classList.add("dim");
         s.querySelector("[data-ak-seeing]").textContent = this.SEEING[this.TURNS - 1];
+        s.querySelector("[data-ak-crumb]").textContent = this.CRUMB[this.TURNS - 1];
+        [].slice.call(s.querySelectorAll("[data-ak-screen]")).forEach(function (p) {
+          p.classList.toggle("on", p.getAttribute("data-ak-screen") === this.NAV[this.TURNS - 1]);
+        }, this);
         for (var i = 1; i <= this.TURNS; i++) {
           this.q(s, "u", i).classList.add("live", "in");
           this.q(s, "b", i).classList.add("live", "in");
           var t = this.q(s, "t", i);
           t.textContent = t.getAttribute("data-type");
           this.q(s, "c", i).classList.add("off");
+          this.q(s, "e", i).classList.add("show");
           this.q(s, "n", i).classList.add("show");
         }
+        /* a parked thread is a finished one, so it rests on its last turn */
+        this.scroll(s);
       }
     }
   };
@@ -2092,7 +2305,13 @@ function fpEngine() {
     pills.forEach(function (p, j) { p.setAttribute("aria-pressed", j === i ? "true" : "false"); });
     Object.keys(infos).forEach(function (k) { infos[k].classList.toggle("on", k === f); });
     Object.keys(scenes).forEach(function (k) { scenes[k].classList.toggle("on", k === f); });
-    if (reduced) return;               /* parked scenes just swap */
+    /* Parked scenes just swap — but park again on the way in, because a park
+       can involve measuring (the thread scrolls itself to its last turn) and
+       a display:none scene measures zero. */
+    if (reduced) {
+      if (FP_SCENES[f]) FP_SCENES[f].park(scenes[f]);
+      return;
+    }
     if (visible) play();
     else engine.clear();
   }
@@ -3080,309 +3299,32 @@ function fpEngine() {
     });
   }
 
+  /** A walked door. The full scene already played further up the page (the
+      evening walks four of them; the stars band unfolds Map), so the stage
+      holds a postcard: what that scene left out, and the way back up. One
+      soft reveal, then a long hold — nothing here needs to perform. */
+  function postcard() {
+    return {
+      dur: 12600,
+      reset: function (s) { all(s, "[data-pc]").forEach(hide); },
+      run: function (s, done) {
+        deal(all(s, "[data-pc]"), 260, 300);
+        add(11800, done);
+      },
+      park: function (s) { all(s, "[data-pc]").forEach(calm); }
+    };
+  }
   /* ---- per-door choreography -------------------------------------------- */
   var DK = {
 
-    /* ── 01 · home — the evening desk assembles itself ─────────────────── */
-    home: {
-      dur: 5640,
-      DOTS: 26, LIT: 11, TOTAL: 18,
-      keys: ["band", "ask", "comp", "rlbl", "r1", "r2", "r3", "map"],
-      dots: function (s) {
-        var box = s.querySelector("[data-h-dots]");
-        if (box.children.length !== this.DOTS) {
-          var html = "";
-          for (var i = 0; i < this.DOTS; i++) html += "<u></u>";
-          box.innerHTML = html;
-        }
-        return [].slice.call(box.children);
-      },
-      reset: function (s) {
-        var D = DK.home;
-        D.keys.forEach(function (k) { hide(s.querySelector('[data-h="' + k + '"]')); });
-        s.querySelector("[data-h-n]").textContent = "0";
-        D.dots(s).forEach(function (u) { u.classList.remove("lit"); });
-      },
-      run: function (s, done) {
-        var D = DK.home;
-        add(160, function () { show(s.querySelector('[data-h="band"]')); });
-        add(760, function () {
-          show(s.querySelector('[data-h="ask"]'));
-          show(s.querySelector('[data-h="comp"]'));
-        });
-        add(1320, function () { show(s.querySelector('[data-h="rlbl"]')); });
-        deal(["r1", "r2", "r3"].map(function (k) { return s.querySelector('[data-h="' + k + '"]'); }), 1480, 150);
-        add(2340, function () { show(s.querySelector('[data-h="map"]')); });
-        add(2700, function () {
-          countUp(s.querySelector("[data-h-n]"), D.TOTAL, "", 58);
-          deal(D.dots(s).slice(0, D.LIT), 0, 62, function (u) { u.classList.add("lit"); });
-        });
-        add(4600, done);
-      },
-      park: function (s) {
-        var D = DK.home;
-        D.keys.forEach(function (k) { calm(s.querySelector('[data-h="' + k + '"]')); });
-        s.querySelector("[data-h-n]").textContent = String(D.TOTAL);
-        D.dots(s).forEach(function (u, i) { u.classList.toggle("lit", i < D.LIT); });
-      }
-    },
 
-    /* ── 02 · ask — one thread, four doors off it ────────────────────────
-       Beat 1  she photographs the page and asks
-       Beat 2  the homework guard fires; hints arrive, read aloud
-       Beat 3  "Go deeper" adds ONE layer and hands the question back
-       Beat 4  "draw me a closed circuit" — the picture is made here, live
-       Beat 5  the answer ends by sending her off the screen: an activity
-       Every beat pins the thread to its newest turn, so the frame reads as a
-       conversation scrolling rather than a stack of cards. --------------- */
-    ask: {
-      dur: 22120,
-      TYPED: "i'm stuck on question 3",
-      TYPED2: "draw me a closed circuit",
-      /* everything the run reveals, in one list, so reset/park can't drift */
-      TURNS: ["u1", "think", "a1", "think2", "a2", "u2", "a3", "act"],
-      BITS: ["[data-a-guard]", '[data-a-p="1"]', '[data-a-p="2"]', "[data-a-acts]",
-             "[data-a-badge]", '[data-a-p="3"]', '[data-a-p="4"]', '[data-a-p="5"]',
-             "[data-a-fig]", "[data-a-tag]", "[data-a-cap]", "[data-a-offer]", "[data-a-ah]",
-             "[data-a-ad]", "[data-a-aq]", '[data-a-opt="1"]', '[data-a-opt="2"]',
-             '[data-a-opt="3"]', "[data-a-af]"],
-      reset: function (s) {
-        var D = DK.ask;
-        hide(s.querySelector("[data-a-att]"));
-        s.querySelector("[data-a-type]").textContent = "";
-        s.querySelector("[data-a-cur]").classList.remove("on");
-        D.TURNS.forEach(function (k) { hide(s.querySelector('[data-a="' + k + '"]')); });
-        D.BITS.forEach(function (sel) { hide(s.querySelector(sel)); });
-        show(s.querySelector("[data-a-gen]"));            /* the plate covers first */
-        s.querySelector("[data-a-dia]").classList.remove("drawn", "lit");
-        s.querySelector("[data-a-deep]").classList.remove("on");
-        s.querySelector("[data-a-key]").classList.remove("play");
-        all(s, ".ac-opt").forEach(function (o) { o.classList.remove("pick"); });
-        s.querySelector("[data-a-roll]").style.transform = "";
-      },
-      run: function (s, done) {
-        var roll = s.querySelector("[data-a-roll]");
-        var cur = s.querySelector("[data-a-cur]");
-        var field = s.querySelector("[data-a-type]");
-        var q = function (sel) { return s.querySelector(sel); };
-        /* reveal + re-pin: the thread outgrows the frame from beat 3 on */
-        var step = function (at, sel) {
-          add(at, function () { show(typeof sel === "string" ? q(sel) : sel); rollEnd(roll); });
-        };
+    /* ── 01 · ask — walked above; the stage holds a postcard ────── */
+    ask: postcard(),
 
-        /* ── beat 1 · the photographed page ──────────────────────────── */
-        add(220, function () { show(q("[data-a-att]")); });
-        add(620, function () {
-          cur.classList.add("on");
-          type(field, DK.ask.TYPED, 34, function () {
-            press(q("[data-a-send]"), 260, function () {
-              cur.classList.remove("on");
-              field.textContent = "";
-              hide(q("[data-a-att]"));
-              show(q('[data-a="u1"]'));
-              rollEnd(roll);
-              step(420, '[data-a="think"]');
+    /* ── 02 · library — walked above; the stage holds a postcard ────── */
+    lib: postcard(),
 
-              /* ── beat 2 · hints, not the answer ─────────────────────── */
-              add(1900, function () {
-                hide(q('[data-a="think"]'));
-                show(q('[data-a="a1"]'));
-                show(q("[data-a-guard]"));
-                rollEnd(roll);
-              });
-              step(2400, '[data-a-p="1"]');
-              step(3000, '[data-a-p="2"]');
-              step(3500, "[data-a-acts]");
-              /* every reply reads aloud — the speaker says so for a moment */
-              add(3800, function () { q("[data-a-key]").classList.add("play"); });
-              add(6300, function () { q("[data-a-key]").classList.remove("play"); });
-
-              /* ── beat 3 · go deeper ─────────────────────────────────── */
-              press(q("[data-a-deep]"), 3900, function () {
-                q("[data-a-deep]").classList.add("on");
-                step(120, '[data-a="think2"]');
-                add(1500, function () {
-                  hide(q('[data-a="think2"]'));
-                  show(q('[data-a="a2"]'));
-                  show(q("[data-a-badge]"));
-                  rollEnd(roll);
-                });
-                step(2000, '[data-a-p="3"]');
-                step(2700, '[data-a-p="4"]');
-
-                /* ── beat 4 · she asks to SEE it ──────────────────────── */
-                add(2900, function () {
-                  cur.classList.add("on");
-                  type(field, DK.ask.TYPED2, 32, function () {
-                    press(q("[data-a-send]"), 240, function () {
-                      cur.classList.remove("on");
-                      field.textContent = "";
-                      show(q('[data-a="u2"]'));
-                      show(q('[data-a="a3"]'));
-                      rollEnd(roll);
-                      step(400, '[data-a-p="5"]');
-                      /* the frame lands empty and sweeping, then fills in */
-                      step(700, "[data-a-fig]");
-                      add(1700, function () {
-                        hide(q("[data-a-gen]"));
-                        q("[data-a-dia]").classList.add("drawn");
-                        show(q("[data-a-tag]"));
-                        show(q("[data-a-cap]"));
-                        rollEnd(roll);
-                      });
-                      add(3000, function () { q("[data-a-dia]").classList.add("lit"); });
-
-                      /* ── beat 5 · off the screen, into her hands ────── */
-                      step(3400, "[data-a-offer]");
-                      press(q("[data-a-offer]"), 3800, function () {
-                        show(q('[data-a="act"]'));
-                        show(q("[data-a-ah]"));
-                        rollEnd(roll);
-                        step(300, "[data-a-ad]");
-                        step(800, "[data-a-aq]");
-                        step(1050, '[data-a-opt="1"]');
-                        step(1200, '[data-a-opt="2"]');
-                        step(1350, '[data-a-opt="3"]');
-                        step(1600, "[data-a-af]");
-                        press(q('[data-a-opt="1"]'), 2100, function () {
-                          q('[data-a-opt="1"]').classList.add("pick");
-                        });
-                        add(4400, done);
-                      });
-                    });
-                  });
-                });
-              });
-            });
-          });
-        });
-      },
-      park: function (s) {
-        var D = DK.ask;
-        s.querySelector("[data-a-type]").textContent = "";
-        hide(s.querySelector("[data-a-att]"));
-        D.TURNS.forEach(function (k) { calm(s.querySelector('[data-a="' + k + '"]')); });
-        D.BITS.forEach(function (sel) { calm(s.querySelector(sel)); });
-        /* the two covers stay covers: the thinking rows and the "drawing…"
-           plate belong to the run, never to the finished state */
-        hide(s.querySelector('[data-a="think"]'));
-        hide(s.querySelector('[data-a="think2"]'));
-        hide(s.querySelector("[data-a-gen]"));
-        s.querySelector("[data-a-dia]").classList.add("drawn", "lit");
-        s.querySelector("[data-a-deep]").classList.add("on");
-        s.querySelector('[data-a-opt="1"]').classList.add("pick");
-        rollEnd(s.querySelector("[data-a-roll]"));
-      }
-    },
-
-    /* ── 03 · library — the shelf, a story played, then the book ────────
-       The old pass only flicked between tabs, which said "there are three
-       shelves" and nothing about what is ON them. This one deals the shelf in,
-       opens a story lesson and plays one whole node — picture, a line of story,
-       one question, graded on the spot — and only then goes back for the book.
-       Beat 1  the For-you shelf deals itself out
-       Beat 2  Stories: three lessons built from the same chapters
-       Beat 3  one opens: art, story line, question, three ways to answer
-       Beat 4  she picks, submits, and it marks her — no model on this path
-       Beat 5  back to the shelf, and the book reopens at page 52 ---------- */
-    lib: {
-      dur: 15600,
-      /* every piece the run reveals, so reset and park can't drift apart */
-      FEED: ['[data-l-f="lab1"]', '[data-l-f="cont"]', '[data-l-f="lab2"]', '[data-l-f="lab3"]'],
-      NODE: ['[data-l-s="art"]', '[data-l-s="txt"]'],
-      chrome: function (s, mode) {
-        var m = s.querySelector(".ap-main");
-        m.classList.toggle("reading", mode === "read");
-        m.classList.toggle("playing", mode === "story");
-      },
-      reset: function (s) {
-        var D = DK.lib;
-        segSet(s.querySelector("[data-l-tabs]"), 0);
-        pane(s, "data-l-pane", "feed");
-        D.chrome(s, "shelf");
-        D.FEED.forEach(function (sel) { hide(s.querySelector(sel)); });
-        all(s, "[data-l-bk]").forEach(hide);
-        all(s, "[data-l-fst]").forEach(hide);
-        all(s, "[data-l-st]").forEach(hide);
-        D.NODE.forEach(function (sel) { hide(s.querySelector(sel)); });
-        hide(s.querySelector("[data-l-s='q']"));
-        calm(s.querySelector("[data-l-sub]"));
-        hide(s.querySelector("[data-l-fb]"));
-        all(s, "[data-l-o]").forEach(function (o) { o.classList.remove("pickd", "right"); });
-        s.querySelector("[data-l-stepn]").textContent = "3";
-      },
-      run: function (s, done) {
-        var D = DK.lib;
-        var seg = s.querySelector("[data-l-tabs]");
-        var t = [].slice.call(seg.children);
-        var opts = all(s, "[data-l-o]");
-
-        /* beat 1 — the shelf arrives a card at a time */
-        deal(D.FEED.map(function (sel) { return s.querySelector(sel); }), 120, 170);
-        deal(all(s, "[data-l-bk]"), 620, 90);
-        deal(all(s, "[data-l-fst]"), 1000, 110);
-
-        /* beat 2 — Stories */
-        press(t[2], 1500, function () {
-          segSet(seg, 2);
-          pane(s, "data-l-pane", "stories");
-          deal(all(s, "[data-l-st]"), 60, 130);
-
-          /* beat 3 — one story opens into the player */
-          press(s.querySelector("[data-l-st]"), 1500, function () {
-            pane(s, "data-l-pane", "story");
-            D.chrome(s, "story");
-            deal(D.NODE.map(function (sel) { return s.querySelector(sel); }), 140, 320);
-            add(1000, function () { show(s.querySelector("[data-l-s='q']")); });
-
-            /* beat 4 — she answers, and the story marks it itself */
-            press(opts[1], 1900, function () {
-              opts[1].classList.add("pickd");
-              press(s.querySelector("[data-l-sub]"), 620, function () {
-                hide(s.querySelector("[data-l-sub]"));
-                opts[1].classList.remove("pickd");
-                opts[1].classList.add("right");
-                show(s.querySelector("[data-l-fb]"));
-                s.querySelector("[data-l-stepn]").textContent = "4";
-
-                /* beat 5 — out of the story, back to the book */
-                press(s.querySelector("[data-l-cont2]"), 1900, function () {
-                  pane(s, "data-l-pane", "feed");
-                  D.chrome(s, "shelf");
-                  segSet(seg, 0);
-                  press(s.querySelector("[data-l-cont]"), 700, function () {
-                    pane(s, "data-l-pane", "read");
-                    D.chrome(s, "read");
-                    add(2200, done);
-                  });
-                });
-              });
-            });
-          });
-        });
-      },
-      park: function (s) {
-        var D = DK.lib;
-        segSet(s.querySelector("[data-l-tabs]"), 0);
-        pane(s, "data-l-pane", "read");
-        D.chrome(s, "read");
-        D.FEED.forEach(function (sel) { calm(s.querySelector(sel)); });
-        all(s, "[data-l-bk]").forEach(calm);
-        all(s, "[data-l-fst]").forEach(calm);
-        all(s, "[data-l-st]").forEach(calm);
-        D.NODE.forEach(function (sel) { calm(s.querySelector(sel)); });
-        calm(s.querySelector("[data-l-s='q']"));
-        hide(s.querySelector("[data-l-sub]"));
-        calm(s.querySelector("[data-l-fb]"));
-        all(s, "[data-l-o]").forEach(function (o, i) {
-          o.classList.remove("pickd");
-          o.classList.toggle("right", i === 1);      /* the one she got right */
-        });
-        s.querySelector("[data-l-stepn]").textContent = "4";
-      }
-    },
-
-    /* ── 04 · mark & ask — a line off the page, answered beside it ───────
+    /* ── 03 · mark & ask — a line off the page, answered beside it ───────
        The one thing a scan of a real textbook makes possible: mark the sentence
        that stopped you, and ask about THAT. The app resolves the drag against
        its own word boxes, paints the rects itself, and raises one button.
@@ -3520,117 +3462,8 @@ function fpEngine() {
       }
     },
 
-    /* ── 04 · practice — set it up, drill the weak spot, then the verdict ──
-       Five panes, one story: the setup the app actually asks for (kind, how
-       many, how hard), the named misconception it drills, the questions, the
-       confidence gate, and only THEN a score. The gate is the point — the
-       score never appears before the child has said how sure they were, or a
-       lucky guess would read as knowledge. */
-    prac: {
-      dur: 17600,
-      TOPIC: "“a switch adds energy”",
-      /* the mode tab's own subtitle, echoed into the hero as the app does */
-      reset: function (s) {
-        all(s, "[data-k-modes] .pk-mode").forEach(function (m, i) { m.classList.toggle("on", i === 0); });
-        pane(s, "data-k-pane", "quick");
-        s.querySelector("[data-k-topic]").textContent = "any topic";
-        all(s, "[data-k-w]").forEach(function (w) { w.classList.remove("on"); hide(w); });
-        hide(s.querySelector("[data-k-fold]"));
-        all(s, "[data-k-ch] span").forEach(function (c) { c.classList.remove("pickd", "right"); hide(c); });
-        all(s, "[data-k-conf] .pk-cf").forEach(function (c) { c.classList.remove("on"); });
-        s.querySelector("[data-k-qn]").textContent = "3";
-        s.querySelector("[data-k-an]").textContent = "2";
-        s.querySelector("[data-k-hintx]").textContent = "Pick an answer to move on";
-        DK.prac.pills(s, 2);
-        DK.prac.ring(s, 0, "0");
-        hide(s.querySelector("[data-k-rev]"));
-        hide(s.querySelector("[data-k-rv]"));
-        hide(s.querySelector("[data-k-after]"));
-      },
-      /* the answered-so-far strip and the jump dots always agree with the
-         header count — three places telling the same number, or the frame
-         contradicts itself mid-beat */
-      pills: function (s, done) {
-        all(s, "[data-k-pills] i").forEach(function (p, i) {
-          p.classList.toggle("done", i < done);
-          p.classList.toggle("cur", i === done);
-        });
-        all(s, "[data-k-dots] i").forEach(function (d, i) {
-          d.classList.toggle("ok", i < done);
-          d.classList.toggle("cur", i === done);
-        });
-      },
-      ring: function (s, pct, label) {
-        var r = s.querySelector("[data-k-ring]");
-        r.style.setProperty("--pct", pct);
-        s.querySelector("[data-k-sc]").textContent = label;
-      },
-      run: function (s, done) {
-        var modes = all(s, "[data-k-modes] .pk-mode");
-        var ws = all(s, "[data-k-w]");
-        var topic = s.querySelector("[data-k-topic]");
-        /* beat 1 — the setup panel gets a moment on its own before the tab
-           switch, or the whole kind/how-many/how-hard row never reads */
-        press(modes[1], 1250, function () {
-          modes.forEach(function (m, i) { m.classList.toggle("on", i === 1); });
-          pane(s, "data-k-pane", "weak");
-          topic.textContent = "a weak spot";
-          deal(ws, 60, 140);
-          press(ws[0], 1350, function () {
-            ws[0].classList.add("on");
-            topic.textContent = DK.prac.TOPIC;
-            add(300, function () { show(s.querySelector("[data-k-fold]")); });
-            press(s.querySelector("[data-k-start]"), 1500, function () {
-              pane(s, "data-k-pane", "run");
-              deal(all(s, "[data-k-ch] span"), 500, 120);
-              var right = s.querySelector("[data-k-right]");
-              press(right, 1500, function () {
-                right.classList.add("pickd");
-                /* answering it moves the counters — but nothing goes green:
-                   in the app the reveal waits for the gate */
-                add(360, function () {
-                  s.querySelector("[data-k-an]").textContent = "3";
-                  DK.prac.pills(s, 3);
-                  s.querySelector("[data-k-hintx]").textContent = "Next: question 4";
-                });
-                press(s.querySelector("[data-k-next]"), 900, function () {
-                  pane(s, "data-k-pane", "gate");
-                  var pick = s.querySelector("[data-k-pick]");
-                  press(pick, 900, function () {
-                    pick.classList.add("on");
-                    press(s.querySelector("[data-k-see]"), 900, function () {
-                      pane(s, "data-k-pane", "done");
-                      add(220, function () { DK.prac.ring(s, 80, "4"); });
-                      add(900, function () { show(s.querySelector("[data-k-rev]")); });
-                      add(1700, function () { show(s.querySelector("[data-k-rv]")); });
-                      add(2500, function () { show(s.querySelector("[data-k-after]")); });
-                      add(4000, done);
-                    });
-                  });
-                });
-              });
-            });
-          });
-        });
-      },
-      park: function (s) {
-        all(s, "[data-k-modes] .pk-mode").forEach(function (m, i) { m.classList.toggle("on", i === 1); });
-        pane(s, "data-k-pane", "done");
-        s.querySelector("[data-k-topic]").textContent = DK.prac.TOPIC;
-        all(s, "[data-k-w]").forEach(calm);
-        all(s, "[data-k-w]")[0].classList.add("on");
-        calm(s.querySelector("[data-k-fold]"));
-        all(s, "[data-k-ch] span").forEach(calm);
-        s.querySelector("[data-k-right]").classList.add("pickd");
-        s.querySelector("[data-k-pick]").classList.add("on");
-        s.querySelector("[data-k-an]").textContent = "5";
-        DK.prac.pills(s, 5);
-        DK.prac.ring(s, 80, "4");
-        calm(s.querySelector("[data-k-rev]"));
-        calm(s.querySelector("[data-k-rv]"));
-        calm(s.querySelector("[data-k-after]"));
-      }
-    },
+    /* ── 04 · practice — walked above; the stage holds a postcard ────── */
+    prac: postcard(),
 
     /* ── 05 · school — set, done, marked, back with a score ────────────── */
     school: {
@@ -3722,61 +3555,8 @@ function fpEngine() {
       }
     },
 
-    /* ── 07 · map — search an idea, see what it opens ──────────────────────
-       Type-ahead first (the app's own search over every idea in the grade),
-       then the chosen node lights, the amber unlock edges draw, the panel
-       arrives, and last the locked node says why it's locked — the one beat
-       that turns a greyed-out circle from a dead end into a promise. */
-    map: {
-      dur: 10100,
-      TYPED: "circuits",
-      reset: function (s) {
-        s.querySelector("[data-m-type]").textContent = "";
-        s.querySelector("[data-m-cur]").classList.remove("on");
-        hide(s.querySelector("[data-m-res]"));
-        all(s, "[data-m-res] .mq-r").forEach(hide);
-        s.querySelector("[data-m-edges]").classList.remove("draw");
-        s.querySelector("[data-m-node]").classList.remove("lit");
-        all(s, "[data-m-next]").forEach(function (n) { n.classList.remove("up"); });
-        s.querySelector("[data-m-panel]").classList.remove("in");
-        hide(s.querySelector("[data-m-why]"));
-      },
-      run: function (s, done) {
-        var cur = s.querySelector("[data-m-cur]");
-        var res = s.querySelector("[data-m-res]");
-        add(320, function () {
-          cur.classList.add("on");
-          type(s.querySelector("[data-m-type]"), DK.map.TYPED, 78, function () {
-            add(300, function () { show(res); });
-            deal(all(s, "[data-m-res] .mq-r"), 380, 90);
-            press(s.querySelector("[data-m-hit]"), 1500, function () {
-              cur.classList.remove("on");
-              hide(res);
-              s.querySelector("[data-m-node]").classList.add("lit");
-              s.querySelector("[data-m-edges]").classList.add("draw");
-              add(240, function () {
-                all(s, "[data-m-next]").forEach(function (n) { n.classList.add("up"); });
-              });
-              add(620, function () { s.querySelector("[data-m-panel]").classList.add("in"); });
-              add(2400, function () { show(s.querySelector("[data-m-why]")); });
-              add(5200, done);
-            });
-          });
-        });
-      },
-      park: function (s) {
-        s.querySelector("[data-m-type]").textContent = DK.map.TYPED;
-        s.querySelector("[data-m-cur]").classList.remove("on");
-        hide(s.querySelector("[data-m-res]"));
-        s.querySelector("[data-m-node]").classList.add("lit");
-        /* the parked frame is the FINISHED one — without .draw the unlock edges
-           park grey, which reads as "nothing opened" beside two lit nodes */
-        s.querySelector("[data-m-edges]").classList.add("draw");
-        all(s, "[data-m-next]").forEach(function (n) { n.classList.add("up"); });
-        s.querySelector("[data-m-panel]").classList.add("in");
-        calm(s.querySelector("[data-m-why]"));
-      }
-    },
+    /* ── 07 · map — walked above; the stage holds a postcard ────── */
+    map: postcard(),
 
     /* ── 08 · pip — press, speak, hear it back ─────────────────────────── */
     pip: {
@@ -3823,63 +3603,8 @@ function fpEngine() {
       }
     },
 
-    /* ── 09 · progress — the same fortnight, read twice ──────────────────
-       The grown-up brief leads, because it is the reading a parent came for:
-       the sentence, the four counts, mastery per subject and where it moved,
-       then the misconceptions and the one thing to do about them tonight. It
-       holds long enough to actually be READ before the tab flips to the
-       child's own trail of lamps. */
-    prog: {
-      dur: 15600,
-      reset: function (s) {
-        segSet(s.querySelector("[data-g-seg]"), 0);
-        pane(s, "data-g-pane", "grown");
-        hide(s.querySelector("[data-g-para]"));
-        all(s, "[data-g-n]").forEach(function (b) { b.textContent = "0"; });
-        all(s, "[data-g-bar]").forEach(function (b) { b.classList.remove("fill"); });
-        all(s, "[data-g-m]").forEach(hide);
-        hide(s.querySelector("[data-g-tip]"));
-        all(s, "[data-g-s]").forEach(function (st) { st.classList.remove("lit"); });
-        all(s, "[data-g-r]").forEach(function (r) { r.classList.remove("fill"); });
-        all(s, "[data-g-b]").forEach(hide);
-      },
-      run: function (s, done) {
-        var seg = s.querySelector("[data-g-seg]");
-        /* the brief, written out */
-        add(240, function () { show(s.querySelector("[data-g-para]")); });
-        add(1500, function () {
-          all(s, "[data-g-n]").forEach(function (b) {
-            countUp(b, Number(b.getAttribute("data-g-n")), b.getAttribute("data-g-suf") || "", 54);
-          });
-        });
-        deal(all(s, "[data-g-bar]"), 2700, 220, function (b) { b.classList.add("fill"); });
-        deal(all(s, "[data-g-m]"), 4300, 320);
-        add(5900, function () { show(s.querySelector("[data-g-tip]")); });
-        /* then hold it — a parent reads this one, they don't glance at it */
-        press([].slice.call(seg.children)[1], 10200, function () {
-          segSet(seg, 1);
-          pane(s, "data-g-pane", "kid");
-          deal(all(s, "[data-g-s]").slice(0, 3), 260, 260, function (st) { st.classList.add("lit"); });
-          deal(all(s, "[data-g-r]"), 1100, 180, function (r) { r.classList.add("fill"); });
-          deal(all(s, "[data-g-b]"), 1900, 110);
-          add(3600, done);
-        });
-      },
-      park: function (s) {
-        segSet(s.querySelector("[data-g-seg]"), 0);
-        pane(s, "data-g-pane", "grown");
-        calm(s.querySelector("[data-g-para]"));
-        all(s, "[data-g-n]").forEach(function (b) {
-          b.textContent = b.getAttribute("data-g-n") + (b.getAttribute("data-g-suf") || "");
-        });
-        all(s, "[data-g-bar]").forEach(function (b) { b.classList.add("fill"); });
-        all(s, "[data-g-m]").forEach(calm);
-        calm(s.querySelector("[data-g-tip]"));
-        all(s, "[data-g-s]").slice(0, 3).forEach(function (st) { st.classList.add("lit"); });
-        all(s, "[data-g-r]").forEach(function (r) { r.classList.add("fill"); });
-        all(s, "[data-g-b]").forEach(calm);
-      }
-    }
+    /* ── 09 · progress — walked above; the stage holds a postcard ────── */
+    prog: postcard()
   };
 
   /* ---- the switcher ------------------------------------------------------ */

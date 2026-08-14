@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=20260814i" />
+<link rel="stylesheet" href="../styles.css?v=20260815a" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lantern · Shiksha AI","applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"An AI tutor for grades 1–5 that answers from the passages in a child's own Cambridge or CBSE coursebook, detects homework and switches to hints, and reports honest progress to parents.","audience":{"@type":"EducationalAudience","educationalRole":"student"}}
@@ -229,7 +229,7 @@
       <i class="mr-rail" aria-hidden="true"></i>
       <i class="mr-fill" aria-hidden="true"><b class="mr-tail"></b></i>
 
-      <article class="mr-step">
+      <article class="mr-step" id="walk-ask">
         <span class="mr-mark" aria-hidden="true">
           <svg class="hand-tick" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
           <i class="mr-ring"></i>
@@ -424,7 +424,7 @@
         </figure>
       </article>
 
-      <article class="mr-step">
+      <article class="mr-step" id="walk-read">
         <span class="mr-mark" aria-hidden="true">
           <svg class="hand-tick" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
           <i class="mr-ring"></i>
@@ -574,7 +574,7 @@
         </figure>
       </article>
 
-      <article class="mr-step">
+      <article class="mr-step" id="walk-practise">
         <span class="mr-mark" aria-hidden="true">
           <svg class="hand-tick" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
           <i class="mr-ring"></i>
@@ -757,7 +757,7 @@
         </figure>
       </article>
 
-      <article class="mr-step">
+      <article class="mr-step" id="walk-progress">
         <span class="mr-mark" aria-hidden="true">
           <svg class="hand-tick" viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.5 10 18.5 19.5 5.5"/></svg>
           <i class="mr-ring"></i>
@@ -1062,9 +1062,10 @@
   <div class="wrap">
     <header class="sec-head dk-head" data-fade>
       <p class="eyebrow">Inside the app</p>
-      <h2 data-lines>Ten doors. <em class="kw squig">One book</em>.</h2>
-      <p class="dk-lede">The evening above walked through four of them. This is the whole
-        index — every screen a child can open, drawn from the app itself.</p>
+      <h2 data-lines>Nine doors. <em class="kw squig">One book</em>.</h2>
+      <p class="dk-lede">The whole index — every screen a child can open. A tick means the
+        page already played that door above; it keeps only what the story left
+        out, and points back up.</p>
     </header>
 
     <div class="dk" data-doors>
@@ -1072,38 +1073,32 @@
            (study tools above the hairline, explore-and-keep below it) -->
       <div class="dk-index" role="tablist" aria-label="Choose a part of the app">
         <p class="dk-group">Study</p>
-        <button type="button" class="dk-tab" role="tab" data-d="home" aria-selected="true">
+        <button type="button" class="dk-tab" role="tab" data-d="ask" aria-selected="true">
           <i class="dk-no">01</i>
-          <span class="dk-nm"><svg><use href="#i-home"/></svg>Home</span>
-          <span class="dk-sub">where the evening starts</span>
-          <i class="dk-run" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="dk-tab" role="tab" data-d="ask" aria-selected="false">
-          <i class="dk-no">02</i>
-          <span class="dk-nm"><svg><use href="#i-chat"/></svg>Ask</span>
+          <span class="dk-nm"><svg><use href="#i-chat"/></svg>Ask<i class="dk-seen" aria-hidden="true"><svg><use href="#i-check"/></svg></i></span>
           <span class="dk-sub">type it, say it, photograph it</span>
           <i class="dk-run" aria-hidden="true"></i>
         </button>
         <button type="button" class="dk-tab" role="tab" data-d="lib" aria-selected="false">
-          <i class="dk-no">03</i>
-          <span class="dk-nm"><svg><use href="#i-book"/></svg>Library</span>
+          <i class="dk-no">02</i>
+          <span class="dk-nm"><svg><use href="#i-book"/></svg>Library<i class="dk-seen" aria-hidden="true"><svg><use href="#i-check"/></svg></i></span>
           <span class="dk-sub">their books and story lessons</span>
           <i class="dk-run" aria-hidden="true"></i>
         </button>
         <button type="button" class="dk-tab" role="tab" data-d="mark" aria-selected="false">
-          <i class="dk-no">04</i>
+          <i class="dk-no">03</i>
           <span class="dk-nm"><svg><use href="#i-mark"/></svg>Mark &amp; ask</span>
           <span class="dk-sub">any line, straight to Lantern</span>
           <i class="dk-run" aria-hidden="true"></i>
         </button>
         <button type="button" class="dk-tab" role="tab" data-d="prac" aria-selected="false">
-          <i class="dk-no">05</i>
-          <span class="dk-nm"><svg><use href="#i-target"/></svg>Practice</span>
+          <i class="dk-no">04</i>
+          <span class="dk-nm"><svg><use href="#i-target"/></svg>Practice<i class="dk-seen" aria-hidden="true"><svg><use href="#i-check"/></svg></i></span>
           <span class="dk-sub">three ways in, one loop</span>
           <i class="dk-run" aria-hidden="true"></i>
         </button>
         <button type="button" class="dk-tab" role="tab" data-d="school" aria-selected="false">
-          <i class="dk-no">06</i>
+          <i class="dk-no">05</i>
           <span class="dk-nm"><svg><use href="#i-cap"/></svg>School</span>
           <span class="dk-sub">set work, if a parent links it</span>
           <i class="dk-run" aria-hidden="true"></i>
@@ -1111,26 +1106,26 @@
 
         <p class="dk-group">Explore &amp; keep</p>
         <button type="button" class="dk-tab" role="tab" data-d="note" aria-selected="false">
-          <i class="dk-no">07</i>
+          <i class="dk-no">06</i>
           <span class="dk-nm"><svg><use href="#i-note"/></svg>Notebooks</span>
           <span class="dk-sub">anything worth keeping</span>
           <i class="dk-run" aria-hidden="true"></i>
         </button>
         <button type="button" class="dk-tab" role="tab" data-d="map" aria-selected="false">
-          <i class="dk-no">08</i>
-          <span class="dk-nm"><svg><use href="#i-map"/></svg>Map</span>
+          <i class="dk-no">07</i>
+          <span class="dk-nm"><svg><use href="#i-map"/></svg>Map<i class="dk-seen" aria-hidden="true"><svg><use href="#i-check"/></svg></i></span>
           <span class="dk-sub">the whole grade, in three lanes</span>
           <i class="dk-run" aria-hidden="true"></i>
         </button>
         <button type="button" class="dk-tab" role="tab" data-d="pip" aria-selected="false">
-          <i class="dk-no">09</i>
+          <i class="dk-no">08</i>
           <span class="dk-nm"><svg><use href="#i-face"/></svg>Pip</span>
           <span class="dk-sub">the lantern they talk to</span>
           <i class="dk-run" aria-hidden="true"></i>
         </button>
         <button type="button" class="dk-tab" role="tab" data-d="prog" aria-selected="false">
-          <i class="dk-no">10</i>
-          <span class="dk-nm"><svg><use href="#i-chart"/></svg>Progress</span>
+          <i class="dk-no">09</i>
+          <span class="dk-nm"><svg><use href="#i-chart"/></svg>Progress<i class="dk-seen" aria-hidden="true"><svg><use href="#i-check"/></svg></i></span>
           <span class="dk-sub">one fortnight, two readings</span>
           <i class="dk-run" aria-hidden="true"></i>
         </button>
@@ -1140,398 +1135,36 @@
       <div class="dk-page" data-fade>
         <div class="dk-stage" data-dk-stage>
 
-          <!-- ══ 01 · home — the evening desk assembles ══════════════════ -->
-          <div class="dk-scene on" data-dscene="home">
-            <div class="ap ap-home">
-              <nav class="ap-rail">
-                <i class="lamp"><svg><use href="#i-lantern"/></svg></i>
-                <i class="on"><svg><use href="#i-home"/></svg></i>
-                <i><svg><use href="#i-chat"/></svg></i>
-                <i><svg><use href="#i-target"/></svg></i>
-                <i><svg><use href="#i-cap"/></svg></i>
-                <i><svg><use href="#i-book"/></svg></i>
-                <b class="rail-sep"></b>
-                <i><svg><use href="#i-note"/></svg></i>
-                <i><svg><use href="#i-map"/></svg></i>
-                <i><svg><use href="#i-face"/></svg></i>
-                <i><svg><use href="#i-chart"/></svg></i>
-                <i class="me">M</i>
-              </nav>
-              <div class="ap-main">
-                <p class="hm-who">Tuesday evening · <b>Meera</b>, Stage 4 · 4B
-                  <span class="hm-hud">🔥 4 days</span></p>
 
-                <span class="hm-band" data-h="band">
-                  <i class="hm-ic"><svg><use href="#i-cap"/></svg></i>
-                  <span class="hm-bb">
-                    <span class="hm-eb">From school · 4B<i class="hm-new">New</i></span>
-                    <b>Circuits and switches</b>
-                    <span class="hm-s">Science worksheet · 6 questions · set yesterday</span>
-                  </span>
-                  <span class="hm-due"><b>Due Friday</b><span>Open it →</span></span>
-                </span>
-
-                <h4 class="hm-h" data-h="ask">Want to start with the science?</h4>
-                <div class="hm-comp" data-h="comp">
-                  <span class="hm-in">Ask anything…</span>
-                  <span class="hm-bar">
-                    <i class="hm-subj">Science ▾</i>
-                    <i class="hm-tool"><svg><use href="#i-mic"/></svg></i>
-                    <i class="hm-tool send"><svg><use href="#i-send"/></svg></i>
-                  </span>
-                </div>
-
-                <p class="ap-lab" data-h="rlbl">Pick up where you left off</p>
-                <div class="hm-res">
-                  <span class="hm-card" data-h="r1">
-                    <i class="hm-well books"></i>
-                    <i class="hm-k"><svg><use href="#i-book"/></svg>Reading</i>
-                    <b>Science</b><span>Page 52 of 148</span>
-                    <i class="hm-prog"><b style="width:35%"></b></i>
-                  </span>
-                  <span class="hm-card" data-h="r2">
-                    <i class="hm-well tree"></i>
-                    <i class="hm-k"><svg><use href="#i-target"/></svg>Practice</i>
-                    <b>Conductors</b><span>3 of 5 · yesterday</span>
-                    <i class="hm-go">Go again</i>
-                  </span>
-                  <span class="hm-card" data-h="r3">
-                    <i class="hm-well bub"></i>
-                    <i class="hm-k"><svg><use href="#i-chat"/></svg>Last question</i>
-                    <b class="q">“why does the bulb go out?”</b><span>yesterday</span>
-                    <i class="hm-go">Keep going</i>
-                  </span>
-                </div>
-
-                <span class="hm-map" data-h="map">
-                  <i class="hm-stars">✦</i>
-                  <span class="hm-mc">
-                    <b><i data-h-n>0</i> of 42 topics lit</b>
-                    <i class="hm-dots" data-h-dots></i>
-                  </span>
-                  <i class="hm-see">See your map →</i>
-                </span>
-              </div>
+          <!-- ══ 01 · ask — walked above; a postcard, not a rerun ════════
+               The evening's step 01 already played this door in full, so the
+               stage keeps only what that story left out and points back up
+               instead of drawing the same screen twice. ─────────────────── -->
+          <div class="dk-scene on" data-dscene="ask">
+            <div class="pc">
+              <i class="pc-stamp" aria-hidden="true"><svg><use href="#i-chat"/></svg></i>
+              <p class="pc-seen" data-pc><svg><use href="#i-check-c"/></svg>Walked above, in the evening</p>
+              <h4 class="pc-h" data-pc>What the evening kept back: homework.</h4>
+              <p class="pc-p" data-pc>Point it at question 3 and the answer stays locked —
+                <em class="kw">Go deeper</em> deals hints one layer at a time, and the last one
+                sends her off the screen to try it with her hands.</p>
+              <a class="pc-up" data-pc href="#walk-ask">↑ Revisit the evening · step 01 — Ask</a>
             </div>
           </div>
 
-          <!-- ══ 02 · ask — one thread, four doors off it ════════════════
-               A photographed page gets hints instead of answers; "Go deeper"
-               adds one layer, not a lecture; a "draw me…" ask returns a picture
-               made for that question; and the answer ends by pushing the idea
-               off the screen into a hands-on activity. Choreographed in site.js
-               under DK.ask — every element here starts hidden. ------------ -->
-          <div class="dk-scene" data-dscene="ask">
-            <div class="ap ap-ask">
-              <nav class="ap-rail">
-                <i class="lamp"><svg><use href="#i-lantern"/></svg></i>
-                <i><svg><use href="#i-home"/></svg></i>
-                <i class="on"><svg><use href="#i-chat"/></svg></i>
-                <i><svg><use href="#i-target"/></svg></i>
-                <i><svg><use href="#i-cap"/></svg></i>
-                <i><svg><use href="#i-book"/></svg></i>
-                <b class="rail-sep"></b>
-                <i><svg><use href="#i-note"/></svg></i>
-                <i><svg><use href="#i-map"/></svg></i>
-                <i><svg><use href="#i-face"/></svg></i>
-                <i><svg><use href="#i-chart"/></svg></i>
-                <i class="me">M</i>
-              </nav>
-              <div class="ap-main">
-                <p class="ak2-top"><b><svg><use href="#i-lantern"/></svg>Lantern</b>
-                  <i class="ak2-sub">Science · Stage 4</i></p>
-
-                <div class="ap-thread">
-                  <div class="ap-roll" data-a-roll>
-                    <!-- ── beat 1 · she photographs the page ── -->
-                    <div class="ak2-turn u" data-a="u1">
-                      <span class="ak2-say">
-                        <i class="ak2-shot"><svg viewBox="0 0 60 44"><rect class="pg" width="60" height="44" rx="3"/><path class="ln" d="M8 12h44M8 18h30M8 30h44M8 36h26"/><circle class="cl" cx="44" cy="26" r="6"/><path class="wr" d="M30 26h8M50 26h4"/></svg></i>
-                        <em>i'm stuck on question 3</em>
-                      </span>
-                      <i class="ap-av">M</i>
-                    </div>
-
-                    <div class="ak2-turn b" data-a="think">
-                      <i class="ap-av bot"><svg><use href="#i-lantern"/></svg></i>
-                      <span class="ak2-think">reading your page<i></i><i></i><i></i></span>
-                    </div>
-
-                    <!-- ── beat 2 · hints, never the answer ── -->
-                    <div class="ak2-turn b" data-a="a1">
-                      <i class="ap-av bot"><svg><use href="#i-lantern"/></svg></i>
-                      <div class="ak2-say bot">
-                        <span class="ak2-guard" data-a-guard>
-                          <svg><use href="#i-lock"/></svg>This looks like homework — I'll give hints, not the answer
-                        </span>
-                        <p data-a-p="1">Look at your picture again. The wire leaves the cell and reaches
-                          the bulb — now follow it past the bulb. Where does it need to get back to?</p>
-                        <p data-a-p="2">What has to be true about that loop for the current to go all the
-                          way round?</p>
-                        <div class="ak2-acts" data-a-acts>
-                          <i class="ak2-key" data-a-key><svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19Z"/><path class="w1" d="M14.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M17 7a7 7 0 0 1 0 10"/></svg></i>
-                          <i class="ak2-act">+ Save</i>
-                          <i class="ak2-act" data-a-deep>Go deeper</i>
-                          <i class="ak2-act">Try again</i>
-                          <i class="ak2-rate">Helpful?<b>👍</b><b>👎</b></i>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- ── beat 3 · go deeper — one layer, on the same idea ── -->
-                    <div class="ak2-turn b" data-a="think2">
-                      <i class="ap-av bot"><svg><use href="#i-lantern"/></svg></i>
-                      <span class="ak2-think">going one layer down<i></i><i></i><i></i></span>
-                    </div>
-
-                    <div class="ak2-turn b" data-a="a2">
-                      <i class="ap-av bot"><svg><use href="#i-lantern"/></svg></i>
-                      <div class="ak2-say bot">
-                        <span class="ak2-deep" data-a-badge>
-                          <svg><use href="#i-arrow"/></svg>One layer deeper · still your question
-                        </span>
-                        <p data-a-p="3">A gap anywhere in the ring stops everything — not just the part
-                          after the gap. The current can't queue up and wait; it either goes all the way
-                          round or it doesn't move at all.</p>
-                        <p class="ak2-ask2" data-a-p="4">So — what could you add to that ring on purpose,
-                          to break it whenever you want?</p>
-                      </div>
-                    </div>
-
-                    <!-- ── beat 4 · she asks to see it; the picture is made here ── -->
-                    <div class="ak2-turn u" data-a="u2">
-                      <span class="ak2-say"><em>draw me a closed circuit</em></span>
-                      <i class="ap-av">M</i>
-                    </div>
-
-                    <div class="ak2-turn b" data-a="a3">
-                      <i class="ap-av bot"><svg><use href="#i-lantern"/></svg></i>
-                      <div class="ak2-say bot">
-                        <p data-a-p="5">Here's one. Follow the wire the whole way round — cell, switch,
-                          bulb, and back to the cell with no gaps.</p>
-
-                        <figure class="ak2-fig" data-a-fig>
-                          <span class="ak2-gen" data-a-gen>
-                            <i class="ak2-genspin"></i>drawing this for your question…
-                          </span>
-                          <span class="ak2-tag" data-a-tag><svg><use href="#i-spark"/></svg>Made for this question</span>
-                          <!-- the loop, drawn as a child's book draws it: cell on
-                               the left, a closed switch laid across the top, bulb
-                               on the right. Every stroke carries pathLength="100"
-                               so one dashoffset rule draws them all. -->
-                          <svg class="ak2-dia" viewBox="0 0 320 138" data-a-dia>
-                            <rect class="pg" width="320" height="138" rx="8"/>
-                            <path class="w" pathLength="100" d="M56 66V46h94"/>
-                            <path class="w" pathLength="100" d="M186 46h78v10"/>
-                            <path class="w" pathLength="100" d="M264 90v10H56V80"/>
-                            <path class="cel" pathLength="100" d="M42 66h28"/>
-                            <path class="cel" pathLength="100" d="M48 80h16"/>
-                            <!-- closed: the lever is down, bridging both contacts -->
-                            <path class="sw" pathLength="100" d="M150 46q18-7 36 0"/>
-                            <circle class="pv" cx="150" cy="46" r="3.2"/>
-                            <circle class="pv" cx="186" cy="46" r="3.2"/>
-                            <circle class="bulb" cx="264" cy="73" r="17"/>
-                            <path class="fil" pathLength="100" d="M257 77q3.5-8 7 0t7 0"/>
-                            <g class="rays"><path d="M286 73h8M280 58l5.5-5.5M280 88l5.5 5.5"/></g>
-                            <text class="lbl" x="56" y="119" text-anchor="middle">cell</text>
-                            <text class="lbl" x="168" y="34" text-anchor="middle">switch</text>
-                            <text class="lbl" x="264" y="119" text-anchor="middle">bulb</text>
-                          </svg>
-                          <figcaption data-a-cap>A closed loop — the current can go all the way round</figcaption>
-                        </figure>
-
-                        <!-- ── beat 5 · off the screen, into their hands ── -->
-                        <span class="ak2-offer" data-a-offer>
-                          <svg><use href="#i-flask"/></svg>Try a hands-on activity
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="ak2-turn b" data-a="act">
-                      <i class="ap-av bot"><svg><use href="#i-lantern"/></svg></i>
-                      <div class="ak2-say bot ak2-card">
-                        <span class="ac-head" data-a-ah>
-                          <i class="ac-ic"><svg><use href="#i-flask"/></svg></i>
-                          <b>Break the loop on purpose</b><em>5 minutes · things you already have</em>
-                        </span>
-                        <p class="ac-do" data-a-ad>Build the circuit from your page, but leave one wire
-                          resting loose on a paperclip. Press the paperclip down, then lift it — watch the
-                          bulb each time.</p>
-                        <span class="ac-q" data-a-aq>What did you notice?</span>
-                        <span class="ac-opt" data-a-opt="1"><i></i>It only lit while the paperclip was pressed down</span>
-                        <span class="ac-opt" data-a-opt="2"><i></i>It stayed lit the whole time</span>
-                        <span class="ac-opt" data-a-opt="3"><i></i>Something else happened</span>
-                        <span class="ac-foot" data-a-af><i class="ac-go" data-a-go>Check my answer</i>
-                          <em>2 more after this</em></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="ak2-comp">
-                  <span class="ak2-att" data-a-att><svg><use href="#i-clip"/></svg>page-52.jpg<i>✕</i></span>
-                  <span class="ak2-field"><em data-a-type></em><i class="cp-cur" data-a-cur></i></span>
-                  <i class="ak2-mic"><svg><use href="#i-mic"/></svg></i>
-                  <i class="ak2-send" data-a-send><svg><use href="#i-send"/></svg></i>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ══ 03 · library — for you / books / stories, then the book ══ -->
+          <!-- ══ 02 · library — walked above; a postcard ═════════════════ -->
           <div class="dk-scene" data-dscene="lib">
-            <div class="ap dk-lib">
-              <nav class="ap-rail">
-                <i class="lamp"><svg><use href="#i-lantern"/></svg></i>
-                <i><svg><use href="#i-home"/></svg></i>
-                <i><svg><use href="#i-chat"/></svg></i>
-                <i><svg><use href="#i-target"/></svg></i>
-                <i><svg><use href="#i-cap"/></svg></i>
-                <i class="on"><svg><use href="#i-book"/></svg></i>
-                <b class="rail-sep"></b>
-                <i><svg><use href="#i-note"/></svg></i>
-                <i><svg><use href="#i-map"/></svg></i>
-                <i><svg><use href="#i-face"/></svg></i>
-                <i><svg><use href="#i-chart"/></svg></i>
-                <i class="me">M</i>
-              </nav>
-              <div class="ap-main">
-                <p class="lb2-top"><b>Library</b>
-                  <i class="lb2-find"><svg><use href="#i-search"/></svg>Search your books…</i></p>
-                <p class="lb2-rtop"><i class="lb2-back"><svg><use href="#i-back"/></svg>Library</i>
-                  <b>Science · Stage 4</b><i class="lb2-rpg">Page 52 of 148</i></p>
-                <p class="lb2-stop"><i class="lb2-back" data-l-sback><svg><use href="#i-back"/></svg>Back to library</i>
-                  <i class="lb2-steps" data-l-steps>Step <b data-l-stepn>3</b> of 9</i></p>
-                <div class="ap-seg lb2-tabs" data-l-tabs>
-                  <i class="on">For you</i><i>Books</i><i>Stories</i>
-                </div>
-
-                <div class="lb2-pane on" data-l-pane="feed">
-                  <p class="ap-lab" data-l-f="lab1">Continue</p>
-                  <span class="lb2-cont" data-l-cont data-l-f="cont">
-                    <i class="lb2-cov sci"><b>Science</b></i>
-                    <span class="lb2-cb">
-                      <b>Science · Stage 4</b>
-                      <span>Chapter 6 — Circuits and switches</span>
-                      <i class="hm-prog"><b style="width:35%"></b></i>
-                      <span class="lb2-pg">Page 52 of 148</span>
-                    </span>
-                    <i class="lb2-open">Open at page 52 →</i>
-                  </span>
-                  <p class="ap-lab" data-l-f="lab2">Books</p>
-                  <div class="lb2-grid">
-                    <span class="lb2-bk" data-l-bk><i class="lb2-cov sci"><b>Science</b></i><span>Science</span></span>
-                    <span class="lb2-bk" data-l-bk><i class="lb2-cov mat"><b>Maths</b></i><span>Mathematics</span></span>
-                    <span class="lb2-bk" data-l-bk><i class="lb2-cov eng"><b>English</b></i><span>English</span></span>
-                    <span class="lb2-bk" data-l-bk><i class="lb2-cov evs"><b>EVS</b></i><span>Environment</span></span>
-                  </div>
-                  <!-- the For-you shelf recommends stories alongside books: the
-                       ones on subjects with nothing already open come first -->
-                  <p class="ap-lab" data-l-f="lab3">Stories</p>
-                  <div class="lb2-grid st">
-                    <span class="lb2-st" data-l-fst>
-                      <i class="lb2-art a1"><svg viewBox="0 0 48 32"><circle cx="33" cy="16" r="7"/><path d="M29 18c1.6-2.4 4.4-2.4 6 0"/><path d="M4 16h10m26 0h4"/><path d="M14 16 22 9"/><circle cx="14" cy="16" r="1.6"/><circle cx="26" cy="16" r="1.6"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>The Bulb That Wouldn't Light</b><span>Science · 9 steps</span></span>
-                    <span class="lb2-st" data-l-fst>
-                      <i class="lb2-art a5"><svg viewBox="0 0 48 32"><circle cx="24" cy="16" r="11"/><path d="M24 5v22"/><path d="M15 10h9M13 16h11M15 22h9"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>Half of Everything</b><span>Maths · 10 steps</span></span>
-                    <span class="lb2-st" data-l-fst>
-                      <i class="lb2-art a3"><svg viewBox="0 0 48 32"><path d="M30 21c0 3.3-2.7 6-6 6s-6-2.7-6-6 6-13 6-13 6 9.7 6 13Z"/><path d="M13 12V7M24 5V1M35 12V7"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>The Water That Went Missing</b><span>EVS · 11 steps</span></span>
-                  </div>
-                </div>
-
-                <div class="lb2-pane" data-l-pane="stories">
-                  <p class="ap-lab">Story lessons — built from the same chapters</p>
-                  <div class="lb2-grid st">
-                    <span class="lb2-st" data-l-st>
-                      <i class="lb2-art a1"><svg viewBox="0 0 48 32"><circle cx="33" cy="16" r="7"/><path d="M29 18c1.6-2.4 4.4-2.4 6 0"/><path d="M4 16h10m26 0h4"/><path d="M14 16 22 9"/><circle cx="14" cy="16" r="1.6"/><circle cx="26" cy="16" r="1.6"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>The Bulb That Wouldn't Light</b><span>Science · 9 steps</span></span>
-                    <span class="lb2-st" data-l-st>
-                      <i class="lb2-art a2"><svg viewBox="0 0 48 32"><path d="M4 16h14m12 0h14"/><path d="m18 10 5 6-5 6M30 10l-5 6 5 6"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>Ravi and the Broken Wire</b><span>Science · 7 steps</span></span>
-                    <span class="lb2-st" data-l-st>
-                      <i class="lb2-art a3"><svg viewBox="0 0 48 32"><path d="M30 21c0 3.3-2.7 6-6 6s-6-2.7-6-6 6-13 6-13 6 9.7 6 13Z"/><path d="M13 12V7M24 5V1M35 12V7"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>The Water That Went Missing</b><span>EVS · 11 steps</span></span>
-                    <span class="lb2-st" data-l-st>
-                      <i class="lb2-art a4"><svg viewBox="0 0 48 32"><circle cx="13" cy="9" r="4.5"/><path d="M13 2v-1M13 17v1M6 9H5M21 9h1M8 4 7 3M18 14l1 1M18 4l1-1M8 14l-1 1"/><path d="M31 24V9"/><ellipse cx="36" cy="25" rx="9" ry="2.4"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>The Shadow That Grew</b><span>Science · 8 steps</span></span>
-                    <span class="lb2-st" data-l-st>
-                      <i class="lb2-art a5"><svg viewBox="0 0 48 32"><circle cx="24" cy="16" r="11"/><path d="M24 5v22"/><path d="M15 10h9M13 16h11M15 22h9"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>Half of Everything</b><span>Maths · 10 steps</span></span>
-                    <span class="lb2-st" data-l-st>
-                      <i class="lb2-art a6"><svg viewBox="0 0 48 32"><path d="M24 28V13"/><path d="M24 15c0-4 3-7 7-7 0 4-3 7-7 7ZM24 20c0-3.4-2.6-6-6-6 0 3.4 2.6 6 6 6Z"/><path d="M16 28h16"/></svg><b class="lb2-kind">Story</b></i>
-                      <b>The Seed That Waited</b><span>EVS · 6 steps</span></span>
-                  </div>
-                </div>
-
-                <!-- the story player: one node at a time — picture, a line of the
-                     story, one question, then feedback graded against the story's
-                     own rules (no model on this path) and on to the next node -->
-                <div class="lb2-pane" data-l-pane="story">
-                  <div class="lb2-node">
-                    <p class="lb2-ntitle"><svg><use href="#i-book"/></svg>The Bulb That Wouldn't Light</p>
-                    <i class="lb2-nart" data-l-s="art">
-                      <svg viewBox="0 0 160 52">
-                        <path class="loop" d="M36 32h24M84 32h22M134 32h14v14H12V38"/>
-                        <rect class="cell" x="12" y="26" width="24" height="12" rx="2"/>
-                        <path class="cell-t" d="M36 29v6"/>
-                        <path class="lever" d="M60 32 80 21"/>
-                        <circle class="stud" cx="60" cy="32" r="2.2"/>
-                        <circle class="stud" cx="84" cy="32" r="2.2"/>
-                        <path class="gap" d="M64 20h16"/>
-                        <path class="loop" d="M106 32h8m20 0h0"/>
-                        <circle class="bulb" cx="120" cy="32" r="10"/>
-                        <path class="fil" d="M116 34c2-3 6-3 8 0"/>
-                        <path class="loop" d="M130 32h4"/>
-                      </svg>
-                    </i>
-                    <p class="lb2-ntext" data-l-s="txt">Ravi pressed the switch again. The wire was joined, the
-                      cell was new — and still the bulb sat there, dark as a stone.</p>
-                    <div class="lb2-q" data-l-s="q">
-                      <p class="lb2-qp">Look at the picture. Why isn't the bulb lighting?</p>
-                      <div class="lb2-opts">
-                        <span class="lb2-opt" data-l-o>The cell is the wrong way round</span>
-                        <span class="lb2-opt" data-l-o>The switch is open, so the loop has a gap</span>
-                        <span class="lb2-opt" data-l-o>The bulb is too small for the cell</span>
-                      </div>
-                      <i class="ap-btn lb2-sub" data-l-sub>Submit</i>
-                      <div class="lb2-fb" data-l-fb>
-                        <b class="ok"><svg><use href="#i-check"/></svg>Correct!</b>
-                        <p>An open switch lifts one piece of metal off the other. That little
-                          air gap breaks the ring, so nothing travels round it.</p>
-                        <i class="ap-btn" data-l-cont2>Continue</i>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="lb2-pane" data-l-pane="read">
-                  <div class="lb2-reader">
-                    <aside class="lb2-toc">
-                      <b>Contents</b>
-                      <i>4 · Magnets</i><i>5 · Sound</i><i class="on">6 · Circuits</i><i>7 · Light</i>
-                    </aside>
-                    <div class="lb2-spread">
-                      <span class="lb2-col">
-                        <b>Circuits and switches</b>
-                        <i></i><i></i><i class="t"></i><i></i><i class="s"></i>
-                        <i></i><i></i><i class="t"></i><i></i><i></i><i class="s"></i>
-                      </span>
-                      <span class="lb2-col">
-                        <i class="lb2-fig"><svg viewBox="0 0 92 54"><rect class="cell" x="6" y="22" width="16" height="10" rx="2"/><circle class="bulb" cx="70" cy="27" r="8"/><path class="wire" d="M22 27h18m10 0h12M40 27l4-6m6 6-4 6"/></svg></i>
-                        <i></i><i class="t"></i><i></i><i></i><i class="s"></i>
-                        <i></i><i></i><i class="t"></i><i class="s"></i>
-                      </span>
-                    </div>
-                  </div>
-                  <p class="lb2-count">52 / 148 · Chapter 6</p>
-                </div>
-              </div>
+            <div class="pc">
+              <i class="pc-stamp" aria-hidden="true"><svg><use href="#i-book"/></svg></i>
+              <p class="pc-seen" data-pc><svg><use href="#i-check-c"/></svg>Walked above, in the evening</p>
+              <h4 class="pc-h" data-pc>New on this shelf: story lessons.</h4>
+              <p class="pc-p" data-pc>The same chapters, rewritten as tales — a picture, a line
+                of story, one question, marked on the spot.</p>
+              <a class="pc-up" data-pc href="#walk-read">↑ Revisit the evening · step 02 — Read</a>
             </div>
           </div>
 
-          <!-- ══ 04 · mark & ask — a line off the page, answered beside it ══
+          <!-- ══ 03 · mark & ask — a line off the page, answered beside it ══
                The reader carries an invisible word box over every word of the
                scan, so a drag really does select the words under the finger.
                Releasing raises one button — "Ask about this" — and the answer
@@ -1640,183 +1273,20 @@
             </div>
           </div>
 
-          <!-- ══ 05 · practice — quick check / weak spot / from the map ══ -->
+          <!-- ══ 04 · practice — walked above; a postcard ════════════════ -->
           <div class="dk-scene" data-dscene="prac">
-            <div class="ap dk-prac">
-              <nav class="ap-rail">
-                <i class="lamp"><svg><use href="#i-lantern"/></svg></i>
-                <i><svg><use href="#i-home"/></svg></i>
-                <i><svg><use href="#i-chat"/></svg></i>
-                <i class="on"><svg><use href="#i-target"/></svg></i>
-                <i><svg><use href="#i-cap"/></svg></i>
-                <i><svg><use href="#i-book"/></svg></i>
-                <b class="rail-sep"></b>
-                <i><svg><use href="#i-note"/></svg></i>
-                <i><svg><use href="#i-map"/></svg></i>
-                <i><svg><use href="#i-face"/></svg></i>
-                <i><svg><use href="#i-chart"/></svg></i>
-                <i class="me">M</i>
-              </nav>
-              <div class="ap-main">
-                <p class="pk-top"><b>Let's practise</b><em data-k-topic>any topic</em>
-                  <i class="pk-hist">Open history →</i></p>
-
-                <div class="pk-modes" data-k-modes>
-                  <span class="pk-mode on"><span class="pk-mt"><b>Quick check</b><span>Any topic you name</span></span><i class="pk-mk"><svg><use href="#i-check"/></svg></i></span>
-                  <span class="pk-mode"><span class="pk-mt"><b>Weak spot</b><span>Focus on what you're missing</span></span><i class="pk-mk"><svg><use href="#i-check"/></svg></i></span>
-                  <span class="pk-mode"><span class="pk-mt"><b>From the map</b><span>Next step in your path</span></span><i class="pk-mk"><svg><use href="#i-check"/></svg></i></span>
-                </div>
-
-                <!-- the setup panel, laid out as the app lays it out: what to
-                     practise on the left, what shape it takes on the right -->
-                <div class="pk-pane on" data-k-pane="quick">
-                  <div class="pk-2">
-                    <div>
-                      <p class="ap-lab">Subject</p>
-                      <div class="pk-subs"><i class="on">All</i><i><b class="dot sci"></b>Science</i><i><b class="dot mat"></b>Maths</i><i><b class="dot eng"></b>English</i></div>
-                      <p class="ap-lab">Topic</p>
-                      <span class="pk-field">e.g. states of matter, equivalent fractions…</span>
-                    </div>
-                    <div>
-                      <p class="ap-lab">What kind?</p>
-                      <div class="ap-seg two pk-kind"><i class="on">Activity quiz</i><i>Worksheet quiz</i></div>
-                      <p class="pk-hint">Do a short hands-on activity, then answer questions about it.</p>
-                      <p class="ap-lab">How many?</p>
-                      <span class="pk-auto"><b>2–5, from your activity</b><small>Lantern picks the right number</small></span>
-                    </div>
-                  </div>
-                  <p class="ap-lab">How hard?</p>
-                  <div class="pk-diff">
-                    <span class="pk-d"><i class="pb warm"></i><b>Warm-up</b><small>Build confidence first</small></span>
-                    <span class="pk-d on"><i class="pb lev"></i><b>On-level</b><small>Right where you are</small><em class="pk-tick"><svg><use href="#i-check"/></svg></em></span>
-                    <span class="pk-d"><i class="pb str"></i><b>Stretch</b><small>A bit of a challenge</small></span>
-                  </div>
-                  <div class="pk-launch">
-                    <span class="pk-note">Written from their own book, for their grade — about a minute.</span>
-                    <i class="ap-btn">Start practice →</i>
-                  </div>
-                </div>
-
-                <div class="pk-pane" data-k-pane="weak">
-                  <p class="ap-lab">Which mistake?<i class="ap-sub">3 from the last fortnight</i></p>
-                  <div class="pk-ws">
-                    <span class="pk-w" data-k-w="1">
-                      <i class="pk-radio"></i>
-                      <span><b>“a switch adds energy to the circuit”</b>
-                        <i><b class="dot sci"></b>Science · Circuits · last seen Tuesday</i></span>
-                      <em class="pk-sev hot">seen 3×</em>
-                    </span>
-                    <span class="pk-w" data-k-w="2">
-                      <i class="pk-radio"></i>
-                      <span><b>“thicker wire always means brighter”</b>
-                        <i><b class="dot sci"></b>Science · Circuits · last seen Sunday</i></span>
-                      <em class="pk-sev">seen 2×</em>
-                    </span>
-                    <span class="pk-w" data-k-w="3">
-                      <i class="pk-radio"></i>
-                      <span><b>“plastic conducts if it's thin”</b>
-                        <i><b class="dot sci"></b>Science · Materials · last seen 2 weeks ago</i></span>
-                      <em class="pk-sev">seen 2×</em>
-                    </span>
-                  </div>
-                  <div class="pk-fold" data-k-fold>
-                    <div class="pk-2">
-                      <div>
-                        <p class="ap-lab">What kind?</p>
-                        <div class="ap-seg two pk-kind"><i>Activity quiz</i><i class="on">Worksheet quiz</i></div>
-                        <p class="pk-hint">Just answer questions — no experiment needed.</p>
-                      </div>
-                      <div>
-                        <p class="ap-lab">How many?</p>
-                        <span class="pk-auto"><b>5 quick questions</b><small>Short, focused drill</small></span>
-                      </div>
-                    </div>
-                    <div class="pk-launch">
-                      <span class="pk-hard">How hard?<span class="ap-seg pk-opts"><i>Warm-up</i><i class="on">On-level</i><i>Stretch</i></span></span>
-                      <i class="ap-btn" data-k-start>Start the drill →</i>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="pk-pane" data-k-pane="run">
-                  <p class="pk-act"><em>✨ Generated</em><b>Why the bulb went out</b>
-                    <i class="pk-mis">drilling “a switch adds energy” · seen 3×</i></p>
-                  <p class="pk-inst">Build the loop with one cell, two wires and a bulb. Open the
-                    switch, watch the bulb, then close it again.</p>
-
-                  <div class="pk-pgh"><i>Question <b data-k-qn>3</b> of 5</i><b><span data-k-an>2</span> of 5 answered</b></div>
-                  <div class="pk-pgb" data-k-pills><i class="done"></i><i class="done"></i><i class="cur"></i><i></i><i></i></div>
-
-                  <p class="pk-q">A bulb in a circuit goes out when the switch is opened.
-                    What has the switch actually done?</p>
-                  <div class="pk-ch" data-k-ch>
-                    <span><b>A</b>Used up the energy in the cell</span>
-                    <span data-k-right><b>B</b>Made a break in the loop</span>
-                    <span><b>C</b>Made the wire too thin</span>
-                    <span><b>D</b>Turned the cell the wrong way round</span>
-                  </div>
-                  <div class="pk-esc">
-                    <span class="pk-none"><i></i>None of these</span>
-                    <span class="pk-oth"><b>Other:</b>Tell us what you found…</span>
-                  </div>
-                  <div class="pk-nav"><i>← Previous</i><span data-k-hintx>Pick an answer to move on</span><i data-k-next>Next →</i></div>
-                  <div class="pk-dots" data-k-dots><i class="ok">1</i><i class="ok">2</i><i class="cur">3</i><i>4</i><i>5</i></div>
-                </div>
-
-                <!-- the gate: it asks how sure you were BEFORE it shows a score,
-                     so a lucky guess never reads as knowledge -->
-                <div class="pk-pane" data-k-pane="gate">
-                  <p class="pk-act"><em>✨ Generated</em><b>Why the bulb went out</b>
-                    <i class="pk-mis">5 of 5 answered</i></p>
-                  <div class="pk-gwrap">
-                    <p class="pk-gq">Before you see how you did — how sure were you overall?</p>
-                    <p class="pk-gs">This helps Lantern tell a lucky guess from something you actually
-                      know, so your weak spots stay accurate.</p>
-                    <div class="pk-conf" data-k-conf>
-                      <span class="pk-cf"><b>🤔</b><i>Mostly guessing</i><small>Took my best shot</small></span>
-                      <span class="pk-cf" data-k-pick><b>🙂</b><i>Fairly sure</i><small>Confident on most</small></span>
-                      <span class="pk-cf"><b>💡</b><i>Knew it cold</i><small>No doubt at all</small></span>
-                    </div>
-                    <div class="pk-nav gate"><i>← Back to questions</i><em class="ap-btn" data-k-see>See my results →</em></div>
-                  </div>
-                </div>
-
-                <div class="pk-pane" data-k-pane="done">
-                  <p class="pk-act"><em>✨ Generated</em><b>Why the bulb went out</b>
-                    <i class="pk-mis">Science · Circuits · 5 questions</i></p>
-
-                  <div class="pk-hero">
-                    <span class="pk-ring" data-k-ring><b data-k-sc>0</b><small>of 5</small></span>
-                    <span class="pk-hc">
-                      <i>Nice work</i>
-                      <b>You've got the core idea</b>
-                      <em><span class="ok">4 solid</span> · <span class="rev">1 to look at again</span></em>
-                      <span class="pk-cp">🙂 Went in <b>fairly sure</b></span>
-                    </span>
-                  </div>
-
-                  <span class="pk-rev" data-k-rev><b>1</b>
-                    <span><strong>Review the one you missed</strong><small>Switches · what a switch actually does</small></span>
-                    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                  </span>
-
-                  <div class="pk-rv" data-k-rv>
-                    <span class="pk-rvh"><i>Q4</i><em>Not quite</em>What does closing a switch do?</span>
-                    <span class="pk-rva bad">You said “it pushes more energy round”</span>
-                    <span class="pk-rva key">It completes the loop, so current can flow again</span>
-                  </div>
-
-                  <div class="pk-after" data-k-after>
-                    <i class="pk-save"><svg><use href="#i-note"/></svg>Save to a notebook</i>
-                    <i class="pk-again">Try another activity</i>
-                    <span class="pk-note">weak spot updated — now <b>seen 4×</b></span>
-                  </div>
-                </div>
-              </div>
+            <div class="pc">
+              <i class="pc-stamp" aria-hidden="true"><svg><use href="#i-target"/></svg></i>
+              <p class="pc-seen" data-pc><svg><use href="#i-check-c"/></svg>Walked above, in the evening</p>
+              <h4 class="pc-h" data-pc>The evening took one door in; there are three.</h4>
+              <p class="pc-p" data-pc>You watched the quick check. The other two: a drill on the
+                slip that keeps coming back, and the next idea straight off the map — hands-on,
+                or a worksheet.</p>
+              <a class="pc-up" data-pc href="#walk-practise">↑ Revisit the evening · step 03 — Practise</a>
             </div>
           </div>
 
-          <!-- ══ 06 · school — set work, marked, back with a score ═══════ -->
+          <!-- ══ 05 · school — set work, marked, back with a score ═══════ -->
           <div class="dk-scene" data-dscene="school">
             <div class="ap ap-school">
               <nav class="ap-rail">
@@ -1876,7 +1346,7 @@
             </div>
           </div>
 
-          <!-- ══ 07 · notebooks — save an answer, name the notebook ═══════ -->
+          <!-- ══ 06 · notebooks — save an answer, name the notebook ═══════ -->
           <div class="dk-scene" data-dscene="note">
             <div class="ap ap-note">
               <nav class="ap-rail">
@@ -1953,171 +1423,19 @@
             </div>
           </div>
 
-          <!-- ══ 08 · map — search an idea, see what it opens ════════════ -->
+          <!-- ══ 07 · map — unfolded in the stars band; a postcard ═══════ -->
           <div class="dk-scene" data-dscene="map">
-            <div class="ap ap-map">
-              <nav class="ap-rail">
-                <i class="lamp"><svg><use href="#i-lantern"/></svg></i>
-                <i><svg><use href="#i-home"/></svg></i>
-                <i><svg><use href="#i-chat"/></svg></i>
-                <i><svg><use href="#i-target"/></svg></i>
-                <i><svg><use href="#i-cap"/></svg></i>
-                <i><svg><use href="#i-book"/></svg></i>
-                <b class="rail-sep"></b>
-                <i><svg><use href="#i-note"/></svg></i>
-                <i class="on"><svg><use href="#i-map"/></svg></i>
-                <i><svg><use href="#i-face"/></svg></i>
-                <i><svg><use href="#i-chart"/></svg></i>
-                <i class="me">M</i>
-              </nav>
-              <div class="ap-main">
-                <div class="mq-top">
-                  <span class="mq-fw">
-                    <span class="mq-find"><svg><use href="#i-search"/></svg><em data-m-type></em><i class="cp-cur" data-m-cur></i><b class="mq-ph">Search 649 ideas — “fractions”, “photosynthesis”…</b></span>
-                    <!-- the type-ahead hangs off the field, as the app's does -->
-                    <div class="mq-res" data-m-res>
-                      <span class="mq-r" data-m-hit><b class="g">🔬</b><b class="nm">Simple circuits</b><i>Science · Gr 4</i><em class="here">you are here</em></span>
-                      <span class="mq-r"><b class="g">🔬</b><b class="nm">Series circuits</b><i>Science · Gr 4</i><em>ready</em></span>
-                      <span class="mq-r"><b class="g">🔒</b><b class="nm">Circuit diagrams</b><i>Science · Gr 5</i><em class="lk">locked</em></span>
-                    </div>
-                  </span>
-                  <span class="mq-chips"><i class="on">All subjects</i><i><b class="dot sci"></b>Science</i><i><b class="dot mat"></b>Maths</i><i><b class="dot eng"></b>English</i></span>
-                </div>
-
-                <div class="mq-body">
-                  <div class="mq-canvas">
-                    <svg class="mq-graph" viewBox="0 0 600 350" aria-hidden="true">
-                      <!-- the three hop columns: prerequisites left, the chosen
-                           idea in the middle, what it unlocks on the right -->
-                      <g class="mq-cols">
-                        <line x1="92" y1="32" x2="92" y2="300"/>
-                        <line x1="300" y1="32" x2="300" y2="300"/>
-                        <line x1="508" y1="32" x2="508" y2="300"/>
-                      </g>
-                      <g class="mq-lanes">
-                        <text x="92" y="16">LEARN FIRST</text>
-                        <text x="300" y="16">YOU ARE HERE</text>
-                        <text x="508" y="16">OPENS UP NEXT</text>
-                      </g>
-                      <text class="mq-more" x="92" y="318">9 ideas · drag to explore</text>
-
-                      <g class="mq-edges" data-m-edges>
-                        <path d="M107 76C182 76 204 150 276 152"/>
-                        <path d="M107 158H276"/>
-                        <path class="q" d="M107 240C182 240 204 172 276 164"/>
-                        <path class="up" d="M324 152C400 152 432 80 493 76"/>
-                        <path class="up" d="M324 158H493"/>
-                        <path class="lk" d="M324 164C400 164 432 236 493 240"/>
-                      </g>
-
-                      <g class="mq-nodes">
-                        <g class="mn done" transform="translate(92 76)">
-                          <circle class="fill" r="13.5"/><circle class="ring" r="15"/>
-                          <text class="gl" y="1">🔬</text><text class="star" x="14" y="-10">⭐</text>
-                          <g transform="translate(0 23)">
-                            <rect class="nbg" x="-47" width="94" height="32" rx="8"/>
-                            <text class="nm"><tspan x="0" y="11">Conductors and</tspan><tspan x="0" y="24">insulators</tspan></text>
-                          </g>
-                        </g>
-                        <g class="mn done" transform="translate(92 158)">
-                          <circle class="fill" r="13.5"/><circle class="ring" r="15"/>
-                          <text class="gl" y="1">🔬</text><text class="star" x="14" y="-10">⭐</text>
-                          <g transform="translate(0 23)">
-                            <rect class="nbg" x="-52" width="104" height="19" rx="8"/>
-                            <text class="nm"><tspan x="0" y="13">Cells and batteries</tspan></text>
-                          </g>
-                        </g>
-                        <g class="mn ready" transform="translate(92 240)">
-                          <circle class="fill" r="13.5"/><circle class="ring" r="15"/>
-                          <text class="gl" y="1">🧩</text>
-                          <g transform="translate(0 23)">
-                            <rect class="nbg" x="-45" width="90" height="32" rx="8"/>
-                            <text class="nm"><tspan x="0" y="11">Materials and</tspan><tspan x="0" y="24">their uses</tspan></text>
-                          </g>
-                        </g>
-
-                        <g class="mn here" data-m-node transform="translate(300 158)">
-                          <circle class="halo" r="35"/>
-                          <circle class="fill" r="22"/><circle class="ring" r="24"/>
-                          <text class="gl big" y="1">🔬</text>
-                          <g transform="translate(0 33)">
-                            <rect class="nbg" x="-48" width="96" height="20" rx="8"/>
-                            <text class="nm big"><tspan x="0" y="14">Simple circuits</tspan></text>
-                          </g>
-                        </g>
-
-                        <g class="mn next" data-m-next transform="translate(508 76)">
-                          <circle class="fill" r="13.5"/><circle class="ring" r="15"/>
-                          <text class="gl" y="1">💡</text>
-                          <g transform="translate(0 23)">
-                            <rect class="nbg" x="-29" width="58" height="19" rx="8"/>
-                            <text class="nm"><tspan x="0" y="13">Switches</tspan></text>
-                          </g>
-                        </g>
-                        <g class="mn next" data-m-next transform="translate(508 158)">
-                          <circle class="fill" r="13.5"/><circle class="ring" r="15"/>
-                          <text class="gl" y="1">🔬</text>
-                          <g transform="translate(0 23)">
-                            <rect class="nbg" x="-43" width="86" height="19" rx="8"/>
-                            <text class="nm"><tspan x="0" y="13">Series circuits</tspan></text>
-                          </g>
-                        </g>
-                        <g class="mn lock" data-m-lk transform="translate(508 240)">
-                          <circle class="fill" r="13.5"/><circle class="ring" r="15"/>
-                          <text class="gl" y="1">🔒</text>
-                          <g class="gb" transform="translate(-19 -19)">
-                            <circle r="9"/><text y="1">5</text>
-                          </g>
-                          <g transform="translate(0 23)">
-                            <rect class="nbg" x="-46" width="92" height="19" rx="8"/>
-                            <text class="nm"><tspan x="0" y="13">Circuit diagrams</tspan></text>
-                          </g>
-                        </g>
-                      </g>
-                    </svg>
-
-                    <!-- the app's own explanation for a greyed-out node -->
-                    <span class="mq-why" data-m-why>🔒 <b>Circuit diagrams</b> · Grade 5. Finish Grade 4 and it opens.</span>
-                  </div>
-
-                  <aside class="mq-panel" data-m-panel>
-                    <p class="mq-sub"><b class="dot sci"></b>SCIENCE · STAGE 4 · 4Pe.01</p>
-                    <b class="mq-ttl"><span>🔬</span>Simple circuits</b>
-                    <p class="mq-desc">A loop of cell, wires and bulb — and why it lights, or doesn't.</p>
-                    <p class="mq-when"><b>When you've got this:</b> “Show me a circuit that won't light, and say why.”</p>
-                    <div class="mq-grp bo">
-                      <span class="mq-lab">Builds on<i>2 of 3 done</i></span>
-                      <span class="mq-li done"><b>🔬</b>Conductors and insulators<em>✓</em></span>
-                      <span class="mq-li done"><b>🔬</b>Cells and batteries<em>✓</em></span>
-                      <span class="mq-li"><b>🧩</b>Materials and their uses<em>optional</em></span>
-                    </div>
-                    <div class="mq-grp">
-                      <span class="mq-lab">Unlocks next<i>3</i></span>
-                      <span class="mq-li next"><b>💡</b>Switches<em>ready</em></span>
-                      <span class="mq-li next"><b>🔬</b>Series circuits<em>ready</em></span>
-                      <span class="mq-li lk"><b>🔒</b>Circuit diagrams<em>Gr 5</em></span>
-                    </div>
-                    <div class="mq-cta">
-                      <i class="ap-btn">Learn this with Lantern →</i>
-                      <i class="mq-ghost">Practise it</i>
-                    </div>
-                  </aside>
-                </div>
-
-                <div class="mq-legend">
-                  <b>How to read this</b>
-                  <i><span class="sw done"></span>Mastered</i>
-                  <i><span class="sw here"></span>You're on it</i>
-                  <i><span class="sw next"></span>Ready to learn</i>
-                  <i><span class="sw lock"></span>Locked (higher grade)</i>
-                  <i><span class="ln"></span>Must know it first</i>
-                  <i><span class="ln d"></span>Helps, but optional</i>
-                </div>
-              </div>
+            <div class="pc">
+              <i class="pc-stamp" aria-hidden="true"><svg><use href="#i-map"/></svg></i>
+              <p class="pc-seen" data-pc><svg><use href="#i-check-c"/></svg>Unfolded above, in the stars</p>
+              <h4 class="pc-h" data-pc>You’ve already crossed this one.</h4>
+              <p class="pc-p" data-pc>The fold-out a few pages up is this door — Oli, three lanes,
+                649 ideas. What it kept quiet: a locked idea says why, and what to learn first.</p>
+              <a class="pc-up" data-pc href="#map">↑ Unfold the map again</a>
             </div>
           </div>
 
-          <!-- ══ 09 · pip — press, speak, hear it back ═══════════════════ -->
+          <!-- ══ 08 · pip — press, speak, hear it back ═══════════════════ -->
           <div class="dk-scene" data-dscene="pip">
             <div class="ap ap-pip">
               <nav class="ap-rail">
@@ -2190,114 +1508,31 @@
             </div>
           </div>
 
-          <!-- ══ 10 · progress — the same fortnight, twice ═══════════════ -->
+          <!-- ══ 09 · progress — walked above; a postcard ════════════════ -->
           <div class="dk-scene" data-dscene="prog">
-            <div class="ap ap-prog">
-              <nav class="ap-rail">
-                <i class="lamp"><svg><use href="#i-lantern"/></svg></i>
-                <i><svg><use href="#i-home"/></svg></i>
-                <i><svg><use href="#i-chat"/></svg></i>
-                <i><svg><use href="#i-target"/></svg></i>
-                <i><svg><use href="#i-cap"/></svg></i>
-                <i><svg><use href="#i-book"/></svg></i>
-                <b class="rail-sep"></b>
-                <i><svg><use href="#i-note"/></svg></i>
-                <i><svg><use href="#i-map"/></svg></i>
-                <i><svg><use href="#i-face"/></svg></i>
-                <i class="on"><svg><use href="#i-chart"/></svg></i>
-                <i class="me">M</i>
-              </nav>
-              <div class="ap-main">
-                <p class="lb2-top"><b><svg><use href="#i-chart"/></svg>My progress</b>
-                  <span class="ap-seg two pg-seg" data-g-seg><i class="on">For a grown-up</i><i>My journey</i></span></p>
-
-                <div class="pg-pane" data-g-pane="kid">
-                  <p class="ap-lab">Your lantern trail</p>
-                  <div class="pg-trail">
-                    <span class="pg-step" data-g-s="1"><i class="pg-lamp"><svg><use href="#i-lantern"/></svg></i><b>First question</b><em>done</em></span>
-                    <span class="pg-step" data-g-s="2"><i class="pg-lamp"><svg><use href="#i-lantern"/></svg></i><b>Read 5 pages</b><em>done</em></span>
-                    <span class="pg-step" data-g-s="3"><i class="pg-lamp"><svg><use href="#i-lantern"/></svg></i><b>10 activities</b><em>next up</em></span>
-                    <span class="pg-step" data-g-s="4"><i class="pg-lamp"><svg><use href="#i-lantern"/></svg></i><b>A whole chapter</b><em>soon</em></span>
-                  </div>
-                  <div class="pg-two">
-                    <div class="pg-box">
-                      <p class="ap-lab">How bright each subject glows</p>
-                      <div class="pg-rings">
-                        <span class="pg-ring" data-g-r style="--p:74;--c:#cf8517"><i><b>74<em>%</em></b></i><u>Science</u></span>
-                        <span class="pg-ring" data-g-r style="--p:61;--c:#3b7bd0"><i><b>61<em>%</em></b></i><u>Maths</u></span>
-                        <span class="pg-ring" data-g-r style="--p:88;--c:#2f6b4f"><i><b>88<em>%</em></b></i><u>English</u></span>
-                      </div>
-                    </div>
-                    <div class="pg-box">
-                      <p class="ap-lab">Badges</p>
-                      <div class="pg-badges">
-                        <span class="pg-bg" data-g-b>🌱<i>First steps</i></span>
-                        <span class="pg-bg" data-g-b>🔥<i>4-day streak</i></span>
-                        <span class="pg-bg" data-g-b>📖<i>Page turner</i></span>
-                        <span class="pg-bg lock" data-g-b>🔒<i>Chapter done</i></span>
-                      </div>
-                      <p class="pg-bnote">3 earned · 1 to unlock</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="pg-pane on" data-g-pane="grown">
-                  <p class="pg-eb"><svg><use href="#i-lantern"/></svg>For a grown-up</p>
-                  <p class="pg-hd">Meera's fortnight <i>Stage 4 · updated today</i></p>
-                  <p class="pg-para" data-g-para>Meera asked <b>34 questions</b> in the last two weeks, most of
-                    them about <b>circuits</b>. She's <b>secure on conductors</b>, and still slipping on
-                    <b>what a switch actually does</b> — worth ten minutes together.</p>
-                  <div class="pg-tiles" data-g-tiles>
-                    <span class="pg-tile"><b data-g-n="34">0</b><i>questions asked</i></span>
-                    <span class="pg-tile"><b data-g-n="21">0</b><i>activities done</i></span>
-                    <span class="pg-tile"><b data-g-n="12">0</b><i>topics touched</i></span>
-                    <span class="pg-tile"><b data-g-n="74" data-g-suf="%">0</b><i>mean mastery</i></span>
-                  </div>
-
-                  <p class="ap-lab">Mastery by subject <em class="pg-lab-n">vs. the fortnight before</em></p>
-                  <div class="pg-bars">
-                    <span class="pg-bar" data-g-bar style="--p:74"><u>Science</u><i><b></b></i><em>74%</em><s class="up">▲ 9</s></span>
-                    <span class="pg-bar" data-g-bar style="--p:61"><u>Maths</u><i><b></b></i><em>61%</em><s class="up">▲ 4</s></span>
-                    <span class="pg-bar" data-g-bar style="--p:88"><u>English</u><i><b></b></i><em>88%</em><s class="flat">— 0</s></span>
-                  </div>
-
-                  <p class="ap-lab">Worth teaching to <em class="pg-lab-n">ranked by how often it came back</em></p>
-                  <div class="pg-mis">
-                    <span class="pg-m" data-g-m="1"><i>!</i><span><b>“a switch adds energy to the circuit”</b><em>Science · Circuits · seen 3× · last on Tuesday</em></span><u>Practise →</u></span>
-                    <span class="pg-m" data-g-m="2"><i>!</i><span><b>“⅓ is bigger than ½”</b><em>Maths · Fractions · seen 2× · last on Sunday</em></span><u>Practise →</u></span>
-                    <span class="pg-m" data-g-m="3"><i>!</i><span><b>“the full stop goes outside the quote”</b><em>English · Punctuation · seen 2× · last on Friday</em></span><u>Practise →</u></span>
-                  </div>
-
-                  <p class="pg-tonight" data-g-tip><svg><use href="#i-lantern"/></svg><span><b>Ten minutes tonight:</b> ask her to draw a torch circuit
-                    and point at what the switch actually does.</span></p>
-                </div>
-              </div>
+            <div class="pc">
+              <i class="pc-stamp" aria-hidden="true"><svg><use href="#i-chart"/></svg></i>
+              <p class="pc-seen" data-pc><svg><use href="#i-check-c"/></svg>Walked above, in the evening</p>
+              <h4 class="pc-h" data-pc>The evening read the grown-up half.</h4>
+              <p class="pc-p" data-pc>The same fortnight has a second reading — <em class="kw">My
+                journey</em>, hers: a trail of lamps, each lit by something she can now do.</p>
+              <a class="pc-up" data-pc href="#walk-progress">↑ Revisit the evening · step 04 — Progress</a>
             </div>
           </div>
-        </div>
 
         <!-- the page footer: what you just watched, in words -->
         <div class="dk-foot" aria-live="polite">
-          <div class="dk-note on" data-dnote="home">
-            <p class="dk-cap">One screen that knows what tonight is for — school work first, then the
-              book they were mid-page in, then the question they left hanging.</p>
-            <div class="dk-rcps"><span class="dk-rcp"><svg><use href="#i-check"/></svg>Set work surfaces first</span><span class="dk-rcp">Reopens mid-page</span><span class="dk-rcp">18 of 42 topics lit</span></div>
-            <p class="dk-marg hand">starts where they stopped</p>
-          </div>
-          <div class="dk-note" data-dnote="ask">
-            <p class="dk-cap">Type it, say it, or photograph the page. Homework gets hints instead of
-              answers — then <em class="kw">Go deeper</em> adds one layer at a time, a picture gets drawn
-              for the question she actually asked, and the answer ends by sending her off the screen to
-              try it with her hands.</p>
-            <div class="dk-rcps"><span class="dk-rcp"><svg><use href="#i-lock"/></svg>Hints on homework, by design</span><span class="dk-rcp">One layer deeper, not a lecture</span><span class="dk-rcp">Pictures drawn for the question</span><span class="dk-rcp">A hands-on activity to try</span><span class="dk-rcp">Reads aloud</span></div>
+          <div class="dk-note on" data-dnote="ask">
+            <p class="dk-cap">The rest of this door — the pictures drawn for her question, the
+              read-aloud, the patient answer — is the evening's step 01, played in full.</p>
+            <div class="dk-rcps"><span class="dk-rcp"><svg><use href="#i-check"/></svg>One layer deeper, not a lecture</span><span class="dk-rcp">A hands-on activity to try</span></div>
             <p class="dk-marg hand">she asked — it didn't tell</p>
           </div>
           <div class="dk-note" data-dnote="lib">
-            <p class="dk-cap">Their own prescribed books, and story lessons written from the same
-              chapters — a picture, a line of story, one question, marked on the spot. It reopens
-              the book on the page they stopped at.</p>
-            <div class="dk-rcps"><span class="dk-rcp">For you · Books · Stories</span><span class="dk-rcp"><svg><use href="#i-check"/></svg>Nine steps, graded as they go</span><span class="dk-rcp">Reopens at page 52</span></div>
-            <p class="dk-marg hand">the real book — not a summary</p>
+            <p class="dk-cap">The shelf itself — their real coursebooks, searchable, reopening on
+              page 52 — is the evening's step 02.</p>
+            <div class="dk-rcps"><span class="dk-rcp"><svg><use href="#i-check"/></svg>For you · Books · Stories</span><span class="dk-rcp">Nine steps, graded as they go</span></div>
+            <p class="dk-marg hand">the same chapter, as a tale</p>
           </div>
           <div class="dk-note" data-dnote="mark">
             <p class="dk-cap">Every word of the scan has an invisible box over it, so dragging a
@@ -2308,10 +1543,9 @@
             <p class="dk-marg hand">she chose the line</p>
           </div>
           <div class="dk-note" data-dnote="prac">
-            <p class="dk-cap">A quick check on anything they name, a drill on the mistake that keeps
-              coming back, or the next step straight off the map — as an activity to do with
-              their hands, or a worksheet to just answer.</p>
-            <div class="dk-rcps"><span class="dk-rcp">Quick check · Weak spot · From the map</span><span class="dk-rcp">Drills a named misconception</span><span class="dk-rcp"><svg><use href="#i-check"/></svg>Asks how sure before it scores</span><span class="dk-rcp">Every miss, walked back through</span></div>
+            <p class="dk-cap">The loop itself — how sure were you, every miss walked back
+              through — is the evening's step 03.</p>
+            <div class="dk-rcps"><span class="dk-rcp"><svg><use href="#i-check"/></svg>Quick check · Weak spot · From the map</span><span class="dk-rcp">Drills a named misconception</span></div>
             <p class="dk-marg hand">same slip, third time</p>
           </div>
           <div class="dk-note" data-dnote="school">
@@ -2327,10 +1561,9 @@
             <p class="dk-marg hand">keep this one</p>
           </div>
           <div class="dk-note" data-dnote="map">
-            <p class="dk-cap">Every idea in the grade, in three lanes — learn first, you are here, opens
-              up next. Solid lines are what you must know first, dashed ones only help. Tap
-              one and start it.</p>
-            <div class="dk-rcps"><span class="dk-rcp">649 ideas, searchable</span><span class="dk-rcp">Builds on / unlocks next</span><span class="dk-rcp"><svg><use href="#i-lock"/></svg>A locked idea says why</span><span class="dk-rcp">Straight into the lesson</span></div>
+            <p class="dk-cap">The map lives up in the stars band, spread out in full — this door
+              is just where she keeps it.</p>
+            <div class="dk-rcps"><span class="dk-rcp"><svg><use href="#i-lock"/></svg>A locked idea says why</span><span class="dk-rcp">Straight into the lesson</span></div>
             <p class="dk-marg hand">so <u>that's</u> why!</p>
           </div>
           <div class="dk-note" data-dnote="pip">
@@ -2340,11 +1573,10 @@
             <p class="dk-marg hand">hold it down to talk</p>
           </div>
           <div class="dk-note" data-dnote="prog">
-            <p class="dk-cap">One fortnight, read two ways. For a grown-up: a plain-English brief, mastery
-              per subject and where it moved, the misconceptions worth teaching to, and ten minutes to spend
-              on them tonight. For the child: the same fortnight as a trail of lamps.</p>
-            <div class="dk-rcps"><span class="dk-rcp">For a grown-up · My journey</span><span class="dk-rcp">Mastery by subject, with movement</span><span class="dk-rcp"><svg><use href="#i-check"/></svg>Worth teaching to</span></div>
-            <p class="dk-marg hand">for a grown-up</p>
+            <p class="dk-cap">The brief, the mastery bars, the ten minutes for tonight — all of
+              it is the evening's step 04.</p>
+            <div class="dk-rcps"><span class="dk-rcp"><svg><use href="#i-check"/></svg>For a grown-up · My journey</span><span class="dk-rcp">Every lamp, something she can do</span></div>
+            <p class="dk-marg hand">her half of the page</p>
           </div>
         </div>
       </div>
@@ -2714,57 +1946,30 @@
 <!-- ─────────────────────────────── footer ───────────────────────────────── -->
 <footer class="foot-big">
   <div class="wrap">
-    <div class="foot-cols">
-      <div class="foot-about">
-        <a class="brand" href="#top" style="margin-right:0">
-          <svg style="color:var(--accent)"><use href="#i-lantern"/></svg>
-          <span class="brand-txt"><b>Lantern</b><span>Shiksha AI</span></span>
-        </a>
-        <p>An AI tutor that teaches from a child's own coursebook — and a co-teacher for the
-          schools those children go to.</p>
-        <div class="fa-contact">
-          <a href="mailto:hello@lantern.school">hello@lantern.school</a>
-          <a href="#demo">Get in touch →</a>
-        </div>
-      </div>
-      <div class="foot-col">
-        <h5>The tutor</h5>
-        <ul>
-          <li><a href="#learn">How they learn</a></li>
-          <li><a href="#map">The curriculum map</a></li>
-          <li><a href="#grownups">For grown-ups</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h5>For schools</h5>
-        <ul>
-          <li><a href="/">Lantern · Teach</a></li>
-          <li><a href="/#samples">Sample outputs</a></li>
-          <li><a href="/#link">Lantern Link</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h5>Trust</h5>
-        <ul>
-          <li><a href="/safeguarding">Data &amp; safeguarding</a></li>
-          <li><a href="#safety">How it stays safe</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="mailto:hello@lantern.school">Contact us</a></li>
-        </ul>
-      </div>
+    <div class="foot-top">
+      <a class="brand" href="#top" style="margin-right:0">
+        <svg style="color:var(--accent)"><use href="#i-lantern"/></svg>
+        <span class="brand-txt"><b>Lantern</b><span>Shiksha AI</span></span>
+      </a>
+      <nav class="foot-nav">
+        <a href="#learn">How they learn</a>
+        <a href="#grownups">For grown-ups</a>
+        <a href="/">For schools</a>
+        <a href="/safeguarding">Data &amp; safeguarding</a>
+      </nav>
+      <a class="foot-cta" href="#demo">Get in touch →</a>
     </div>
     <div class="foot-bottom">
       <p>© 2026 Lantern. Cambridge Primary is a curriculum of Cambridge Assessment International
         Education. Lantern is not affiliated with or endorsed by Cambridge, CBSE or the
         International Baccalaureate.</p>
-      <p class="foot-note">Grounded · Safe · Pedagogy-first</p>
     </div>
   </div>
 </footer>
 
 <script src="../vendor/gsap.min.js" defer></script>
 <script src="../vendor/ScrollTrigger.min.js" defer></script>
-<script src="../site.js?v=20260813c" defer></script>
-<script src="../motion.js?v=20260811a" defer></script>
+<script src="../site.js?v=20260815a" defer></script>
+<script src="../motion.js?v=20260814b" defer></script>
 </body>
 </html>

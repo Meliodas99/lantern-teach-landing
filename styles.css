@@ -12624,6 +12624,91 @@ body.tutor .dk .dot.sci { background: #cf8517; }
 body.tutor .dk .dot.mat { background: #3b7bd0; }
 body.tutor .dk .dot.eng { background: #2f6b4f; }
 body.tutor .dk .dot.evs { background: #a4633f; }
+
+/* ── walked doors ──────────────────────────────────────────────────────────
+   Five doors already played in full further up the page — the evening walks
+   Ask, Read, Practise and Progress, and the stars band unfolds Map. Their
+   tabs wear a small green tick, and their stage state is a postcard rather
+   than a second copy of the same scene: what the scene above left out, and
+   an anchor back up to it. */
+body.tutor .dk-seen {
+  flex: none;
+  margin-left: auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #f6f2e6;
+}
+body.tutor .dk-seen svg { width: 9px; height: 9px; }
+
+body.tutor .dk .pc {
+  position: relative;
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 34px 38px;
+  border: 1px solid var(--line-2);
+  border-radius: 11px;
+  background: var(--card);
+}
+body.tutor .dk .pc-stamp {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 52px;
+  border: 1.5px dashed var(--line-2);
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  transform: rotate(3deg);
+}
+body.tutor .dk .pc-stamp svg { width: 19px; height: 19px; }
+body.tutor .dk .pc-seen {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+body.tutor .dk .pc-seen svg { width: 14px; height: 14px; }
+body.tutor .dk .pc-h {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 22ch;
+}
+body.tutor .dk .pc-p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+body.tutor .dk .pc-up {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.25s var(--write);
+}
+body.tutor .dk .pc-up:hover { color: var(--ink); }
 body.tutor .hm-prog {
   display: block;
   height: 3px;
@@ -14403,6 +14488,8 @@ body.tutor .pg-m u { flex: none; text-decoration: none; font-size: 9.5px; font-w
 }
 @media (max-width: 720px) {
   body.tutor .dk .ap { height: 468px; font-size: 11.5px; }
+  body.tutor .dk .pc { min-height: 468px; padding: 26px 22px; }
+  body.tutor .dk .pc-stamp { top: 14px; right: 14px; }
   body.tutor .dk .ap-rail { width: 30px; }
   body.tutor .hm-res, body.tutor .sc-stats, body.tutor .pg-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* the books row stays four across even here â€” the covers are book-sized now,
