@@ -392,8 +392,17 @@ html.nav-hides .nav {
    the bar a whole scroll-height upward â€” it blinks out on the spot and the
    slide is never drawn. So the swap waits for .parked, which motion.js sets on
    transitionend: sticky for the length of the pull-up, absolute once it is gone
-   and only the hero's top edge still cares. */
+   and only the hero's top edge still cares.
+
+   One exception, and motion.js Â§9 marks it: reaching scroll 0 while the bar is
+   still sliding. There the wait is what does the damage â€” a sticky bar at the
+   document top holds its own 74px row above the hero, so the picture sits low
+   under a band of bar colour until transitionend snaps it back. So the top
+   parks on the spot, and .cut drops the leftover slide with it: the bar is
+   already off-screen and out of flow, and finishing a 0.34s travel nobody can
+   see only leaves it free to peek back over the hero's top edge. */
 html.nav-hides .nav.parked { position: absolute; left: 0; right: 0; }
+html.nav-hides .nav.parked.cut { transition: none; }
 html.nav-hides .nav.revealed {
   transform: none;
   visibility: visible;
@@ -1693,27 +1702,18 @@ html.nav-hides .nav.revealed {
 
 /* ------------------------------------------------------ footer, big */
 
-.foot-big { border-top: 1px solid var(--line); padding: 66px 0 40px; background: var(--paper-2); }
-.foot-cols {
-  display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
-  gap: 44px; padding-bottom: 44px; border-bottom: 1px solid var(--line-2);
-}
-.foot-about p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 16px; max-width: 34ch; }
-.foot-about .fa-contact { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
-.foot-about .fa-contact a { font-size: 14px; color: var(--ink-2); text-decoration: none; font-weight: 600; }
-.foot-about .fa-contact a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
-.foot-col h5 {
-  font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--muted); margin: 0 0 16px;
-}
-.foot-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.foot-col a { font-size: 14.5px; color: var(--ink-2); text-decoration: none; }
-.foot-col a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
-.foot-bottom {
+.foot-big { border-top: 1px solid var(--line); padding: 44px 0 32px; background: var(--paper-2); }
+.foot-top {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; flex-wrap: wrap; padding-top: 26px;
+  gap: 28px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid var(--line-2);
 }
-.foot-bottom p { font-size: 13px; color: var(--muted); }
+.foot-nav { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.foot-nav a { font-size: 14.5px; color: var(--ink-2); text-decoration: none; }
+.foot-nav a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.foot-cta { font-size: 14.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+.foot-cta:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.foot-bottom { padding-top: 20px; }
+.foot-bottom p { font-size: 13px; color: var(--muted); max-width: 78ch; }
 
 /* --------------------------------------------------- v3 responsive */
 
@@ -1722,7 +1722,6 @@ html.nav-hides .nav.revealed {
   .team { grid-template-columns: 1fr; }
   .coverage { grid-template-columns: 1fr; gap: 24px; }
   .cov-badge { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; text-align: left; }
-  .foot-cols { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 @media (max-width: 720px) {
   .samples { grid-template-columns: 1fr; }
@@ -1730,7 +1729,8 @@ html.nav-hides .nav.revealed {
   .form { padding: 24px 20px; }
   .midcta { padding: 26px 22px; }
   .coverage { padding: 26px 22px; }
-  .foot-cols { grid-template-columns: 1fr; gap: 28px; }
+  .foot-top { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .foot-nav { gap: 8px 20px; }
   .faq .ans { padding-right: 4px; }
   .sample { flex-direction: row; }
 }
@@ -8270,6 +8270,339 @@ body.tutor .night-home::before {
 }
 .fp-ak-thread { position: relative; }
 .fp-ak-msg.bot .fp-ghost.show { opacity: 1; }
+
+/* =========================================================================
+   INSIDE LANTERN - v3, the two scenes #features keeps, given their context.
+
+   Both were composed as a single move against an empty stage: a rail refining
+   one sentence, a drawer answering one question. Both moves are real, and
+   both were unreadable alone - a refine with no paper around it cannot show
+   what a revision COSTS (nothing: the marks and the objective are held), and
+   a drawer with no app behind it drops half its own claim, the half about
+   being taken to the right screen.
+
+   So v3 draws the surroundings, and the surroundings are the animation: the
+   paper's draft number moves when a revision is saved, the rail keeps a
+   version history that grows a row per save, and the app under the drawer
+   actually changes screen when a "take me there" is pressed.
+   ========================================================================= */
+
+/* -- scene - ai refine, v3 ------------------------------------------------
+   A document header and a third question card fill the frame the review
+   sheet used to rise into, so the stage is never half empty; the sheet now
+   rises OVER the paper behind a scrim, which is what the app does. */
+.fp-rf { display: flex; flex-direction: column; gap: 11px; }
+.fp-rf-head { display: flex; align-items: flex-start; gap: 12px; }
+.fp-rf-title h4 {
+  margin: 0; font-family: var(--display); font-size: 15.5px; font-weight: 600;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.fp-rf-meta {
+  margin: 3px 0 0; display: flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 600; color: var(--muted);
+}
+.fp-rf-meta i { width: 3px; height: 3px; border-radius: 50%; background: var(--line-2); flex: none; }
+.fp-rf-meta b { font-weight: 700; color: var(--ink-2); }
+.fp-draft {
+  margin-left: auto; flex: none;
+  display: flex; flex-direction: column; align-items: flex-end;
+  background: #fdfcf8; border: 1px solid var(--line-2); border-radius: 12px;
+  padding: 6px 11px;
+}
+.fp-draft b { font-size: 11.5px; color: var(--ink); }
+.fp-draft em { font-style: normal; font-size: 9.5px; color: var(--muted); }
+.fp-draft.bump { animation: fpBump 0.55s var(--ease); }
+@keyframes fpBump {
+  40% { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 0 4px var(--app-good-soft); }
+}
+/* the objective a question is marked against, and an MCQ's options: two
+   things a teacher reads on a paper, and neither of them moves in a refine */
+.fp-qobj {
+  margin: 7px 0 0; display: flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 600; color: var(--muted);
+}
+.fp-qobj svg { width: 12px; height: 12px; color: var(--app-good); flex: none; }
+.fp-qopts { margin: 7px 0 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.fp-qopts span {
+  padding: 3px 9px; border-radius: var(--r-pill);
+  background: var(--paper); border: 1px solid var(--line);
+  font-size: 10.5px; color: var(--muted); white-space: nowrap;
+}
+.fp-qc.rf.quiet { opacity: 0.7; }
+.fp-qc.rf { transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.18s var(--ease); }
+.fp-qc.rf header { position: relative; }
+/* the shared pointer is a pale arrow, drawn to sit on the ink buttons; on a
+   white question card it needs the opposite treatment to be seen at all */
+.fp-qc.rf .wz-ptr {
+  right: -3px; top: 13px; bottom: auto;
+  background: var(--ink); filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
+}
+.fp-qc.rf.tap { transform: scale(0.98); box-shadow: 0 0 0 3px var(--app-good-soft); }
+/* the revision lands ON the paper: a green wash sweeps the new wording once,
+   left to right, then clears - the app's own "this line just changed" */
+.fp-qc.rf > p { position: relative; }
+.fp-qc.rf > p.swept::after {
+  content: ""; position: absolute; inset: -4px -6px; border-radius: 7px;
+  background: color-mix(in srgb, var(--app-good) 20%, transparent);
+  pointer-events: none; animation: fpSwept 1.8s var(--ease) forwards;
+}
+@keyframes fpSwept {
+  0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  38% { clip-path: inset(0 0 0 0); opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+
+/* the review sheet dims the paper it is asking about */
+.fp-rf-scrim {
+  position: absolute; inset: 0;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.fp-rf-scrim.show { opacity: 1; }
+
+/* Current | Revised as a diff, not as two paragraphs. The strike is drawn by
+   animating text-decoration-color, which survives a line wrap where a ruled
+   pseudo-element does not; the insert is washed in left to right by growing a
+   background - the same gesture the paper gets on save. */
+.fp-del, .fp-ins { font-style: normal; }
+.fp-del {
+  text-decoration: line-through; text-decoration-thickness: 1.5px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.45s var(--ease), color 0.45s var(--ease);
+}
+.fp-del.on { text-decoration-color: color-mix(in srgb, var(--app-bad) 80%, transparent); color: var(--muted); }
+.fp-ins {
+  background-image: linear-gradient(color-mix(in srgb, var(--app-good) 18%, transparent),
+                                    color-mix(in srgb, var(--app-good) 18%, transparent));
+  background-repeat: no-repeat; background-size: 0 100%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding: 1px 2px; margin: 0 -2px; border-radius: 3px; color: var(--muted);
+  transition: background-size 0.5s var(--ease), color 0.5s var(--ease);
+}
+.fp-ins.on { background-size: 100% 100%; color: var(--ink); }
+.fp-rv-when { margin-left: auto; font-family: var(--mono); font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+/* what did NOT move - the quiet half of a refine, and the half a teacher
+   actually worries about */
+.fp-keeps {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+  opacity: 0; transform: translateY(4px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.fp-keeps.on { opacity: 1; transform: none; }
+.fp-keep {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border-radius: var(--r-pill);
+  background: var(--app-good-soft); color: var(--app-good);
+  font-size: 10.5px; font-weight: 650; white-space: nowrap;
+}
+.fp-keep svg { width: 11px; height: 11px; flex: none; }
+.fp-keep.warn { background: var(--app-warn-soft); color: var(--app-warn-ink); }
+.fp-rv-foot .fp-note { margin-right: auto; }
+/* both figures hang from the top of their column, so the redraw reads as the
+   same picture twice rather than two pictures at two heights */
+.fp-rv.pic .fp-rv-col:not(.rev) { justify-content: flex-start; }
+.fp-figcap {
+  margin: 4px 0 0; text-align: center;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* what she is doing while the orb spins - the refine route's own three steps */
+.fp-steps { display: none; list-style: none; margin: 0; padding: 0; flex-direction: column; gap: 7px; }
+.fp-rail.busy .fp-steps { display: flex; animation: fpIn 0.3s var(--ease); }
+.fp-steps li {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; color: var(--muted); opacity: 0.45;
+  transition: opacity 0.3s var(--ease), color 0.3s var(--ease);
+}
+.fp-steps li.on, .fp-steps li.done { opacity: 1; }
+.fp-steps li.done { color: var(--ink-2); }
+.fp-steps i {
+  position: relative; width: 13px; height: 13px; border-radius: 50%; flex: none;
+  border: 1.6px solid var(--line-2); background: #fdfcf8;
+}
+.fp-steps li.on i { border-color: var(--app-good); }
+.fp-steps li.on i::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 50%;
+  background: var(--app-good); animation: fpPip 1s var(--ease) infinite;
+}
+@keyframes fpPip { 50% { transform: scale(0.4); opacity: 0.45; } }
+.fp-steps li.done i { background: var(--app-good); border-color: var(--app-good); }
+.fp-steps li.done i::after {
+  content: ""; position: absolute; left: 3.4px; top: 0.8px;
+  width: 3px; height: 6.5px; border: 1.8px solid #fdfcf8;
+  border-top: 0; border-left: 0; transform: rotate(42deg);
+}
+
+/* version history - one row per save, newest first. The receipt behind the
+   section's "every draft, recoverable" chip, which until now was a claim. */
+.fp-hist { margin-top: 4px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--app-good) 14%, var(--line)); }
+.fp-hist .fp-lbl { font-size: 9px; margin-bottom: 7px; }
+.fp-hist ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.fp-hist li { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--muted); }
+.fp-hist li.gone { display: none; }
+.fp-hist li.in { animation: fpIn 0.4s var(--ease); }
+.fp-hist li i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-2); flex: none; }
+.fp-hist li b { font-weight: 700; color: var(--ink-2); flex: none; }
+.fp-hist li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fp-hist li em { font-style: normal; font-size: 9.5px; flex: none; }
+.fp-hist li.live i { background: var(--app-good); box-shadow: 0 0 0 3px var(--app-good-soft); }
+.fp-hist li.live b { color: var(--ink); }
+.fp-restore { padding: 2px 7px; border-radius: var(--r-pill); border: 1px dashed var(--line-2); }
+
+/* the redrawn picture arrives stroke by stroke. pathLength="1" is what makes
+   that a pure CSS animation: every stroke dashes on the same 0-1 scale, so
+   nothing has to be measured in JS. */
+.fp-fig.redraw .w { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.fp-fig.redraw .d, .fp-fig.redraw .flab { opacity: 0; transition: opacity 0.35s var(--ease) 0.5s; }
+.fp-figwrap.drawn .fp-fig.redraw .w { stroke-dashoffset: 0; transition: stroke-dashoffset 0.85s var(--ease); }
+.fp-figwrap.drawn .fp-fig.redraw .w:nth-child(2) { transition-delay: 0.1s; }
+.fp-figwrap.drawn .fp-fig.redraw .w:nth-child(3) { transition-delay: 0.24s; }
+.fp-figwrap.drawn .fp-fig.redraw .w:nth-child(4) { transition-delay: 0.32s; }
+.fp-figwrap.drawn .fp-fig.redraw .lever { transition-delay: 0.48s; }
+.fp-figwrap.drawn .fp-fig.redraw .d, .fp-figwrap.drawn .fp-fig.redraw .flab { opacity: 1; }
+/* on the paper itself the switch SWINGS shut rather than cutting to shut */
+.fp-fig .lever.open { transform-origin: 56px 68px; transition: opacity 0.4s var(--ease), transform 0.55s var(--ease); }
+.fp-figwrap.lit .fp-fig .lever.open { transform: rotate(38deg); }
+.fp-figwrap.just { border-radius: 10px; animation: fpJust 1.7s var(--ease); }
+@keyframes fpJust {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  35% { box-shadow: 0 0 0 7px var(--app-good-soft); }
+}
+
+/* -- scene - ask lantern, v3 ----------------------------------------------
+   The app under the drawer. It has one job: when a "take me there" is
+   pressed the screen behind actually changes, so "she takes you to the right
+   screen" is shown rather than said. */
+.fp-ak { max-width: 820px; }
+.fp-akapp {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--white); border: 1px solid var(--line-2);
+  border-radius: 16px; box-shadow: var(--sh-1);
+  transition: opacity 0.4s var(--ease), filter 0.4s var(--ease);
+}
+.fp-akapp.dim { opacity: 0.84; filter: saturate(0.9); }
+.fp-akapp-top {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.fp-akapp-mark { width: 15px; height: 15px; color: var(--app-warn-ink); flex: none; }
+.fp-akapp-top b { font-size: 11.5px; color: var(--ink); }
+.fp-akapp-kbd {
+  margin-left: auto; font-family: var(--mono); font-size: 10px; font-weight: 700;
+  color: var(--muted); background: #fdfcf8;
+  border: 1px solid var(--line-2); border-radius: 7px; padding: 3px 8px;
+  transition: color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.fp-akapp-kbd.press {
+  color: var(--app-warn-ink); transform: translateY(1px);
+  box-shadow: 0 0 0 4px var(--app-warn-soft);
+}
+.fp-akapp-body { position: relative; flex: 1; min-height: 0; }
+/* the arriving screen flashes its own edge once - the app's route change */
+.fp-akapp-body.jump::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 2px var(--app-accent); opacity: 0;
+  animation: fpJump 1.1s var(--ease);
+}
+@keyframes fpJump { 22% { opacity: 0.7; } 100% { opacity: 0; } }
+.fp-aks { position: absolute; inset: 0; display: none; flex-direction: column; gap: 9px; padding: 14px 16px; }
+.fp-aks.on { display: flex; animation: fpIn 0.4s var(--ease); }
+.fp-aks-day {
+  margin: 0; font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+  letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted);
+}
+.fp-aks h5 { margin: 0; font-family: var(--display); font-size: 16px; font-weight: 600; color: var(--ink); }
+.fp-aks-sub { margin: -4px 0 0; font-size: 11px; font-weight: 500; color: var(--muted); }
+.fp-aks-tiles { display: flex; gap: 8px; }
+.fp-aks-tiles span {
+  flex: 1; display: flex; flex-direction: column; gap: 1px;
+  padding: 9px 11px; border-radius: 12px;
+  background: var(--paper); border: 1px solid var(--line);
+  font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1.35;
+}
+.fp-aks-tiles b { font-family: var(--display); font-size: 19px; font-weight: 600; color: var(--ink); }
+.fp-aks-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.fp-aks-rows li {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 11px; border-radius: 11px;
+  background: #fdfcf8; border: 1px solid var(--line);
+  font-size: 11px; color: var(--muted);
+}
+.fp-aks-rows b { flex: none; font-size: 11.5px; font-weight: 650; color: var(--ink-2); }
+.fp-aks-rows em { flex: none; font-style: normal; }
+.fp-aks-rows span { margin-left: auto; font-size: 10px; white-space: nowrap; }
+.fp-aks-rows i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--app-good); }
+.fp-aks-rows i.mat { background: var(--app-blue); }
+.fp-aks-rows i.warn { background: var(--app-warn); }
+.fp-aks-rows i.bad { background: var(--app-bad); }
+.fp-aks-rows i.bem { background: var(--app-emerging-ink); }
+.fp-aks-rows i.bdev { background: var(--app-developing-ink); }
+.fp-aks-rows i.bsec { background: var(--app-secure-ink); }
+.fp-aks-rows li.pick { border-color: var(--app-accent); box-shadow: 0 0 0 3px var(--app-accent-soft); }
+.fp-aks-bands { display: flex; gap: 3px; height: 10px; }
+.fp-aks-bands i { border-radius: 3px; }
+.fp-aks-bands .bem { background: var(--app-emerging-ink); }
+.fp-aks-bands .bdev { background: var(--app-developing-ink); }
+.fp-aks-bands .bsec { background: var(--app-secure-ink); }
+.fp-aks-leg { margin: -3px 0 0; display: flex; gap: 11px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.fp-aks-leg b { color: var(--ink-2); margin-right: 4px; }
+.fp-aks-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fp-aks-steps li {
+  display: flex; gap: 10px; align-items: baseline;
+  padding: 8px 11px; border-radius: 11px;
+  background: #fdfcf8; border: 1px solid var(--line);
+  font-size: 11px; color: var(--muted);
+}
+.fp-aks-steps b {
+  flex: none; width: 50px; font-family: var(--mono); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--app-good);
+}
+.fp-aks-note { margin: auto 0 0; display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--muted); }
+.fp-aks-note svg { width: 12px; height: 12px; flex: none; color: var(--app-good); }
+.fp-aks-note.warn { color: var(--app-warn-ink); }
+.fp-aks-note.warn svg { color: var(--app-warn-ink); }
+
+/* the drawer floats over that app rather than sitting beside a blank */
+.fp-ak-panel { top: 10px; right: 10px; bottom: 10px; box-shadow: 0 26px 60px -24px rgba(26, 26, 24, 0.5); }
+.fp-fab { right: 14px; bottom: 10px; }
+/* an answer carries its sources - the classes and the marking it was read from */
+.fp-akev { display: none; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
+.fp-ak-msg.bot .fp-akev.show { display: flex; animation: fpIn 0.3s var(--ease); }
+.fp-akev em {
+  font-style: normal; font-size: 9.5px; font-weight: 650; color: var(--muted);
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r-pill); padding: 3px 8px; white-space: nowrap;
+}
+.fp-akev em.warn { color: var(--app-warn-ink); background: var(--app-warn-soft); border-color: transparent; }
+.fp-akbar { display: flex; width: 100%; height: 7px; gap: 2px; margin-bottom: 2px; }
+.fp-akbar i { border-radius: 3px; }
+.fp-akbar .bem { background: var(--app-emerging-ink); }
+.fp-akbar .bdev { background: var(--app-developing-ink); }
+.fp-akbar .bsec { background: var(--app-secure-ink); }
+.fp-ak-seeing b { transition: opacity 0.25s var(--ease); }
+.fp-ak-seeing.turn b { opacity: 0.15; }
+/* a thread grows from the bottom of its frame, the way every chat does: with
+   two turns in it the panel should not read as three-quarters empty */
+.fp-ak-roll { margin-top: auto; }
+
+/* -- v3 - smaller screens ------------------------------------------------
+   Below 700 the rail drops under the paper, so everything the rail carries
+   is off the bottom of a clipped stage anyway; the third question card goes
+   with it, since the review sheet lands where it used to sit. */
+@media (max-width: 700px) {
+  .fp-rf .fp-qc.rf.quiet, .fp-rf .fp-hist { display: none; }
+  .fp-rf-title h4 { font-size: 14.5px; }
+  .fp-keeps { margin-top: 8px; }
+}
+@media (max-width: 560px) {
+  .fp-draft, .fp-keep:nth-child(n + 3), .fp-rv-foot .fp-note { display: none; }
+  .fp-akapp-kbd { display: none; }
+  .fp-aks-tiles { display: none; }
+  .fp-aks h5 { font-size: 14.5px; }
+}
 
 /* â”€â”€ v2 Â· smaller screens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 940px) {

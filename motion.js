@@ -640,12 +640,55 @@
       if (!nav.classList.contains("revealed")) nav.classList.add("parked");
     });
 
+    /* Waiting for transitionend is right in the middle of the page, and wrong
+       near the top of it. A sticky bar mid-page is pinned to the window, so
+       while it slides away its layout row sits far above the reader and costs
+       nothing. Approaching the top, that row comes back into view: an un-parked
+       bar lays its own height of empty bar-coloured paper above the hero and
+       pushes the picture down by it, then snaps it back when transitionend
+       finally parks it. Scroll up gently and the 0.34s slide finishes long
+       before the row is reachable, so it never shows. Flick up fast — or land
+       on a smooth-scrolled anchor — and the row arrives mid-slide. That band,
+       and the jump when it goes, is the flicker.
+
+       The threshold is measured off the bar's own height rather than a round
+       number, because that height IS the band — it is exactly how far the hero
+       gets pushed down while the row is still in flow. Measured live, since the
+       row is 74px at desk width and shorter on a phone.
+
+       Doubled, because parking has to happen before the band is drawn rather
+       than as it appears. At one height the swap lands on the frame the row is
+       already intruding and the correction is visible as a jump; at two there
+       is a full bar of runway left, and the reader crosses into the top of the
+       page with the bar long since out of flow.
+
+       Parking here is safe precisely because it is unrevealed — the bar is
+       already off-screen under its own transform, so there is no travel left to
+       protect, and .cut drops the remainder rather than letting an absolute bar
+       finish sliding back over the hero's top edge. */
+    var atTop = function () {
+      if (nav.classList.contains("revealed")) return;
+      if (nav.classList.contains("parked")) return;
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (y > nav.offsetHeight * 2) return;
+      nav.classList.add("parked", "cut");
+    };
+    window.addEventListener("scroll", atTop, { passive: true });
+
     ScrollTrigger.create({
       trigger: hero || document.body,
       start: hero ? "bottom top+=10%" : "top top+=90%",
       end: 99999,
       onToggle: function (self) {
-        if (self.isActive) nav.classList.remove("parked");
+        /* `.cut` has to go before the transform is released, and on its own
+           frame — dropping both together would apply the un-transformed state
+           while the transition is still suppressed, and the bar would appear
+           fully in place instead of sliding down. Reading a layout property in
+           between forces the style flush that separates them. */
+        if (self.isActive) {
+          nav.classList.remove("parked", "cut");
+          void nav.offsetHeight;
+        }
         nav.classList.toggle("revealed", self.isActive);
       }
     });
