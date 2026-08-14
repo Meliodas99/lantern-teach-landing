@@ -1650,7 +1650,8 @@ html.nav-hides .nav.revealed {
   color: var(--ink); animation: join-bob 3.4s ease-in-out infinite;
 }
 .join-arm {
-  transform-box: view-box; transform-origin: 139px 97px;
+  /* the firefly's shoulder, where the raised arm leaves the head */
+  transform-box: view-box; transform-origin: 136px 94px;
   animation: join-wave 3.4s var(--ease) infinite;
 }
 @keyframes join-wave {
@@ -2397,10 +2398,13 @@ html.nav-hides .nav.revealed {
   font-family: var(--mono); font-size: 11.5px; font-weight: 700;
   letter-spacing: 0.18em; text-transform: uppercase;
   /* #ffe9c4 is the band's gold everywhere else, but everywhere else sits
-     further down the gradient. Up here the plate is rgb(140,102,61) â€” the
-     lightest the band gets â€” and the gold measures 4.34:1 against it. Lifted
-     to the cream the statement itself uses, which clears at 4.9. */
-  color: #fffaf0; margin: 0 auto 30px;
+     further down the gradient. Up here the plate is the lightest the band
+     gets â€” the gold measured 4.34:1 on the v25 ground, and even the
+     statement's cream (#fffaf0) rounds DOWN to 4.47 on the v26 ember ramp
+     (plate rgb(142,111,71)). Pure white is the only ink with headroom on
+     this row; at 12px mono uppercase the step from cream is invisible.
+     verify-band.py reads 4.7 here â€” re-run it before darkening this. */
+  color: #fff; margin: 0 auto 30px;
   /* fit-content, not a full-width centred flex row: the bedded fossils are
      placed against real content boxes, and a box that spans the wrap while its
      ink sits in the middle reserves 500px of empty margin the grit could
@@ -3772,16 +3776,6 @@ body.tutor .hero-v5 .hero-rail .hr-l {
     radial-gradient(130% 150% at 82% 8%, #2a2519 0%, #171712 55%, #14140f 100%);
   background-size: 40px 40px, 40px 40px, cover;
 }
-.ud-chrome {
-  display: flex; align-items: center; gap: 6px;
-  margin-bottom: 11px;
-  font-family: var(--mono); font-size: 11px; color: #8f897a;
-}
-.ud-chrome i { width: 8.5px; height: 8.5px; border-radius: 50%; flex: none; }
-.ud-chrome i:nth-child(1) { background: #c96a5c; }
-.ud-chrome i:nth-child(2) { background: #d8b05a; }
-.ud-chrome i:nth-child(3) { background: #7ba57c; }
-.ud-chrome span { margin-left: 6px; }
 .ud-head {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.09);
@@ -3987,8 +3981,11 @@ body.tutor .hero-v5 .hero-rail .hr-l {
    starts only ~29px inside the border â€” half the rows' margin â€” so a bubble at
    that height collides with it even at this offset. Sitting it against the row
    stack, in the gap between rows, gives the drift room to move. */
-.ud-badge.b1 { left: 20px; right: auto; top: 118px; }
-.ud-badge.b2 { right: 42px; left: auto; top: 300px; }
+/* Both offsets came down 29px when the browser-chrome bar was removed and the
+   row stack moved up by exactly that much â€” the bubbles are anchored to the
+   rows, so they had to travel with them. */
+.ud-badge.b1 { left: 20px; right: auto; top: 89px; }
+.ud-badge.b2 { right: 42px; left: auto; top: 271px; }
 
 /* Continuous drift â€” the bubbles are never still, which is what makes the
    window read as a live product rather than a screenshot. GSAP's beat
@@ -4031,14 +4028,9 @@ body.tutor .hero-v5 .hero-rail .hr-l {
      edges instead â€” same half-on/half-off look, rotated to the axis that has
      room. The padding gives the figure space for the overhang. */
   .hf-photo { padding: 30px 0 30px; }
-  /* b1 drifts DOWN by up to 20px mid-cycle, which would put it on the chrome
-     bar's URL text; -14px of resting overhang absorbs that. */
   /* b1 straddles the TOP edge. The window spans nearly the full viewport here,
-     so there is no side gutter to hang off â€” and the chrome bar's URL sits
-     exactly where the bubble lands, with no room to dodge it on a narrow
-     screen. The URL is decorative (the traffic-light dots already read as a
-     browser window), so it steps aside for the metric. */
-  .ud-chrome span { display: none; }
+     so there is no side gutter to hang off, and it drifts DOWN by up to 20px
+     mid-cycle â€” the resting overhang absorbs that. */
   .ud-badge.b1 { right: auto; left: 10px; top: 14px; }
   .ud-badge.b2 { left: auto; right: 14px; top: auto; bottom: 8px; }
 }
@@ -4100,13 +4092,10 @@ body.tutor .hero-v5 .hero-rail .hr-l {
    the left would land on the h1 or the lede. */
 @media (min-width: 1081px) and (max-width: 1240px) {
   .uidemo .ud-txt { font-size: 12.5px; }
-  /* b1 sits on the CHROME BAR, not beside a row. The window is too narrow here
-     to hold the plan text on one line, so rows wrap and grow as they type â€”
-     every row-height slot is clear at some moments and covered at others. The
-     chrome bar is the one band with a fixed height, and hiding its decorative
-     URL (the traffic lights still read as a browser) leaves it permanently
-     empty. Same reasoning as the stacked layout below. */
-  .ud-chrome span { display: none; }
+  /* b1 sits above the rows, not beside one. The window is too narrow here to
+     hold the plan text on one line, so rows wrap and grow as they type â€” every
+     row-height slot is clear at some moments and covered at others. The band
+     above the first row is the one place with a fixed height. */
   .ud-badge.b1 { left: auto; right: 62px; top: 2px; }
   /* b2 straddles the window's BOTTOM edge from inside the figure box: the hero
      section clips overflow, so a negative offset here would cut the bubble
@@ -5193,7 +5182,6 @@ body.tutor .night-home::before {
   border-color: rgba(255, 255, 255, 0.5);
   box-shadow: 0 18px 52px rgba(74, 62, 52, 0.22);
 }
-.ud-chrome { color: rgba(30, 21, 10, 0.72); }
 .ud-head {
   background: rgba(255,255,255,0.52);
   border-color: rgba(40,30,20,0.10);
@@ -5308,35 +5296,59 @@ body.tutor .night-home::before {
        declaration below it silently dies. That is exactly how this block got
        broken once already.)
 
-       These stops sample L(p) = L_deep + (L_seam - L_deep) * (1-p)^3.4, an
-       ease-out whose derivative never jumps: -1.09, -1.02, -0.93, -0.80,
-       -0.65, -0.49, -0.33, -0.17, -0.06, -0.01 L* per %. Monotonic decay, so
-       there is no rate change anywhere for a Mach band to form on.
-
-       The exponent is 3.4 and not a gentler 2.6 because of the eyebrow: the
-       "Our mission" label sits at ~12% down the band, and 2.6 leaves the
-       ground at L* 53.8 there, which drops the label to 4.4:1 â€” under the 4.5
-       floor. 3.4 puts it at 51.5, matching the L* 51.1 the old stop list gave
-       at that depth, so verify-band.py passes at 4.8:1 as before. If you make
-       this curve gentler, re-run that script; the eyebrow is the row that
-       breaks first. Endpoints are
-       untouched (L* 63.27 at the seam, 29.93 at the foot), so the provable
-       join match above and the contrast floors below both still hold.
-
+       v26 rewrites the stop list under the same rule. The per-segment fall in
+       HSL L per % runs .83 .57 .50 .50 .42 .36 .20 .07 .07 (monotone
+       non-increasing, so still no rate change for a Mach band to form on;
+       the steeper first segment is the eyebrow's doing â€” at its ~12% depth
+       the ramp has to sit at the v25 curve's own darkness or the label
+       fails its 4.5 floor even before the glow layer adds light),
+       and two things depart from v25 on purpose:
+       - the hue drifts 35 down to 25 as the light dies. Held flat at 33 the
+         fall read as soil, not evening; amber into ember is the drift that
+         reads as dusk.
+       - the foot rests at hsl(25, 43%, 21%), a warm ember rather than the
+         old hue-33 L 25% brown, and chroma RISES into the deep stops so the
+         dark stays orange instead of going dead.
        Retuning rule: keep the slope list monotonic. Equal-spacing these stops
        is what put the corner in last time. */
     linear-gradient(to bottom,
       var(--seam)          0%,
-      hsl(35, 38%, 51%)    3%,
-      hsl(35, 35%, 48%)    6%,
-      hsl(34, 32%, 46%)   10%,
-      hsl(33, 26%, 42%)   17%,
-      hsl(33, 27%, 37%)   25%,
-      hsl(33, 29%, 33%)   34%,
-      hsl(33, 31%, 29%)   47%,
-      hsl(33, 34%, 26%)   62%,
-      hsl(33, 37%, 25%)   80%,
-      hsl(33, 40%, 25%)  100%);
+      hsl(35, 36%, 48%)    6%,
+      hsl(34, 34%, 44%)   13%,
+      hsl(33, 33%, 40%)   21%,
+      hsl(31, 32%, 35%)   31%,
+      hsl(29, 33%, 30%)   43%,
+      hsl(28, 35%, 26%)   57%,
+      hsl(27, 38%, 23%)   72%,
+      hsl(26, 41%, 22%)   86%,
+      hsl(25, 43%, 21%)  100%);
+}
+
+/* v26 â€” the last light. One glow pooled top-right, on its own layer rather
+   than in the background list above, because of the seam: a radial has its
+   maximum at its core, and any core near the top edge leaves real alpha AT
+   y=0 â€” about 0.2 on the right in the first cut â€” which printed as a hard
+   horizontal line where the hero's provable join met a band top that was
+   suddenly lighter. The mask is the fix: the glow fades in from nothing
+   across the first ~150px, so at the seam itself this layer contributes
+   exactly zero and the join stays the ramp's alone.
+
+   Shape and position are constrained by the eyebrow, not taste: the label
+   sits centred at ~12% depth, where NO light text clears 4.5:1 once the
+   plate passes ~rgb(148,110,66) â€” a full-width wash dropped it to 3.3:1.
+   This pool keeps glow alpha under ~0.02 on the eyebrow's column. Rerun
+   verify-band.py after touching ANY of these numbers; the eyebrow is
+   always the row that breaks first. */
+.dusk::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(44% 30% at 83% -10%,
+      rgba(255, 206, 138, 0.34),
+      rgba(255, 192, 122, 0.16) 42%,
+      rgba(255, 180, 110, 0.05) 70%,
+      transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 150px);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 150px);
 }
 
 /* the video layers are gone with it */
@@ -5360,12 +5372,28 @@ body.tutor .night-home::before {
   position: absolute; border-radius: 50%;
   left: var(--x); top: var(--y);
   width: var(--s); height: var(--s);
-  background: rgba(255, 241, 214, var(--a));
-  animation: mote var(--d) linear var(--delay) infinite alternate;
-  will-change: transform;
+  /* a lit sphere, not a flat dot â€” at bubble sizes a solid fill reads as a
+     paint fleck; the off-centre core is what makes it read as a bubble
+     catching the band's own light */
+  background: radial-gradient(circle at 34% 30%,
+      rgba(255, 250, 236, 0.98),
+      rgba(255, 243, 219, 0.82) 42%,
+      rgba(255, 233, 198, 0.46) 72%,
+      rgba(255, 228, 188, 0.16) 90%, transparent 100%);
+  opacity: var(--a);
+  animation: mote var(--d) linear var(--delay) infinite;
+  will-change: transform, opacity;
 }
-/* `alternate` so a mote drifts up and settles back rather than snapping home */
-@keyframes mote { to { transform: translate3d(var(--dx), var(--dy), 0); } }
+/* One-way rise, not `alternate`: each bubble climbs its --dy (negative, set
+   in dust.js), fading in as it leaves its seat and OUT well before the loop
+   ends â€” the die-at-the-top is what keeps risers from stacking against the
+   hero seam, and the 0-opacity ends are what hide the snap home. */
+@keyframes mote {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  14%  { opacity: var(--a); }
+  68%  { opacity: var(--a); }
+  100% { transform: translate3d(var(--dx), var(--dy), 0); opacity: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .dust-field i { animation: none; }      /* still dust, just still */
@@ -14227,4 +14255,72 @@ body.tutor .lb2-st b { white-space: normal; }
   /* same one-stroke-width peek, scaled to the 16px mobile stroke */
   .trail-rail { top: -14px; }
   .trail-tape { width: 92px; height: 27px; top: -12px; right: 9%; }
+}
+
+/* =========================================================================
+   WHO'S BEHIND LANTERN  (#team)
+
+   Two claims: who built it, and where they built things before. Both are
+   centred on one column because there is nothing to compare here — a grid
+   would invite the eye to read the three ex-employers as a ranking.
+
+   LinkedIn is the real asset (logos/linkedin.svg). Microsoft and Atlassian
+   are redraws: the four squares and the two chevrons are exact geometry, but
+   the wordmarks are set in the site's own face rather than Segoe / Charlie
+   Display. They read as the brands at a glance, which is all a "worked here
+   before" row needs to do; if a brand kit ever arrives, drop the supplied
+   files in beside linkedin.svg and swap the markup.
+   ========================================================================= */
+
+.prior-label {
+  font-family: var(--mono);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted);
+  text-align: center; margin: 0 0 30px;
+}
+
+.prior-row {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: center;
+  gap: 22px clamp(38px, 7vw, 76px);
+}
+
+/* The three marks carry different natural weights, so they are sized to look
+   equal rather than measure equal — Atlassian's caps read widest, Microsoft's
+   mixed case lightest, LinkedIn's plate heaviest per square inch. */
+.prior-logo {
+  display: inline-flex; align-items: center; gap: 11px;
+  line-height: 1;
+}
+.pl-word { font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+
+.pl-word.ms { font-size: 27px; font-weight: 500; color: #58585A; }
+
+/* LinkedIn is the supplied asset rather than a redraw, and it is drawn for a
+   white ground — the "in" bug's counters are knocked out, so on the cream band
+   the tint would show through the letterforms. Hence the plate: a white
+   rectangle sized by padding, not a fixed box, so it tracks the logo at every
+   breakpoint. The padding is uneven on purpose — the lockup's own clear space
+   is tighter above and below the cap height than beside it. */
+.li-lockup {
+  background: #fff;
+  border-radius: 8px;
+  padding: 11px 18px;
+  box-shadow: 0 1px 2px rgba(26, 26, 24, 0.05);
+}
+.li-lockup img { display: block; width: 132px; height: auto; }
+
+.atl-mark { flex: none; }
+.pl-word.atl {
+  font-size: 21px; color: #172B4D;
+  letter-spacing: 0.01em; font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .prior-row { gap: 26px 34px; }
+  .pl-word.ms { font-size: 23px; }
+  .li-lockup { padding: 9px 14px; }
+  .li-lockup img { width: 108px; }
+  .pl-word.atl { font-size: 18px; }
 }

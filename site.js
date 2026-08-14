@@ -2052,8 +2052,8 @@ function fpEngine() {
 
 /* ── mount 1 · the #features switcher ──────────────────────────────────────
    What's left after the four jobs moved into the trail: AI refine and Ask
-   Lantern. Same behaviour as before — the tour advances itself until the
-   visitor picks a pill, then loops the one they picked.
+   Lantern. The stage never changes tabs on its own — it loops whichever pill
+   is pressed, and only a click or arrow key moves to the other one.
    ────────────────────────────────────────────────────────────────────────── */
 (function () {
   var root = document.querySelector("[data-features]");
@@ -2072,7 +2072,7 @@ function fpEngine() {
     infos[el.getAttribute("data-info")] = el;
   });
 
-  var idx = 0, engaged = false, visible = false;
+  var idx = 0, visible = false;
 
   function play() {
     engine.clear();
@@ -2081,10 +2081,7 @@ function fpEngine() {
     sc.reset(el);
     engine.add(80, function () {
       sc.run(el, function () {
-        engine.add(900, function () {
-          if (engaged) play();                       /* loop the chosen one */
-          else select((idx + 1) % order.length);     /* keep touring */
-        });
+        engine.add(900, play);   /* loop this one; only a pill changes tabs */
       });
     });
   }
@@ -2101,12 +2098,11 @@ function fpEngine() {
   }
 
   pills.forEach(function (p, i) {
-    p.addEventListener("click", function () { engaged = true; select(i); });
+    p.addEventListener("click", function () { select(i); });
     p.addEventListener("keydown", function (e) {
       var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (!d) return;
       e.preventDefault();
-      engaged = true;
       var n = (idx + d + order.length) % order.length;
       select(n);
       pills[n].focus();
@@ -3004,10 +3000,10 @@ function fpEngine() {
 
 /* ═════════════ inside the app · the index of doors (#doors) ════════════════
    Nine coded screens behind one index. Same {reset, run, park} contract as the
-   walkthrough scenes above, but switched rather than scrolled: until someone
-   picks a tab the index tours itself, one door per finished pass; after a click
-   it loops the chosen one. Every timer hangs off one list, so leaving the
-   section or changing tab cancels the whole schedule at once.
+   walkthrough scenes above, but switched rather than scrolled: the index never
+   moves off a door on its own — it loops whichever tab is selected, and only a
+   click or arrow key changes doors. Every timer hangs off one list, so leaving
+   the section or changing tab cancels the whole schedule at once.
 
    The tab's pencil rule is the clock — each scene declares `dur`, and the rule
    is a plain CSS transition over that, not a rAF loop.
@@ -3028,7 +3024,7 @@ function fpEngine() {
     notes[el.getAttribute("data-dnote")] = el;
   });
 
-  var timers = [], idx = 0, engaged = false, visible = false;
+  var timers = [], idx = 0, visible = false;
   function add(ms, fn) { timers.push(setTimeout(fn, ms)); }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
@@ -3911,10 +3907,7 @@ function fpEngine() {
            is only a seed — the first pass measures the truth and every pass
            after it runs the bar over the right span. */
         sc.dur = Date.now() - t0 + 700;
-        add(700, function () {
-          if (engaged) play();                      /* loop the chosen door */
-          else select((idx + 1) % order.length);    /* otherwise keep touring */
-        });
+        add(700, play);   /* loop this door; only a tab changes doors */
       });
     });
   }
@@ -3943,13 +3936,12 @@ function fpEngine() {
   }
 
   tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { engaged = true; select(i); });
+    t.addEventListener("click", function () { select(i); });
     t.addEventListener("keydown", function (e) {
       var d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1
         : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
       if (!d) return;
       e.preventDefault();
-      engaged = true;
       var n = (idx + d + order.length) % order.length;
       select(n);
       tabs[n].focus();
