@@ -14744,3 +14744,116 @@ body.tutor .lb2-st b { white-space: normal; }
   .li-lockup img { width: 108px; }
   .pl-word.atl { font-size: 18px; }
 }
+
+/* ============================================================
+   SIGN-IN DIALOG (auth.js)
+   The product's only login surface. The teacher app is proxied
+   under this same domain, so the form posts same-origin to
+   /login and the session cookie it opens is first-party.
+   Sits on the page's own tokens â€” cream card, one red accent
+   â€” so signing in doesn't feel like leaving the site.
+   ============================================================ */
+.lgn { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; }
+.lgn[hidden] { display: none; }
+.lgn-veil {
+  position: absolute; inset: 0;
+  background: color-mix(in srgb, var(--ink) 46%, transparent);
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  opacity: 0; transition: opacity 0.26s var(--ease);
+}
+.lgn.on .lgn-veil { opacity: 1; }
+
+/* The card enters on the same short rise the page's cards use. The
+   transform is on the card and the fade on the veil, so neither has to
+   animate a filter and a transform at once. */
+.lgn-card {
+  position: relative; width: min(430px, 100%);
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-lg); padding: 38px 34px 26px;
+  box-shadow: 0 26px 60px -18px rgba(26, 26, 24, 0.4);
+  opacity: 0; transform: translateY(12px) scale(0.985);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+.lgn.on .lgn-card { opacity: 1; transform: none; }
+
+.lgn-x {
+  position: absolute; top: 13px; right: 13px;
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent;
+  color: var(--muted); cursor: pointer; transition: 0.18s var(--ease);
+}
+.lgn-x svg { width: 17px; height: 17px; }
+.lgn-x:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+
+.lgn-mark { display: block; color: var(--accent); margin-bottom: 14px; }
+.lgn-mark svg { width: 32px; height: 32px; }
+
+.lgn-card h2 {
+  font-family: var(--display); font-weight: 600;
+  font-size: 30px; line-height: 1.1; letter-spacing: -0.015em;
+  color: var(--ink); margin: 0 0 8px;
+}
+.lgn-sub { font-size: 14.5px; line-height: 1.5; color: var(--muted); margin: 0 0 22px; }
+
+.lgn-form label {
+  display: block; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink-2); margin-bottom: 7px;
+}
+.lgn-form input {
+  width: 100%; margin-bottom: 16px; padding: 13px 16px;
+  font: inherit; font-size: 15px; color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  border: 1px solid var(--line-2); border-radius: var(--r-md);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease),
+              box-shadow 0.2s var(--ease);
+}
+.lgn-form input::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.lgn-form input:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.lgn-form input:focus {
+  outline: none; background: var(--white); border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.lgn-go { width: 100%; justify-content: center; margin-top: 4px; padding: 14px 24px; font-size: 15px; }
+.lgn-go-b { display: none; }
+.lgn-go.busy { pointer-events: none; opacity: 0.75; }
+.lgn-go.busy .lgn-go-t, .lgn-go.busy .arw { display: none; }
+.lgn-go.busy .lgn-go-b { display: inline; }
+
+/* Errors are the backend's own wording ("Invalid email or password"), so the
+   box only has to be unmistakably a failure and readable at 13px â€” hence
+   --accent-deep on the tint rather than the accent itself (6.26:1). */
+.lgn-err {
+  display: flex; gap: 8px; margin: 0 0 16px; padding: 11px 14px;
+  font-size: 13.5px; line-height: 1.45; font-weight: 500;
+  color: var(--accent-deep); background: var(--accent-tint);
+  border-radius: var(--r-md);
+}
+.lgn-err[hidden] { display: none; }
+
+.lgn-foot {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 12.5px; line-height: 1.5; color: var(--muted);
+}
+.lgn-foot svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+/* The sentence and its link are ONE flex item, not two. As separate children
+   the link became its own column and broke to "Book a / demo"; inside the span
+   it flows as the last words of the sentence, which is what it is. */
+.lgn-foot a {
+  color: var(--accent-deep); font-weight: 600; white-space: nowrap;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+
+/* Scroll lock. The page behind keeps its width so locking doesn't shift it. */
+body.lgn-lock { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lgn-veil, .lgn-card { transition: none; }
+}
+
+@media (max-width: 480px) {
+  .lgn-card { padding: 32px 22px 22px; }
+  .lgn-card h2 { font-size: 26px; }
+}

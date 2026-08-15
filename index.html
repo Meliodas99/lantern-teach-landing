@@ -6,13 +6,13 @@
 <title>Lantern · Teach — the AI co-teacher for Cambridge Primary</title>
 <meta name="description" content="Plans, papers and marked reports in minutes, not late nights. Lantern · Teach drafts, builds and marks against the Cambridge Primary framework — and nothing reaches a child until the teacher approves it." />
 <meta name="theme-color" content="#f3efe5" />
-<link rel="canonical" href="https://lantern-teach-landing.vercel.app/" />
+<link rel="canonical" href="https://lantern-ai.in/" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://lantern-teach-landing.vercel.app/" />
+<meta property="og:url" content="https://lantern-ai.in/" />
 <meta property="og:site_name" content="Lantern" />
 <meta property="og:title" content="Lantern · Teach — the AI co-teacher for Cambridge Primary" />
 <meta property="og:description" content="Plans, papers and marked reports in minutes, not late nights. Grounded in the Cambridge Primary framework." />
-<meta property="og:image" content="https://lantern-teach-landing.vercel.app/shots/og-teach.png" />
+<meta property="og:image" content="https://lantern-ai.in/shots/og-teach.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,7 +57,7 @@
       <a class="cross" href="/tutor">For Students →</a>
     </nav>
     <nav class="nav-links keep">
-      <a class="auth" href="https://lantern-teach-ui.vercel.app/">Log in / Sign up</a>
+      <a class="auth" data-login href="/home">Log in / Sign up</a>
       <a class="btn btn-accent btn-sm" href="#demo">Book a demo</a>
     </nav>
   </div>
@@ -91,7 +91,7 @@
       </p>
       <div class="hero-cta">
         <a class="btn btn-accent" href="#demo">Book a school demo <svg class="arw" width="15" height="15"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-green" href="https://lantern-teach-ui.vercel.app/">Log in / Sign up</a>
+        <a class="btn btn-green" data-login href="/home">Log in / Sign up</a>
       </div>
       <div class="hero-tags">
         <span><svg><use href="#i-check-c"/></svg> Framework codes on every question</span>
@@ -2176,9 +2176,51 @@
   </div>
 </footer>
 
+<!-- ──────────────────────────── sign-in dialog ─────────────────────────────
+     The only sign-in surface in the product. The teacher app has no login or
+     marketing page of its own any more: vercel.json proxies it under THIS
+     domain (/home, /planner, …), so the POST /login below is same-origin and
+     the session it opens is a first-party cookie. auth.js drives this. -->
+<div class="lgn" data-lgn hidden>
+  <div class="lgn-veil" data-lgn-close></div>
+  <div class="lgn-card" role="dialog" aria-modal="true" aria-labelledby="lgn-h">
+    <button class="lgn-x" type="button" data-lgn-close aria-label="Close sign-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="lgn-mark"><svg><use href="#i-lantern"/></svg></span>
+    <h2 id="lgn-h">Welcome back.</h2>
+    <p class="lgn-sub">Sign in with the email and password your school gave you.</p>
+
+    <form class="lgn-form" data-lgn-form>
+      <p class="lgn-err" data-lgn-err hidden role="alert"></p>
+
+      <label for="lgn-email">Email</label>
+      <input id="lgn-email" name="email" type="email" autocomplete="email"
+             required placeholder="you@school.edu" />
+
+      <label for="lgn-pw">Password</label>
+      <input id="lgn-pw" name="password" type="password"
+             autocomplete="current-password" required placeholder="••••••••" />
+
+      <button class="btn btn-accent lgn-go" type="submit">
+        <span class="lgn-go-t">Sign in</span>
+        <span class="lgn-go-b">Signing in…</span>
+        <svg class="arw" width="15" height="15"><use href="#i-arrow"/></svg>
+      </button>
+    </form>
+
+    <p class="lgn-foot">
+      <svg><use href="#i-lock"/></svg>
+      <span>Accounts are created by your school — there's no self-signup.
+        <a href="#demo" data-lgn-close>Book a demo</a></span>
+    </p>
+  </div>
+</div>
+
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="site.js?v=20260812b" defer></script>
+<script src="auth.js?v=20260815a" defer></script>
 <script src="motion.js?v=20260814b" defer></script>
 <script src="dust.js?v=20260814b" defer></script>
 </body>

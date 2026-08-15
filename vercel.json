@@ -1,6 +1,44 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/:route(home|planner|worksheets|grader|reports|profile|objectives)",
+      "destination": "https://origin.lantern-ai.in/:route"
+    },
+    {
+      "source": "/:route(home|planner|worksheets|grader|reports|profile|objectives)/:path*",
+      "destination": "https://origin.lantern-ai.in/:route/:path*"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://origin.lantern-ai.in/_next/:path*"
+    },
+    {
+      "source": "/quick-actions/:path*",
+      "destination": "https://origin.lantern-ai.in/quick-actions/:path*"
+    },
+    {
+      "source": "/lantern-icon.png",
+      "destination": "https://origin.lantern-ai.in/lantern-icon.png"
+    },
+    {
+      "source": "/example-answer-sheet.png",
+      "destination": "https://origin.lantern-ai.in/example-answer-sheet.png"
+    },
+    {
+      "source": "/example-answer-boxes.json",
+      "destination": "https://origin.lantern-ai.in/example-answer-boxes.json"
+    },
+    {
+      "source": "/:api(health|login|logout|admin|student|me|my|subjects|lesson-plan|assignments|assignment|saved|submissions|offline-exams|offline-submissions|document|copilot)",
+      "destination": "https://lantern-teach.fly.dev/:api"
+    },
+    {
+      "source": "/:api(health|login|logout|admin|student|me|my|subjects|lesson-plan|assignments|assignment|saved|submissions|offline-exams|offline-submissions|document|copilot)/:path*",
+      "destination": "https://lantern-teach.fly.dev/:api/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -22,6 +60,12 @@
     },
     {
       "source": "/vendor/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/_next/static/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]

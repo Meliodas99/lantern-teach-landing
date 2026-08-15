@@ -1,4 +1,25 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lantern-teach-landing.vercel.app/sitemap.xml
+# This domain also fronts the teacher app and its API (see vercel.json). The
+# app's own routes (/home, /planner, …) stay crawlable on purpose — they answer
+# with X-Robots-Tag: noindex, which is what actually keeps them out of the index
+# and only works if the crawler is allowed to fetch them. The API paths below
+# are never worth a crawl in the first place.
+Disallow: /login
+Disallow: /logout
+Disallow: /me/
+Disallow: /my/
+Disallow: /admin/
+Disallow: /student/
+Disallow: /lesson-plan/
+Disallow: /assignment/
+Disallow: /assignments/
+Disallow: /saved/
+Disallow: /submissions/
+Disallow: /offline-exams/
+Disallow: /offline-submissions/
+Disallow: /document/
+Disallow: /copilot/
+
+Sitemap: https://lantern-ai.in/sitemap.xml
